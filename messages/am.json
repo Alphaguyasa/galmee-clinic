@@ -179,7 +179,24 @@
       "cancelled": "ተሰርዟል"
     },
     "labErrorNotAllowed": "የላብ ምርመራ ማዘዝ የሚችለው ሐኪም ብቻ ነው።",
-    "labErrorNotFound": "ይህ ምርመራ ከዋጋ ዝርዝሩ ወጥቷል።"
+    "labErrorNotFound": "ይህ ምርመራ ከዋጋ ዝርዝሩ ወጥቷል።",
+    "notesTitle": "የሐኪም ማስታወሻ",
+    "notesPrivate": "እነዚህን ማስታወሻዎች ማንበብ የሚችሉት ሐኪሞች ብቻ ናቸው። በታካሚው ካርድ ላይ ይታያሉ።",
+    "notes": {
+      "complaint": "የታካሚው ቅሬታ",
+      "findings": "የምርመራ ግኝት",
+      "diagnosis": "የበሽታ ምርመራ ውጤት",
+      "treatment": "ሕክምና እና ምክር"
+    },
+    "notesSave": "ማስታወሻውን አስቀምጥ",
+    "notesSaving": "በማስቀመጥ ላይ…",
+    "notesUnsaved": "ገና አልተቀመጠም",
+    "notesSavedNow": "ተቀምጧል",
+    "notesSavedAt": "ተቀምጧል {when}",
+    "notesErrorNotAllowed": "ማስታወሻ መጻፍ የሚችለው ሐኪም ብቻ ነው። ባለቤቱ የሐኪም ሚና እንዲሰጥዎ ይጠይቁ።",
+    "notesErrorCancelled": "ይህ ጉብኝት ተሰርዟል፤ ማስታወሻ መጨመር አይቻልም።",
+    "notesErrorTooLong": "ማስታወሻው በጣም ረጅም ነው። አሳጥረው እንደገና ያስቀምጡ።",
+    "notesErrorGeneric": "ማስታወሻው አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
   },
   "services": {
     "title": "አገልግሎቶችና ዋጋዎች",

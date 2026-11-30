@@ -179,7 +179,24 @@
       "cancelled": "Cancelled"
     },
     "labErrorNotAllowed": "Only a doctor can order lab tests.",
-    "labErrorNotFound": "This test is no longer on the price list."
+    "labErrorNotFound": "This test is no longer on the price list.",
+    "notesTitle": "Doctor's notes",
+    "notesPrivate": "Only doctors can read these notes. They show on the patient card.",
+    "notes": {
+      "complaint": "Complaint",
+      "findings": "Findings (examination)",
+      "diagnosis": "Diagnosis",
+      "treatment": "Treatment and advice"
+    },
+    "notesSave": "Save notes",
+    "notesSaving": "Saving…",
+    "notesUnsaved": "Not saved yet",
+    "notesSavedNow": "Saved",
+    "notesSavedAt": "Saved {when}",
+    "notesErrorNotAllowed": "Only a doctor can write notes. Ask the owner to give you the doctor role.",
+    "notesErrorCancelled": "This visit was cancelled, so notes cannot be added.",
+    "notesErrorTooLong": "A note is too long. Shorten it and save again.",
+    "notesErrorGeneric": "The notes could not be saved. Check the connection and try again."
   },
   "services": {
     "title": "Services and prices",

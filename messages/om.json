@@ -179,7 +179,24 @@
       "cancelled": "Haqameera"
     },
     "labErrorNotAllowed": "Qorannoo laabraatoorii ajajuu kan danda'u doktora qofa.",
-    "labErrorNotFound": "Qorannoon kun tarree gatii irraa ba'eera."
+    "labErrorNotFound": "Qorannoon kun tarree gatii irraa ba'eera.",
+    "notesTitle": "Yaadannoo doktoraa",
+    "notesPrivate": "Yaadannoo kana kan dubbisuu danda'an doktoroota qofa. Kaardii dhukkubsataa irratti mul'ata.",
+    "notes": {
+      "complaint": "Komii dhukkubsataa",
+      "findings": "Argannoo qorannoo",
+      "diagnosis": "Adda baasa dhukkubaa",
+      "treatment": "Yaala fi gorsa"
+    },
+    "notesSave": "Yaadannoo olkaa'i",
+    "notesSaving": "Olkaa'aa jira…",
+    "notesUnsaved": "Ammallee hin olkaa'amne",
+    "notesSavedNow": "Olkaa'ameera",
+    "notesSavedAt": "Olkaa'ameera {when}",
+    "notesErrorNotAllowed": "Yaadannoo kan barreessuu danda'u doktora qofa. Abbaan qabeenyaa gahee doktoraa akka siif kennu gaafadhu.",
+    "notesErrorCancelled": "Daawwannaan kun haqameera; yaadannoo itti dabaluun hin danda'amu.",
+    "notesErrorTooLong": "Yaadannoon baay'ee dheeraa dha. Gabaabsiitii irra deebi'ii olkaa'i.",
+    "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali."
   },
   "services": {
     "title": "Tajaajilaafi gatii",

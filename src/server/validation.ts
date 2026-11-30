@@ -147,3 +147,20 @@ export const appointmentStatusSchema = z.object({
   bookingId: z.string().uuid(),
   status: z.enum(["checked_in", "cancelled", "no_show"]),
 });
+
+const noteText = (max: number) =>
+  z
+    .string()
+    .max(max * 2)
+    .transform((v) => v.replace(/\r\n/g, "\n").trim())
+    .pipe(z.string().max(max))
+    .transform((v) => (v === "" ? null : v));
+
+/** The doctor's notes on one visit; limits match the `cl_visit_notes` checks. */
+export const visitNotesSchema = z.object({
+  visitId: z.string().uuid(),
+  complaint: noteText(2000),
+  findings: noteText(4000),
+  diagnosis: noteText(2000),
+  treatment: noteText(4000),
+});

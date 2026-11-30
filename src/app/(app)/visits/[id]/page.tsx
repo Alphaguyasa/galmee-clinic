@@ -10,6 +10,8 @@ import { VisitServices } from "@/components/visit-services";
 import { CloseVisit } from "@/components/close-visit";
 import { VisitReceipt } from "@/components/visit-receipt";
 import { VisitLabs } from "@/components/visit-labs";
+import { VisitNotesForm } from "@/components/visit-notes-form";
+import { getVisitNotes } from "@/server/dal/visit-notes";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getVisitLabOrders } from "@/server/dal/labs";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -41,6 +43,17 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
   const open = visit.status === "waiting" || visit.status === "with_doctor" || visit.status === "lab";
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
+  const showNotes = isDoctor && visit.status !== "cancelled";
+  const notes = showNotes ? await getVisitNotes(visit.id) : null;
+  const notesSavedLabel = notes
+    ? t("notesSavedAt", {
+        when: `${formatEthiopianDate(notes.updatedAt, locale)} ${new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Addis_Ababa",
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(new Date(notes.updatedAt))}`,
+      })
+    : null;
 
   return (
     <div className="mx-auto grid w-full max-w-xl gap-6 *:min-w-0">
@@ -74,6 +87,27 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
       {open ? (
         <section className="rounded-md border bg-card p-4">
           <VisitStatusControl visitId={visit.id} status={visit.status} />
+        </section>
+      ) : null}
+
+      {showNotes ? (
+        <section aria-labelledby="notes" className="grid gap-3 rounded-md border bg-card p-4">
+          <div className="grid gap-1">
+            <h2 id="notes" className="text-lg font-bold">
+              {t("notesTitle")}
+            </h2>
+            <p className="text-sm text-muted-foreground">{t("notesPrivate")}</p>
+          </div>
+          <VisitNotesForm
+            visitId={visit.id}
+            initial={{
+              complaint: notes?.complaint ?? "",
+              findings: notes?.findings ?? "",
+              diagnosis: notes?.diagnosis ?? "",
+              treatment: notes?.treatment ?? "",
+            }}
+            savedLabel={notesSavedLabel}
+          />
         </section>
       ) : null}
 

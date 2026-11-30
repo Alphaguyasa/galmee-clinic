@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closeVisitSchema } from "./validation";
+import { closeVisitSchema, visitNotesSchema } from "./validation";
 
 const base = {
   visitId: "6f1c2a3e-1b2c-4d5e-8f90-123456789abc",
@@ -65,5 +65,30 @@ describe("labResultsSchema", () => {
     expect(
       labResultsSchema.safeParse({ orderId: base.visitId, results: [row, { ...row, analyte: "hemoglobin" }] }).success,
     ).toBe(false);
+  });
+});
+
+describe("visitNotesSchema", () => {
+  const visitId = "6f1c2a3e-1b2c-4d5e-8f90-123456789abc";
+  const empty = { visitId, complaint: "", findings: "", diagnosis: "", treatment: "" };
+
+  it("turns blank fields into null and trims the rest", () => {
+    const r = visitNotesSchema.safeParse({ ...empty, complaint: "  Fever for 3 days \r\n", diagnosis: "   " });
+    expect(r.success && r.data).toEqual({ visitId, complaint: "Fever for 3 days", findings: null, diagnosis: null, treatment: null });
+  });
+
+  it("keeps line breaks inside a note", () => {
+    const r = visitNotesSchema.safeParse({ ...empty, treatment: "Paracetamol 500 mg\r\nReturn in 3 days" });
+    expect(r.success && r.data.treatment).toBe("Paracetamol 500 mg\nReturn in 3 days");
+  });
+
+  it("refuses notes longer than the database allows", () => {
+    expect(visitNotesSchema.safeParse({ ...empty, diagnosis: "x".repeat(2001) }).success).toBe(false);
+    expect(visitNotesSchema.safeParse({ ...empty, findings: "x".repeat(4000) }).success).toBe(true);
+    expect(visitNotesSchema.safeParse({ ...empty, findings: "x".repeat(4001) }).success).toBe(false);
+  });
+
+  it("needs a visit id", () => {
+    expect(visitNotesSchema.safeParse({ ...empty, visitId: "1" }).success).toBe(false);
   });
 });
