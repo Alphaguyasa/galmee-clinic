@@ -196,7 +196,8 @@
     "notesErrorNotAllowed": "Yaadannoo kan barreessuu danda'u doktora qofa. Abbaan qabeenyaa gahee doktoraa akka siif kennu gaafadhu.",
     "notesErrorCancelled": "Daawwannaan kun haqameera; yaadannoo itti dabaluun hin danda'amu.",
     "notesErrorTooLong": "Yaadannoon baay'ee dheeraa dha. Gabaabsiitii irra deebi'ii olkaa'i.",
-    "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali."
+    "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali.",
+    "referralLink": "Xalayaa riferaalaa"
   },
   "services": {
     "title": "Tajaajilaafi gatii",
@@ -529,5 +530,47 @@
       "needsDoctor": "Hin dabalamne: gahee ogeessa fayyaa barbaada",
       "needsManager": "Hin dabalamne: gahee abbaa qabeenyaa ykn hoggantaa barbaada"
     }
+  },
+  "referral": {
+    "title": "Xalayaa riferaalaa",
+    "notSaved": "Dhukkubsataan eessa akka deemuu fi maaliif akka deemu barreessiitii maxxansi. Dirreewwan lamaan kun ni maxxanfamu malee hin olkaa'aman.",
+    "to": "Kan itti ergame",
+    "toExample": "fkn. Hospitaala Addaa Yuunivarsiitii Hawaasaa",
+    "reason": "Sababa riferaalaa",
+    "print": "Xalayaa maxxansi",
+    "backToVisit": "Gara daawwannaatti deebi'i",
+    "letterHeading": "Xalayaa riferaalaa",
+    "toLine": "Gara:",
+    "opening": "Dhukkubsataa armaan gadii qorannoo fi yaala dabalataaf isinitti ergineerra.",
+    "patient": "Dhukkubsataa",
+    "cardNo": "Lakk. kaardii",
+    "sex": "Saala",
+    "sexes": {
+      "female": "Dubartii",
+      "male": "Dhiira"
+    },
+    "age": "Umurii",
+    "years": "Waggaa {n}",
+    "phone": "Bilbila",
+    "address": "Teessoo",
+    "visitDate": "Guyyaa ilaalame",
+    "complaint": "Komii dhukkubsataa",
+    "findings": "Argannoo qorannoo",
+    "diagnosis": "Adda baasa dhukkubaa",
+    "treatment": "Yaala kenname",
+    "labResults": "Bu'aa laaboraatoorii",
+    "test": "Qorannoo",
+    "result": "Bu'aa",
+    "range": "Hanga idilee",
+    "flag": "Mallattoo",
+    "flags": {
+      "low": "Gadi aanaa",
+      "high": "Ol aanaa",
+      "abnormal": "Kan hin baratamne"
+    },
+    "servicesDone": "Tajaajila daawwannaa kanaan kenname",
+    "closing": "Dhukkubsataa kana waan ilaaltaniif galatoomaa. Argannoo keessan dhukkubsataa waliin nuuf deebisaa.",
+    "signature": "Maqaa fi mallattoo doktoraa",
+    "stamp": "Chaappaa kilinikaa"
   }
 }

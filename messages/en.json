@@ -196,7 +196,8 @@
     "notesErrorNotAllowed": "Only a doctor can write notes. Ask the owner to give you the doctor role.",
     "notesErrorCancelled": "This visit was cancelled, so notes cannot be added.",
     "notesErrorTooLong": "A note is too long. Shorten it and save again.",
-    "notesErrorGeneric": "The notes could not be saved. Check the connection and try again."
+    "notesErrorGeneric": "The notes could not be saved. Check the connection and try again.",
+    "referralLink": "Referral letter"
   },
   "services": {
     "title": "Services and prices",
@@ -529,5 +530,47 @@
       "needsDoctor": "Not included: needs the doctor role",
       "needsManager": "Not included: needs the owner or manager role"
     }
+  },
+  "referral": {
+    "title": "Referral letter",
+    "notSaved": "Type where the patient is going and why, then print. These two fields are printed only, not saved.",
+    "to": "Referred to",
+    "toExample": "e.g. Hawassa University Comprehensive Specialized Hospital",
+    "reason": "Reason for referral",
+    "print": "Print letter",
+    "backToVisit": "Back to the visit",
+    "letterHeading": "Referral letter",
+    "toLine": "To:",
+    "opening": "We are referring the patient below for further examination and care.",
+    "patient": "Patient",
+    "cardNo": "Card no.",
+    "sex": "Sex",
+    "sexes": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "age": "Age",
+    "years": "{n} years",
+    "phone": "Phone",
+    "address": "Address",
+    "visitDate": "Seen on",
+    "complaint": "Complaint",
+    "findings": "Findings",
+    "diagnosis": "Diagnosis",
+    "treatment": "Treatment given",
+    "labResults": "Laboratory results",
+    "test": "Test",
+    "result": "Result",
+    "range": "Normal range",
+    "flag": "Flag",
+    "flags": {
+      "low": "Low",
+      "high": "High",
+      "abnormal": "Abnormal"
+    },
+    "servicesDone": "Services given at this visit",
+    "closing": "Thank you for seeing this patient. Please send your findings back with the patient.",
+    "signature": "Doctor's name and signature",
+    "stamp": "Clinic stamp"
   }
 }

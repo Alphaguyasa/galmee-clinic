@@ -184,3 +184,27 @@
   }
 }
 
+
+/* Referral letter: A4 with normal margins; only the letter prints. */
+@page letter {
+  size: A4;
+  margin: 18mm 16mm;
+}
+@media print {
+  body:has(.letter-paper) *:not(:has(.letter-paper)):not(.letter-paper, .letter-paper *) {
+    display: none !important;
+  }
+  body:has(.letter-paper) *:has(.letter-paper) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .letter-paper {
+    page: letter;
+    border: 0;
+    padding: 0;
+    max-width: none;
+  }
+}

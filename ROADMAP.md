@@ -23,6 +23,8 @@
 - [x] Clinical role assignment UI (owner)
 - [x] Monthly report + CSV export
 - [x] Who owes: patients with an unpaid balance, oldest debt first, linked to the card
+- [x] Doctor's notes on the visit (complaint, findings, diagnosis, treatment), doctors only, shown on the patient card
+- [x] Referral letter print (to a hospital in Hawassa or Addis) with the visit summary
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
@@ -86,7 +88,7 @@
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
 - [x] `docs/DESIGN.md` written per the frontend guidelines (palette, type with Ethiopic support, layout wireframes, reviewed against generic defaults)
-- [ ] Tailwind theme tokens and `next/font` fonts from DESIGN.md
+- [x] Tailwind theme tokens and `next/font` fonts from DESIGN.md
 - [ ] `server-only` Data Access Layer in `src/server/dal/`; every Server Action validates with zod and re-checks auth + role
 - [x] Security headers and CSP with nonce (the security guidelines section 5)
 - [x] Cross-tenant RLS test extended to this product's tables and passing
