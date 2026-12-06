@@ -47,7 +47,8 @@
     "error": "Could not create the clinic. Please try again.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
     "errorRequired": "Fill in all three fields.",
-    "clinicName": "Clinic name"
+    "clinicName": "Clinic name",
+    "haveCode": "Joining a clinic as a doctor or staff? Enter your invite code"
   },
   "home": {
     "welcome": "Welcome, {name}"

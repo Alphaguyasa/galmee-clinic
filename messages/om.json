@@ -47,7 +47,8 @@
     "error": "Kiliinikii uumuun hin danda'amne. Maaloo irra deebi'ii yaali.",
     "errorPhone": "Lakkoofsa bilbila Itoophiyaa galchi, fkn 0911 234 567.",
     "errorRequired": "Bakkeewwan sadanuu guuti.",
-    "clinicName": "Maqaa kiliinikii"
+    "clinicName": "Maqaa kiliinikii",
+    "haveCode": "Akka ogeessa fayyaa ykn hojjetaatti kilinika makamuuf? Koodii affeerraa galchi"
   },
   "home": {
     "welcome": "Baga nagaan dhufte, {name}"
