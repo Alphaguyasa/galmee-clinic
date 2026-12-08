@@ -2,8 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { useReportError } from "@/components/errors/use-report-error";
 
-export default function AppError({ reset }: { error: Error; reset: () => void }) {
+export default function AppError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useReportError(error);
   const t = useTranslations("errors");
   const tCommon = useTranslations("common");
   return (

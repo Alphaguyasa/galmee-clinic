@@ -82,7 +82,7 @@
 - [ ] Telegram receipt
 - [ ] Data import from Excel/CSV
 - [x] Export all tenant data to Excel
-- [ ] Error monitoring hook (Sentry, DSN via env)
+- [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, route pattern only and long numbers removed, nothing sent while the DSN is unset
 - [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)

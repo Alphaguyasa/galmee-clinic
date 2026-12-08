@@ -37,7 +37,7 @@ Sign up on `/signup`: the first account creates a new clinic and becomes its own
 | `NEXT_PUBLIC_SUPABASE_URL` | `.env.local`, Vercel | The Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`, Vercel | The publishable (public) key. Row-level security decides what each signed-in user can read |
 
-Both are public by design and are the only values the app needs. Server-side keys (SMS, Telegram, payments) live only in Supabase Edge Function secrets; never put them in `.env.local`, Vercel or the repo.
+Both are public by design and are the only values the app needs. Optional, server only: `SENTRY_DSN` sends server errors (`src/instrumentation.ts`) and screens that crash in the browser (`src/actions/errors.ts`, signed-in users only, rate-limited) to Sentry, with the route pattern instead of the path and long numbers removed from messages; no cookies, query strings, form data or patient details. Unset means nothing is sent. Server-side keys (SMS, Telegram, payments) live only in Supabase Edge Function secrets; never put them in `.env.local`, Vercel or the repo.
 
 ## Checks
 
