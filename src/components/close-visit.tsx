@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ReceiptText } from "lucide-react";
+import { CloudOff, ReceiptText } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { closeAndBill } from "@/actions/visits";
 import { BirrInput } from "@/components/galmee/birr-input";
 import { Sheet } from "@/components/galmee/sheet";
@@ -11,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
-import { PAY_METHODS } from "@/server/validation";
+import { closeErrorKey, getOffline } from "@/lib/offline";
+import { closeVisitSchema, PAY_METHODS } from "@/server/validation";
 
 const ERROR_KEYS: Record<string, string> = {
   closed: "errorClosed",
@@ -54,6 +56,33 @@ export function CloseVisit({
   const [closeRef] = useState(() => crypto.randomUUID());
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [queued, setQueued] = useState(false);
+  const router = useRouter();
+  const tOff = useTranslations("offline");
+
+  /** No network: keep the bill on this phone; the same close_ref makes the replay safe. */
+  async function queueBill(input: { visitId: string; paid: string; method: string; reference: string; due: string; closeRef: string }) {
+    const parsed = closeVisitSchema.safeParse(input);
+    if (!parsed.success) {
+      const field = parsed.error.issues[0]?.path[0];
+      setError(t(field === "reference" ? "billErrorReference" : field === "paid" ? "billErrorAmount" : "errorGeneric"));
+      return;
+    }
+    const d = parsed.data;
+    const r = await getOffline().engine.callOrQueue("cl_close_visit_and_bill", {
+      p_visit: d.visitId,
+      p_paid: d.paid,
+      p_method: d.method,
+      p_reference: d.reference ?? null,
+      p_due: d.due ?? null,
+      p_client_ref: d.closeRef,
+    });
+    if (r.status === "queued") setQueued(true);
+    else if (r.status === "ok") {
+      setOpen(false);
+      router.refresh();
+    } else setError(tOff(closeErrorKey(r.error.message)));
+  }
 
   const amount = typedAmount(paid);
   const left = amount === null ? null : Math.round((total - amount) * 100) / 100;
@@ -69,19 +98,39 @@ export function CloseVisit({
   return (
     <>
       {labPending ? <p className="text-sm text-muted-foreground">{t("billLabWaiting")}</p> : null}
-      <Button type="button" className="h-12 w-full" disabled={labPending} onClick={openSheet}>
+      {queued ? <p className="text-sm text-muted-foreground">{tOff("billWaiting")}</p> : null}
+      <Button type="button" className="h-12 w-full" disabled={labPending || queued} onClick={openSheet}>
         <ReceiptText aria-hidden />
         {t("closeAndBill")}
       </Button>
 
       <Sheet open={open} onClose={() => setOpen(false)} title={t("closeAndBill")} closeLabel={t("billCancel")}>
+        {queued ? (
+          <div className="grid gap-4">
+            <p role="status" className="flex items-start gap-2 rounded-md border border-warning p-3">
+              <CloudOff className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden />
+              {tOff("billQueued", { amount: formatBirr(amount ?? 0, locale) })}
+            </p>
+            <Button type="button" variant="outline" className="h-12" onClick={() => setOpen(false)}>
+              {tOff("done")}
+            </Button>
+          </div>
+        ) : (
         <form
           className="grid gap-4"
           onSubmit={(e) => {
             e.preventDefault();
             start(async () => {
               setError(null);
-              const r = await closeAndBill({ visitId, paid, method, reference, due: credit ? due : "", closeRef });
+              const input = { visitId, paid, method, reference, due: credit ? due : "", closeRef };
+              if (!navigator.onLine) return queueBill(input);
+              let r;
+              try {
+                r = await closeAndBill(input);
+              } catch {
+                // The request did not get through (network dropped): keep the bill on this phone.
+                return queueBill(input);
+              }
               if (r.ok) setOpen(false);
               else setError(t(ERROR_KEYS[r.code] ?? "errorGeneric"));
             });
@@ -181,6 +230,7 @@ export function CloseVisit({
             {pending ? t("billSaving") : credit ? t("billConfirmCredit") : t("billConfirm")}
           </Button>
         </form>
+        )}
       </Sheet>
     </>
   );

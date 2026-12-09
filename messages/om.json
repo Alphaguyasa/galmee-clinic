@@ -573,5 +573,16 @@
     "closing": "Dhukkubsataa kana waan ilaaltaniif galatoomaa. Argannoo keessan dhukkubsataa waliin nuuf deebisaa.",
     "signature": "Maqaa fi mallattoo doktoraa",
     "stamp": "Chaappaa kilinikaa"
+  },
+  "offline": {
+    "queuedBill": "Herrega daawwannaa · {amount} fudhatame",
+    "billQueued": "Interneetiin hin jiru. Herregni ({amount} fudhatame) bilbila kana irratti olkaa'ameera; yeroo interneetiin deebi'u ni galmaa'a. Nagaheen yeroo sana qophaa'a.",
+    "done": "Xumureera",
+    "error_visit_closed": "Daawwannaan kun duraan cufamee herregni isaa hojjetameera. Nagahee isaa ilaalaa, achii kana haqaa.",
+    "error_lab_pending": "Daawwannaa kanaaf bu'aan laabiraatoorii hin galle.",
+    "error_overpayment": "Maallaqa waliigala daawwannaa caalu.",
+    "error_balance_due": "Herrega gar-tokkoon liqiin dhiisuu kan danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "error_other": "Sarvarichi herrega kana hin fudhanne. Daawwannaa mirkaneessaa irra deebi'aa herrega hojjedhaa.",
+    "billWaiting": "Herregni kun hanga interneetiin deebi'utti bilbila kana irratti eega; si'a lama herregamuu hin danda'u."
   }
 }

@@ -43,7 +43,7 @@
 - [x] Customers: list, search by name/phone, detail with balance
 - [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator
+- [x] Offline queue for the main money action with sync status indicator: close and bill is kept on the phone without internet (same close reference, replayed on reconnect), header chip and waiting list
 
 ## M2: Galmee Clinic features
 

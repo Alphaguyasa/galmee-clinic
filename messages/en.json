@@ -573,5 +573,16 @@
     "closing": "Thank you for seeing this patient. Please send your findings back with the patient.",
     "signature": "Doctor's name and signature",
     "stamp": "Clinic stamp"
+  },
+  "offline": {
+    "queuedBill": "Visit bill · {amount} taken",
+    "billQueued": "No internet. The bill ({amount} taken) is saved on this phone and will be recorded when the internet is back. The receipt is ready then.",
+    "done": "Done",
+    "error_visit_closed": "This visit was already closed and billed. Check its receipt, then remove this one.",
+    "error_lab_pending": "A lab result is still missing for this visit.",
+    "error_overpayment": "More money than the visit total.",
+    "error_balance_due": "Only the owner or a manager can leave part of a bill on credit.",
+    "error_other": "The server refused this bill. Check the visit and bill it again.",
+    "billWaiting": "This bill is waiting on this phone for the internet; it cannot be billed twice."
   }
 }
