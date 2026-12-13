@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { accessWindowStart, summarizeCardOpenings, type StaffAccess } from "@/lib/card-access";
+import { accessWindowStart, nameOpenings, summarizeCardOpenings, type CardOpening, type StaffAccess } from "@/lib/card-access";
 import { getSession } from "./session";
 
 /** Enough for a busy week of a small clinic; the screen says so when the cap is reached. */
@@ -36,4 +36,17 @@ export async function getCardAccess(): Promise<CardAccessDTO | null> {
     return { since, total: views.data.length, capped: views.data.length === MAX_VIEWS, staff: summarizeCardOpenings(views.data, people.data, patients) };
   }
   return { since, total: views.data.length, capped: views.data.length === MAX_VIEWS, staff };
+}
+
+/** The last openings of one patient's card, with who opened it. Owner and manager only; null for anyone else. */
+export async function getCardOpenings(patientId: string, limit = 10): Promise<CardOpening[] | null> {
+  const { profile } = await getSession();
+  if (profile.role !== "owner" && profile.role !== "manager") return null;
+  const supabase = await createClient();
+  const [views, people] = await Promise.all([
+    supabase.from("cl_card_views").select("viewer_id, viewed_at").eq("patient_id", patientId).order("viewed_at", { ascending: false }).limit(limit),
+    supabase.from("profiles").select("user_id, full_name, role").limit(200),
+  ]);
+  if (views.error || people.error) return null;
+  return nameOpenings(views.data, people.data);
 }

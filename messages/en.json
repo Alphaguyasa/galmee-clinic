@@ -320,7 +320,9 @@
     "statementAmount": "Amount",
     "statementBalance": "Balance",
     "lineDebt": "Left on credit",
-    "lineRepayment": "Paid"
+    "lineRepayment": "Paid",
+    "openedBy": "Who opened this card (last {count})",
+    "openedByFormer": "Former staff member"
   },
   "income": {
     "title": "Income by service",

@@ -320,7 +320,9 @@
     "statementAmount": "መጠን",
     "statementBalance": "ቀሪ",
     "lineDebt": "በዱቤ የቀረ",
-    "lineRepayment": "የተከፈለ"
+    "lineRepayment": "የተከፈለ",
+    "openedBy": "ይህን ካርድ የከፈቱ (የመጨረሻዎቹ {count})",
+    "openedByFormer": "የቀድሞ ሠራተኛ"
   },
   "income": {
     "title": "ገቢ በአገልግሎት",

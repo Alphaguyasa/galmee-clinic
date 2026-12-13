@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accessWindowStart, summarizeCardOpenings } from "./card-access";
+import { accessWindowStart, nameOpenings, summarizeCardOpenings } from "./card-access";
 
 const view = (viewer: string, patient: string, at: string) => ({ viewer_id: viewer, patient_id: patient, viewed_at: at });
 
@@ -51,5 +51,21 @@ describe("summarizeCardOpenings", () => {
 describe("accessWindowStart", () => {
   it("is seven days before now", () => {
     expect(accessWindowStart(new Date("2026-12-13T19:00:00Z"))).toBe("2026-12-06T19:00:00.000Z");
+  });
+});
+
+describe("nameOpenings", () => {
+  it("names each opening, newest first, and keeps unknown openers", () => {
+    const rows = nameOpenings(
+      [
+        { viewer_id: "u1", viewed_at: "2026-12-10T08:00:00Z" },
+        { viewer_id: "gone", viewed_at: "2026-12-12T08:00:00Z" },
+      ],
+      [{ user_id: "u1", full_name: "Reception One", role: "staff" }],
+    );
+    expect(rows).toEqual([
+      { userId: "gone", fullName: null, at: "2026-12-12T08:00:00Z" },
+      { userId: "u1", fullName: "Reception One", at: "2026-12-10T08:00:00Z" },
+    ]);
   });
 });

@@ -320,7 +320,9 @@
     "statementAmount": "Hanga",
     "statementBalance": "Hambaa",
     "lineDebt": "Liqiin hafe",
-    "lineRepayment": "Kan kaffalame"
+    "lineRepayment": "Kan kaffalame",
+    "openedBy": "Kaardii kana eenyutu bane ({count} dhumaa)",
+    "openedByFormer": "Hojjetaa duraanii"
   },
   "income": {
     "title": "Galii tajaajilaan",

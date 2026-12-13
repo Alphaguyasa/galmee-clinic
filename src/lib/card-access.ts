@@ -61,3 +61,13 @@ export function summarizeCardOpenings(views: readonly CardViewRow[], people: rea
     })
     .sort((a, b) => b.openings - a.openings || (a.lastAt < b.lastAt ? 1 : a.lastAt > b.lastAt ? -1 : 0));
 }
+
+export type CardOpening = { userId: string; fullName: string | null; at: string };
+
+/** One patient's card openings with the opener's name, newest first. */
+export function nameOpenings(views: readonly { viewer_id: string; viewed_at: string }[], people: readonly PersonRow[]): CardOpening[] {
+  const names = new Map(people.map((p) => [p.user_id, p.full_name]));
+  return [...views]
+    .sort((a, b) => (a.viewed_at < b.viewed_at ? 1 : a.viewed_at > b.viewed_at ? -1 : 0))
+    .map((v) => ({ userId: v.viewer_id, fullName: names.get(v.viewer_id) ?? null, at: v.viewed_at }));
+}

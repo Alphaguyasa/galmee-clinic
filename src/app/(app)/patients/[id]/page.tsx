@@ -16,6 +16,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { OPEN_STATUSES } from "@/lib/visit-status";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
+import { getCardOpenings } from "@/server/dal/card-access";
 import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/server/dal/patient-card";
 import { PayBalance } from "@/components/pay-balance";
 import { BookAppointment } from "@/components/book-appointment";
@@ -33,12 +34,14 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
   if (!patient) notFound();
 
   const today = clinicToday();
-  const [roles, visits, statement, upcoming, doctors, t, tPatients, tQueue, tLab, tAppt, rawLocale] = await Promise.all([
+  // After openPatientCard, so this opening is already in the list.
+  const [roles, visits, statement, upcoming, doctors, openings, t, tPatients, tQueue, tLab, tAppt, rawLocale] = await Promise.all([
     getClinicalRoles(),
     getCardVisits(id),
     getStatement(patient.customerId),
     getUpcomingForPatient(patient.customerId, today),
     listDoctors(),
+    getCardOpenings(id),
     getTranslations("card"),
     getTranslations("patients"),
     getTranslations("queue"),
@@ -258,6 +261,22 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
             ))
           )}
         </section>
+      ) : null}
+
+      {openings && openings.length > 0 ? (
+        <details className="group rounded-md border bg-card">
+          <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-medium">{t("openedBy", { count: openings.length })}</summary>
+          <ul className="grid gap-1 border-t px-4 py-3 text-sm">
+            {openings.map((o, i) => (
+              <li key={`${o.userId}-${o.at}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <span className="min-w-0 break-words">{o.fullName ?? t("openedByFormer")}</span>
+                <span className="num text-muted-foreground">
+                  {formatEthiopianDate(clinicDayOf(o.at), locale, { withEra: false })} {clinicClock(o.at)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
       ) : null}
 
       <p className="text-xs text-muted-foreground">{t("loggedNote")}</p>
