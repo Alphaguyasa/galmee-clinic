@@ -1,12 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { LogOut } from "lucide-react";
-import { logout } from "@/actions/auth";
 import { AppNav } from "@/components/app-nav";
 import { OfflineBanner } from "@/components/galmee/offline-banner";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/logo";
+import { LogoutButton } from "@/components/logout-button";
 import { OfflineSync } from "@/components/offline-sync";
-import { Button } from "@/components/ui/button";
 
 type ShellProps = {
   tenantName: string;
@@ -38,7 +36,7 @@ function TenantBadge({
 }
 
 export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, canManage, showLab, children }: ShellProps) {
-  const [t, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
+  const tCommon = await getTranslations("common");
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] print:block">
       <a
@@ -57,12 +55,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           </div>
           <OfflineSync role={role} />
           <LanguageSwitcher />
-          <form action={logout}>
-            <Button variant="outline" size="sm" className="w-full">
-              <LogOut aria-hidden />
-              {t("logout")}
-            </Button>
-          </form>
+          <LogoutButton variant="side" />
         </div>
       </aside>
 
@@ -74,16 +67,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
               <OfflineSync role={role} />
             </span>
             <LanguageSwitcher inverse />
-            <form action={logout}>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t("logout")}
-                className="text-primary-foreground hover:bg-white/15 hover:text-primary-foreground"
-              >
-                <LogOut aria-hidden />
-              </Button>
-            </form>
+            <LogoutButton variant="header" />
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} />

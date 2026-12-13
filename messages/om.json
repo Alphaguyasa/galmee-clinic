@@ -36,7 +36,8 @@
     "errorInvalid": "Imeelii ykn jechi icciitii dogoggora.",
     "errorGeneric": "Rakkoon uumame. Maaloo irra deebi'ii yaali.",
     "errorPassword": "Jechi icciitii yoo xiqqaate arfiilee 10 ta'uu qaba.",
-    "errorEmail": "Imeelii sirrii galchi."
+    "errorEmail": "Imeelii sirrii galchi.",
+    "logoutWaiting": "{count, plural, one {Kaffaltiin cufame tokko ammallee bilbila kana irraa hin ergamne. Interneetii walqunnamsiisii hanga ergamutti eegi, sana booda ba'i.} other {Kaffaltiiwwan cufaman # ammallee bilbila kana irraa hin ergamne. Interneetii walqunnamsiisii hanga ergamanitti eegi, sana booda ba'i.}}"
   },
   "onboarding": {
     "title": "Kiliinikii keessan qopheessaa",
