@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Eye } from "lucide-react";
 import { StaffRoleToggles } from "@/components/staff-roles";
 import { StaffScreen } from "@/components/staff/staff-screen";
 import { staffStrings } from "@/lib/galmee/staff";
@@ -62,6 +64,12 @@ export default async function StaffPage() {
           ))}
         </ul>
         <p className="text-sm text-muted-foreground">{t("privacyNote")}</p>
+        {canInvite ? (
+          <Link href="/access" className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <Eye className="size-4" aria-hidden />
+            {t("accessLink")}
+          </Link>
+        ) : null}
       </section>
     </div>
   );

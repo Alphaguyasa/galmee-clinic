@@ -284,7 +284,8 @@
     },
     "privacyNote": "The owner does not read notes or lab results unless the owner also has the Doctor role.",
     "errorNotAllowed": "Only the owner can change roles.",
-    "errorGeneric": "Could not save. Try again."
+    "errorGeneric": "Could not save. Try again.",
+    "accessLink": "Who opened patient cards this week"
   },
   "card": {
     "balance": "Owes the clinic",
@@ -586,5 +587,18 @@
     "error_other": "The server refused this bill. Check the visit and bill it again.",
     "billWaiting": "This bill is waiting on this phone for the internet; it cannot be billed twice.",
     "waitingMark": "Bill waiting"
+  },
+  "access": {
+    "title": "Patient cards opened",
+    "intro": "Every opening of a patient card is recorded. Last 7 days, since {since}, by person.",
+    "back": "Back to staff",
+    "openings": "Openings",
+    "patients": "Different patients",
+    "recent": "Last patients opened",
+    "formerStaff": "Former staff member",
+    "removedPatient": "Removed patient",
+    "empty": "No patient card was opened in the last 7 days.",
+    "capped": "Only the latest {count} openings are counted here; the full record is in the Excel export.",
+    "note": "Only the owner and managers see this page. Reading a card here does not open it."
   }
 }

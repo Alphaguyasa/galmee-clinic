@@ -284,7 +284,8 @@
     },
     "privacyNote": "Abbaan qabeenyaa gahee Doktoraa yoo hin qabaanne yaadannoo fi bu'aa laabraatoorii hin dubbisu.",
     "errorNotAllowed": "Gahee jijjiiruu kan danda'u abbaa qabeenyaa qofa.",
-    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali."
+    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali.",
+    "accessLink": "Torban kana eenyutu kaardii dhukkubsataa bane"
   },
   "card": {
     "balance": "Kiliinikaaf kan irraa qabu",
@@ -586,5 +587,18 @@
     "error_other": "Sarvarichi herrega kana hin fudhanne. Daawwannaa mirkaneessaa irra deebi'aa herrega hojjedhaa.",
     "billWaiting": "Herregni kun hanga interneetiin deebi'utti bilbila kana irratti eega; si'a lama herregamuu hin danda'u.",
     "waitingMark": "Kaffaltii eeggata"
+  },
+  "access": {
+    "title": "Kaardii dhukkubsataa banaman",
+    "intro": "Kaardiin dhukkubsataa yeroo banamu hundi ni galmaa'a. Guyyoota 7 darban, {since} irraa kaasee, namaan.",
+    "back": "Gara hojjettootaatti deebi'i",
+    "openings": "Banamuu",
+    "patients": "Dhukkubsattoota adda addaa",
+    "recent": "Dhukkubsattoota dhiyoo banaman",
+    "formerStaff": "Hojjetaa duraanii",
+    "removedPatient": "Dhukkubsataa haqame",
+    "empty": "Guyyoota 7 darban keessa kaardiin dhukkubsataa tokkollee hin banamne.",
+    "capped": "Asitti kan lakkaa'aman {count} dhumaa qofa; galmeen guutuun faayilii Excel keessa jira.",
+    "note": "Fuula kana abbaa qabeenyaa fi hoji-gaggeessitoota qofatu arga. Asitti ilaaluun kaardii hin banu."
   }
 }

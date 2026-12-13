@@ -1,0 +1,39 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import { accessWindowStart, summarizeCardOpenings, type StaffAccess } from "@/lib/card-access";
+import { getSession } from "./session";
+
+/** Enough for a busy week of a small clinic; the screen says so when the cap is reached. */
+const MAX_VIEWS = 5000;
+
+export type CardAccessDTO = { since: string; total: number; capped: boolean; staff: StaffAccess[] };
+
+/**
+ * Patient-card openings in the last 7 days, per staff member. Owner and manager only (the
+ * `cl_card_views` policy enforces the same); null for anyone else.
+ */
+export async function getCardAccess(): Promise<CardAccessDTO | null> {
+  const { profile } = await getSession();
+  if (profile.role !== "owner" && profile.role !== "manager") return null;
+  const supabase = await createClient();
+  const since = accessWindowStart();
+  const [views, people] = await Promise.all([
+    supabase
+      .from("cl_card_views")
+      .select("viewer_id, patient_id, viewed_at")
+      .gte("viewed_at", since)
+      .order("viewed_at", { ascending: false })
+      .limit(MAX_VIEWS),
+    supabase.from("profiles").select("user_id, full_name, role").limit(200),
+  ]);
+  if (views.error || people.error) throw new Error("card_access_failed");
+  const staff = summarizeCardOpenings(views.data, people.data, []);
+  // Names only for the few patients shown in each person's recent list.
+  const ids = [...new Set(staff.flatMap((s) => s.recent.map((r) => r.patientId)))];
+  if (ids.length > 0) {
+    const { data: patients, error } = await supabase.from("cl_patients").select("id, card_no, full_name").in("id", ids);
+    if (error) throw new Error("card_access_failed");
+    return { since, total: views.data.length, capped: views.data.length === MAX_VIEWS, staff: summarizeCardOpenings(views.data, people.data, patients) };
+  }
+  return { since, total: views.data.length, capped: views.data.length === MAX_VIEWS, staff };
+}
