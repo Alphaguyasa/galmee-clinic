@@ -16,6 +16,8 @@ Phone width (360 px), English, sample data:
 | --- | --- | --- |
 | ![Today's queue](docs/screenshots/queue-en-360.png) | ![Patient card](docs/screenshots/patient-card-en-360.png) | ![Income by service](docs/screenshots/income-en-360.png) |
 
+Showing it to a clinic: [the five-minute demo](docs/DEMO.md), ending with a bill taken in airplane mode.
+
 ## Run it locally
 
 Needs Node.js 22 and npm.
