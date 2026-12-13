@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { StaffRoleToggles } from "@/components/staff-roles";
 import { StaffScreen } from "@/components/staff/staff-screen";
+import { staffStrings } from "@/lib/galmee/staff";
 import { listStaffRoles } from "@/server/dal/clinical-roles";
 import { getSession } from "@/server/dal/session";
 import { getStaffOverview } from "@/server/dal/staff";
@@ -24,6 +25,8 @@ export default async function StaffPage() {
 
   return (
     <div className="mx-auto grid w-full max-w-xl gap-8">
+      {/* The shared staff list titles itself with an h2; the page's own title is for screen readers. */}
+      <h1 className="sr-only">{staffStrings(locale).title}</h1>
       {overview ? (
         <StaffScreen
           lang={locale}
