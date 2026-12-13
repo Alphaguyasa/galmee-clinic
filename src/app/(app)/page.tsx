@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { buttonVariants } from "@/components/ui/button";
 import { VisitStatusBadge } from "@/components/visit-status-badge";
+import { WaitingBillMark, WaitingBillsProvider } from "@/components/waiting-bills";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
@@ -89,28 +90,31 @@ export default async function QueuePage() {
           }
         />
       ) : (
-        <ListSheet aria-label={t("title")}>
-          {ordered.map((v) => (
-            <ListRow
-              key={v.id}
-              href={`/visits/${v.id}`}
-              mark={
-                <span className="num grid size-10 place-items-center rounded-md bg-primary text-lg font-bold text-primary-foreground">
-                  <span className="sr-only">{t("queueNo")} </span>
-                  {v.queueNo}
-                </span>
-              }
-              title={v.fullName}
-              sub={
-                <span className="flex items-center gap-2">
-                  <CardNoTab cardNo={v.cardNo} label={t("cardNo")} className="h-6 min-w-10 text-sm" />
-                </span>
-              }
-              right={<VisitStatusBadge status={v.status} />}
-              className={v.status === "done" ? "opacity-70" : undefined}
-            />
-          ))}
-        </ListSheet>
+        <WaitingBillsProvider>
+          <ListSheet aria-label={t("title")}>
+            {ordered.map((v) => (
+              <ListRow
+                key={v.id}
+                href={`/visits/${v.id}`}
+                mark={
+                  <span className="num grid size-10 place-items-center rounded-md bg-primary text-lg font-bold text-primary-foreground">
+                    <span className="sr-only">{t("queueNo")} </span>
+                    {v.queueNo}
+                  </span>
+                }
+                title={v.fullName}
+                sub={
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <CardNoTab cardNo={v.cardNo} label={t("cardNo")} className="h-6 min-w-10 text-sm" />
+                    {v.status !== "done" ? <WaitingBillMark visitId={v.id} /> : null}
+                  </span>
+                }
+                right={<VisitStatusBadge status={v.status} />}
+                className={v.status === "done" ? "opacity-70" : undefined}
+              />
+            ))}
+          </ListSheet>
+        </WaitingBillsProvider>
       )}
 
       {session.profile.role === "owner" ? (

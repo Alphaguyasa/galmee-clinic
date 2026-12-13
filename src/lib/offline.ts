@@ -49,3 +49,12 @@ export function closeErrorKey(message: string): string {
 export function waitingBillFor(entries: readonly QueueEntry[], visitId: string): QueueEntry | undefined {
   return entries.find((e) => e.state === "pending" && e.rpc === "cl_close_visit_and_bill" && e.args.p_visit === visitId);
 }
+
+/** Visits whose bill waits on this phone (for the queue list). */
+export function waitingVisitIds(entries: readonly QueueEntry[]): Set<string> {
+  const ids = new Set<string>();
+  for (const e of entries) {
+    if (e.state === "pending" && e.rpc === "cl_close_visit_and_bill" && typeof e.args.p_visit === "string") ids.add(e.args.p_visit);
+  }
+  return ids;
+}

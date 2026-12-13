@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
 
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
-import { closeErrorKey, toRpcArgs, waitingBillFor } from "./offline";
+import { closeErrorKey, toRpcArgs, waitingBillFor, waitingVisitIds } from "./offline";
 
 describe("toRpcArgs", () => {
   it("moves the kit's client_ref into close-and-bill's close_ref", () => {
@@ -45,5 +45,20 @@ describe("waitingBillFor", () => {
   it("ignores refused bills, other visits and other calls", () => {
     expect(waitingBillFor([entry(1, "b", "dead"), entry(2, "a"), entry(3, "b", "pending", "other")], "b")).toBeUndefined();
     expect(waitingBillFor([], "b")).toBeUndefined();
+  });
+});
+
+describe("waitingVisitIds", () => {
+  it("lists the visits with a bill still waiting, once each", () => {
+    const e = (seq: number, visit: unknown, state: QueueEntry["state"] = "pending"): QueueEntry => ({
+      seq,
+      client_ref: `r${seq}`,
+      rpc: "cl_close_visit_and_bill",
+      args: { p_visit: visit },
+      state,
+      attempts: 0,
+      created_at: seq,
+    });
+    expect([...waitingVisitIds([e(1, "a"), e(2, "a"), e(3, "b", "dead"), e(4, 7), e(5, "c")])]).toEqual(["a", "c"]);
   });
 });

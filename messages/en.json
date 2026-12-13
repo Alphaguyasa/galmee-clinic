@@ -584,6 +584,7 @@
     "error_overpayment": "More money than the visit total.",
     "error_balance_due": "Only the owner or a manager can leave part of a bill on credit.",
     "error_other": "The server refused this bill. Check the visit and bill it again.",
-    "billWaiting": "This bill is waiting on this phone for the internet; it cannot be billed twice."
+    "billWaiting": "This bill is waiting on this phone for the internet; it cannot be billed twice.",
+    "waitingMark": "Bill waiting"
   }
 }

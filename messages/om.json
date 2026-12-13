@@ -584,6 +584,7 @@
     "error_overpayment": "Maallaqa waliigala daawwannaa caalu.",
     "error_balance_due": "Herrega gar-tokkoon liqiin dhiisuu kan danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
     "error_other": "Sarvarichi herrega kana hin fudhanne. Daawwannaa mirkaneessaa irra deebi'aa herrega hojjedhaa.",
-    "billWaiting": "Herregni kun hanga interneetiin deebi'utti bilbila kana irratti eega; si'a lama herregamuu hin danda'u."
+    "billWaiting": "Herregni kun hanga interneetiin deebi'utti bilbila kana irratti eega; si'a lama herregamuu hin danda'u.",
+    "waitingMark": "Kaffaltii eeggata"
   }
 }
