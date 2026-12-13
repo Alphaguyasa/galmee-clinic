@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CloudOff, ReceiptText } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
-import { closeErrorKey, getOffline } from "@/lib/offline";
+import { useSyncState } from "@/lib/galmee/use-sync-state";
+import { closeErrorKey, getOffline, waitingBillFor } from "@/lib/offline";
 import { closeVisitSchema, PAY_METHODS } from "@/server/validation";
 
 const ERROR_KEYS: Record<string, string> = {
@@ -59,6 +60,32 @@ export function CloseVisit({
   const [queued, setQueued] = useState(false);
   const router = useRouter();
   const tOff = useTranslations("offline");
+  const [{ queue, engine }] = useState(getOffline);
+  const syncState = useSyncState(engine);
+  const [waitingOnPhone, setWaitingOnPhone] = useState(false);
+  const sawWaiting = useRef(false);
+
+  // A bill for this visit may already wait on this phone (the page was reloaded from its saved
+  // copy while offline). Re-checked whenever the queue changes: it clears once the bill lands,
+  // and a refused bill frees the button again.
+  useEffect(() => {
+    let live = true;
+    void queue.list("pending").then((entries) => {
+      if (!live) return;
+      const found = Boolean(waitingBillFor(entries, visitId));
+      setWaitingOnPhone(found);
+      if (found) sawWaiting.current = true;
+      else if (sawWaiting.current) {
+        // It was waiting and has left the line (recorded or refused): show the button again.
+        sawWaiting.current = false;
+        setQueued(false);
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [queue, visitId, syncState]);
+  const waiting = queued || waitingOnPhone;
 
   /** No network: keep the bill on this phone; the same close_ref makes the replay safe. */
   async function queueBill(input: { visitId: string; paid: string; method: string; reference: string; due: string; closeRef: string }) {
@@ -69,7 +96,7 @@ export function CloseVisit({
       return;
     }
     const d = parsed.data;
-    const r = await getOffline().engine.callOrQueue("cl_close_visit_and_bill", {
+    const r = await engine.callOrQueue("cl_close_visit_and_bill", {
       p_visit: d.visitId,
       p_paid: d.paid,
       p_method: d.method,
@@ -98,8 +125,8 @@ export function CloseVisit({
   return (
     <>
       {labPending ? <p className="text-sm text-muted-foreground">{t("billLabWaiting")}</p> : null}
-      {queued ? <p className="text-sm text-muted-foreground">{tOff("billWaiting")}</p> : null}
-      <Button type="button" className="h-12 w-full" disabled={labPending || queued} onClick={openSheet}>
+      {waiting ? <p className="text-sm text-muted-foreground">{tOff("billWaiting")}</p> : null}
+      <Button type="button" className="h-12 w-full" disabled={labPending || waiting} onClick={openSheet}>
         <ReceiptText aria-hidden />
         {t("closeAndBill")}
       </Button>

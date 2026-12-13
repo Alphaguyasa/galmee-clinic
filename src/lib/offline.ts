@@ -1,6 +1,6 @@
 "use client";
 
-import { createOfflineQueue, type OfflineQueue } from "@/lib/galmee/offline-queue";
+import { createOfflineQueue, type OfflineQueue, type QueueEntry } from "@/lib/galmee/offline-queue";
 import { createSyncEngine, type RpcCall, type SyncEngine } from "@/lib/galmee/offline-sync";
 import { createClient } from "@/lib/supabase/client";
 
@@ -39,4 +39,13 @@ export function closeErrorKey(message: string): string {
     if (message.includes(code)) return `error_${code}`;
   }
   return "error_other";
+}
+
+/**
+ * The bill for this visit still waiting on this phone, if any. A reload of the
+ * saved visit page forgets the "queued" note; this lets the screen find it
+ * again so the same visit is not billed a second time with a new reference.
+ */
+export function waitingBillFor(entries: readonly QueueEntry[], visitId: string): QueueEntry | undefined {
+  return entries.find((e) => e.state === "pending" && e.rpc === "cl_close_visit_and_bill" && e.args.p_visit === visitId);
 }
