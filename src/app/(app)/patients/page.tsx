@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { ClipboardList, Search, UserPlus, Users } from "lucide-react";
+import { ClipboardList, FileUp, Search, UserPlus, Users } from "lucide-react";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -11,6 +11,7 @@ import { ageInYears } from "@/lib/age";
 import { QueueButton } from "@/components/queue-button";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { searchPatients } from "@/server/dal/patients";
+import { getSession } from "@/server/dal/session";
 import { getOpenVisits } from "@/server/dal/visits";
 import { cleanPatientQuery } from "@/server/validation";
 
@@ -18,10 +19,12 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const q = cleanPatientQuery(params.q);
   const newCardNo = Number(params.new) || null;
-  const [patients, t, tQueue, format] = await Promise.all([
+  const [patients, t, tQueue, tImport, session, format] = await Promise.all([
     searchPatients(q),
     getTranslations("patients"),
     getTranslations("queue"),
+    getTranslations("patientImport"),
+    getSession(),
     getFormatter(),
   ]);
   const openVisits = await getOpenVisits(patients.map((p) => p.id));
@@ -35,6 +38,13 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
           {t("register")}
         </Link>
       </div>
+
+      {session.profile.role === "owner" || session.profile.role === "manager" ? (
+        <Link href="/patients/import" className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+          <FileUp aria-hidden />
+          {tImport("link")}
+        </Link>
+      ) : null}
 
       <form role="search" action="/patients" className="flex gap-2">
         <label htmlFor="q" className="sr-only">

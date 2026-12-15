@@ -80,7 +80,7 @@
 
 - [x] Receipt printing (58/80 mm thermal)
 - [ ] Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: patients from a CSV saved from Excel (English, Amharic or Afaan Oromo column names), every row checked first with the reason a row is left out, each patient gets a new card number and the old-to-new card list can be downloaded to relabel folders (owner and manager)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, route pattern only and long numbers removed, nothing sent while the DSN is unset
 - [x] README: setup, env vars, deploy steps

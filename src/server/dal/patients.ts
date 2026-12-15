@@ -70,3 +70,12 @@ export async function registerPatient(input: PatientInput): Promise<RegisterResu
   if (!row) return { ok: false };
   return { ok: true, id, cardNo: row.card_no };
 }
+
+/** Name and phone of every patient (for the import's "already a patient" check). */
+export async function listPatientKeys(): Promise<{ fullName: string; phone: string | null }[]> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("cl_patients").select("full_name, phone").limit(20_000);
+  if (error) throw new Error("patients_failed");
+  return data.map((r) => ({ fullName: r.full_name, phone: r.phone }));
+}

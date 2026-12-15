@@ -602,5 +602,41 @@
     "empty": "No patient card was opened in the last 7 days.",
     "capped": "Only the latest {count} openings are counted here; the full record is in the Excel export.",
     "note": "Only the owner and managers see this page. Reading a card here does not open it."
+  },
+  "patientImport": {
+    "back": "Patients",
+    "title": "Import patients",
+    "intro": "Move your card book or Excel list in: save the sheet as CSV with a name column (and phone, sex, age, address, old card number if you have them). Each patient gets a new card number; the list of old and new numbers is shown at the end so you can relabel the folders.",
+    "file": "CSV file",
+    "fileHelp": "Up to {max} patients at a time. First row: column names (Name, Phone, Sex, Age, Address, Card).",
+    "tooBig": "This file is too big. Split it into smaller files.",
+    "checking": "Checking the file…",
+    "willAdd": "{count, plural, one {# patient will be added.} other {# patients will be added.}}",
+    "noOldCard": "No old card number column found: the new numbers will not be matched to old folders.",
+    "tooMany": "Only the first {max} rows are taken; import the rest in a second file.",
+    "leftOut": "{count, plural, one {# row left out} other {# rows left out}}",
+    "problemLine": "Row {line}:",
+    "problem": {
+      "name": "no name (2 to 120 letters)",
+      "phone": "phone number not recognised",
+      "sex": "sex not recognised (F/M)",
+      "age": "age not a whole number from 0 to 120",
+      "duplicateInFile": "same name and phone as an earlier row",
+      "alreadyAPatient": "already a patient here"
+    },
+    "add": "{count, plural, one {Add # patient} other {Add # patients}}",
+    "adding": "Adding…",
+    "added": "{count, plural, one {# patient added.} other {# patients added.}}",
+    "failed": "Not added (try again): rows {lines}.",
+    "download": "Download old and new card numbers",
+    "csvOld": "Old card",
+    "csvNew": "New card",
+    "csvName": "Name",
+    "error": {
+      "notAllowed": "Only the owner or a manager can import patients.",
+      "empty": "The file has no rows.",
+      "noName": "No name column found. Name the column Name, ሙሉ ስም or Maqaa."
+    },
+    "link": "Import from Excel"
   }
 }

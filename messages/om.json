@@ -602,5 +602,41 @@
     "empty": "Guyyoota 7 darban keessa kaardiin dhukkubsataa tokkollee hin banamne.",
     "capped": "Asitti kan lakkaa'aman {count} dhumaa qofa; galmeen guutuun faayilii Excel keessa jira.",
     "note": "Fuula kana abbaa qabeenyaa fi hoji-gaggeessitoota qofatu arga. Asitti ilaaluun kaardii hin banu."
+  },
+  "patientImport": {
+    "back": "Dhukkubsattoota",
+    "title": "Dhukkubsattoota galchi",
+    "intro": "Galmee kaardii ykn tarree Excel kee galchi: waraqaa sana kan utubaa maqaa qabu (yoo jiraate bilbila, saala, umurii, teessoo, lakkoofsa kaardii duraanii) CSV godhii olkaa'i. Dhukkubsataan hundi lakkoofsa kaardii haaraa argata; faayiloota irra deebi'anii moggaasuuf tarreen lakkoofsa duraanii fi haaraa dhuma irratti ni mul'ata.",
+    "file": "Faayila CSV",
+    "fileHelp": "Yeroo tokkotti hanga dhukkubsattoota {max}. Sararri jalqabaa maqaa utubaalee (Maqaa, Bilbila, Saala, Umurii, Teessoo, Kaardii).",
+    "tooBig": "Faayilli kun baay'ee guddaa dha. Faayiloota xixiqqootti qoodi.",
+    "checking": "Faayilli qoratamaa jira…",
+    "willAdd": "{count, plural, one {Dhukkubsataan # ni dabalama.} other {Dhukkubsattoonni # ni dabalamu.}}",
+    "noOldCard": "Utubaan lakkoofsa kaardii duraanii hin argamne: lakkoofsonni haaraan faayiloota duraanii wajjin hin walsimatan.",
+    "tooMany": "Sararoota jalqabaa {max} qofatu fudhatama; kan hafe faayila lammaffaan galchi.",
+    "leftOut": "{count, plural, one {Sararri # hafe} other {Sararoonni # hafan}}",
+    "problemLine": "Sarara {line}:",
+    "problem": {
+      "name": "maqaan hin jiru (qubee 2 hanga 120)",
+      "phone": "lakkoofsi bilbilaa hin beekamne",
+      "sex": "saalli hin beekamne (Dh/Dhi)",
+      "age": "umuriin lakkoofsa guutuu 0 hanga 120 miti",
+      "duplicateInFile": "maqaa fi bilbila sarara duraa wajjin tokko",
+      "alreadyAPatient": "asitti duraanuu dhukkubsataa dha"
+    },
+    "add": "{count, plural, one {Dhukkubsataa # dabali} other {Dhukkubsattoota # dabali}}",
+    "adding": "Dabalamaa jira…",
+    "added": "{count, plural, one {Dhukkubsataan # dabalame.} other {Dhukkubsattoonni # dabalaman.}}",
+    "failed": "Kan hin dabalamne (irra deebi'ii yaali): sararoota {lines}.",
+    "download": "Lakkoofsa kaardii duraanii fi haaraa buusi",
+    "csvOld": "Kaardii duraanii",
+    "csvNew": "Kaardii haaraa",
+    "csvName": "Maqaa",
+    "error": {
+      "notAllowed": "Dhukkubsattoota galchuu kan danda'u abbaa qabeenyaa ykn hoggantoota qofa.",
+      "empty": "Faayilli sarara hin qabu.",
+      "noName": "Utubaan maqaa hin argamne. Utubaa sana Name, ሙሉ ስም ykn Maqaa jedhii moggaasi."
+    },
+    "link": "Excel irraa galchi"
   }
 }
