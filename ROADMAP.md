@@ -97,3 +97,4 @@
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Log out on a shared phone leaves no saved patient pages behind (and waits while closed bills are still queued)
 - [x] Owner and managers see who opened patient cards in the last 7 days, per staff member (openings, different patients, the last five opened), from the card-opening log
+- [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (visit notes kept from reception and the lab, card openings recorded), payments that cannot be edited, billing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
