@@ -16,7 +16,7 @@
 
 - [x] Daily income by service screen
 - [x] Patient card (visits, labs, balance) screen, every opening logged
-- [ ] Attachments upload on the patient card
+- [ ] Attachments upload on the patient card (screen built for doctors and lab staff: photo or PDF up to 5 MB, large photos made smaller on the phone, kind and name, open, remove from the card; switches on with the database part)
 - [x] Appointment calendar on `bookings` + day-before SMS rows
 - [x] Partial payment + statement
 - [x] Telegram-to-doctor on lab completion (notifications row)

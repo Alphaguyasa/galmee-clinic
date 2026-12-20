@@ -183,8 +183,13 @@ export type Database = {
       }
       cl_attachments: {
         Row: {
+          /** Added by the pending attachments change; absent until it is applied. */
+          bytes: number | null
           created_at: string
           id: string
+          kind: string
+          removed_at: string | null
+          removed_by: string | null
           mime_type: string | null
           patient_id: string
           storage_path: string
@@ -1434,6 +1439,14 @@ export type Database = {
           p_starts_at: string
         }
         Returns: string
+      }
+      cl_add_attachment: {
+        Args: { p_bytes: number; p_kind: string; p_mime: string; p_path: string; p_patient: string; p_title: string }
+        Returns: string
+      }
+      cl_remove_attachment: {
+        Args: { p_id: string }
+        Returns: boolean
       }
       cl_close_visit_and_bill: {
         Args: {

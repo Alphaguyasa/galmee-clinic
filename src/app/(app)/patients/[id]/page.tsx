@@ -19,6 +19,9 @@ import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getCardOpenings } from "@/server/dal/card-access";
 import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/server/dal/patient-card";
 import { PayBalance } from "@/components/pay-balance";
+import { PatientAttachments } from "@/components/patient-attachments";
+import { listAttachments } from "@/server/dal/attachments";
+import { getSession } from "@/server/dal/session";
 import { BookAppointment } from "@/components/book-appointment";
 import { clinicClock, clinicDayOf } from "@/lib/appointments";
 import { getUpcomingForPatient, listDoctors } from "@/server/dal/appointments";
@@ -52,7 +55,12 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
-  const labs = seesLabs ? await getCardLabs(id) : [];
+  const [labs, files, session] = await Promise.all([
+    seesLabs ? getCardLabs(id) : Promise.resolve([]),
+    seesLabs ? listAttachments(id) : Promise.resolve({ enabled: false, rows: [] }),
+    getSession(),
+  ]);
+  const tFiles = await getTranslations("attachments");
   const openVisit = visits.find((v) => (OPEN_STATUSES as readonly string[]).includes(v.status));
 
   const details = [
@@ -206,6 +214,15 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
           </ListSheet>
         )}
       </section>
+
+      {files.enabled ? (
+        <section aria-labelledby="files" className="grid gap-2">
+          <h2 id="files" className="text-lg font-bold">
+            {tFiles("heading")}
+          </h2>
+          <PatientAttachments patientId={id} tenantId={session.tenant.id} rows={files.rows} canRemoveAny={isDoctor} />
+        </section>
+      ) : null}
 
       {seesLabs ? (
         <section aria-labelledby="labs" className="grid gap-2">

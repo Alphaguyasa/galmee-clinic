@@ -638,5 +638,38 @@
       "noName": "Utubaan maqaa hin argamne. Utubaa sana Name, ሙሉ ስም ykn Maqaa jedhii moggaasi."
     },
     "link": "Excel irraa galchi"
+  },
+  "attachments": {
+    "heading": "Faayiloota",
+    "empty": "Kaardii kana irra ammallee faayilli hin jiru.",
+    "addTitle": "Faayila dabali",
+    "file": "Suuraa ykn PDF",
+    "fileHint": "Bu'aa laboraatoorii, gabaasa raajii, xalayaa riferaalaa, galmee waraqaa durii. Hanga MB 5; suuraaleen gurguddoon bilbila irratti xiqqeeffamu.",
+    "kindLabel": "Maali?",
+    "titleLabel": "Maqaa",
+    "upload": "Fe'i",
+    "uploading": "Fe'amaa jira…",
+    "saved": "Faayilli kaardiitti dabalameera.",
+    "remove": "{title} haqi",
+    "removeConfirm": "“{title}” kaardii irraa haa haqamu? Faayilli galmee keessatti ni turu garuu siʼachi hin mulʼatu.",
+    "kind": {
+      "lab": "Bu'aa laboraatoorii",
+      "imaging": "Raajii / altiraasaawundii",
+      "referral": "Xalayaa riferaalaa",
+      "record": "Galmee waraqaa durii",
+      "other": "Kan biraa"
+    },
+    "error": {
+      "pick": "Jalqaba suuraa ykn PDF filadhaa.",
+      "type": "Suuraalee (JPEG, PNG, WebP) fi PDF qofa.",
+      "size": "Faayilli MB 5 ol ta'a.",
+      "title": "Faayilichaaf maqaa kennaa.",
+      "not_permitted": "Faayila dabaluu kan danda'an doktoroota fi hojjettoota laboraatoorii qofa; kan nama biraa haquu kan danda'u doktora qofa.",
+      "upload": "Fe'uun hin milkoofne. Neetworkii mirkaneessaatii irra deebi'aa yaalaa.",
+      "missing": "Faayilli hin geenye. Irra deebi'aa yaalaa.",
+      "not_found": "Dhukkubsataan hin argamne.",
+      "unavailable": "Faayiloonni ammallee hin banamne.",
+      "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
+    }
   }
 }

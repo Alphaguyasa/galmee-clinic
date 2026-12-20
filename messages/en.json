@@ -638,5 +638,38 @@
       "noName": "No name column found. Name the column Name, ሙሉ ስም or Maqaa."
     },
     "link": "Import from Excel"
+  },
+  "attachments": {
+    "heading": "Files",
+    "empty": "No files on this card yet.",
+    "addTitle": "Add a file",
+    "file": "Photo or PDF",
+    "fileHint": "Lab printout, X-ray report, referral letter, old paper record. Up to 5 MB; large photos are made smaller on the phone.",
+    "kindLabel": "What is it?",
+    "titleLabel": "Name",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "saved": "File added to the card.",
+    "remove": "Remove {title}",
+    "removeConfirm": "Remove “{title}” from the card? The file is kept in the record but no longer shown.",
+    "kind": {
+      "lab": "Lab result",
+      "imaging": "X-ray / ultrasound",
+      "referral": "Referral letter",
+      "record": "Old paper record",
+      "other": "Other"
+    },
+    "error": {
+      "pick": "Choose a photo or PDF first.",
+      "type": "Only photos (JPEG, PNG, WebP) and PDF files.",
+      "size": "The file is larger than 5 MB.",
+      "title": "Give the file a name.",
+      "not_permitted": "Only doctors and lab staff can add files, and only a doctor can remove someone else's.",
+      "upload": "The upload did not go through. Check the network and try again.",
+      "missing": "The file did not arrive. Try again.",
+      "not_found": "Patient not found.",
+      "unavailable": "Files are not switched on yet.",
+      "generic": "Could not save. Try again."
+    }
   }
 }
