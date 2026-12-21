@@ -151,6 +151,8 @@
     "billReference": "የቴሌብር ግብይት ቁጥር",
     "billDue": "የሚመለስበት ቀን",
     "billOptional": "(አማራጭ)",
+    "billDueAdd": "የሚመለስበትን ቀን ጨምር",
+    "billDueRemove": "ቀን አያስፈልግም",
     "billConfirm": "ክፍያ ተቀብለህ ዝጋ",
     "billConfirmCredit": "በዱቤ ዝጋ",
     "billSaving": "በማስቀመጥ ላይ…",

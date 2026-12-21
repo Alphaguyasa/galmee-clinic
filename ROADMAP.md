@@ -26,6 +26,10 @@
 - [x] Doctor's notes on the visit (complaint, findings, diagnosis, treatment), doctors only, shown on the patient card
 - [x] Referral letter print (to a hospital in Hawassa or Addis) with the visit summary
 
+## M-polish: everyday details
+
+- [x] Appointment and credit pay-back days picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past appointment day is flagged before booking; the pay-back day can be added or removed
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes

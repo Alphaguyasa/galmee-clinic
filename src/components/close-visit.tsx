@@ -12,6 +12,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
+import { EthDateFields } from "@/components/galmee/period-picker";
+import { addisDay, isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
+import { fieldsToDay } from "@/lib/galmee/period-picker";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { useSyncState } from "@/lib/galmee/use-sync-state";
 import { closeErrorKey, getOffline, waitingBillFor } from "@/lib/offline";
 import { closeVisitSchema, PAY_METHODS } from "@/server/validation";
@@ -236,11 +240,26 @@ export function CloseVisit({
 
           {credit ? (
             canCredit ? (
+              // Pay-back day in the Ethiopian calendar (or none).
               <div className="grid gap-2">
-                <Label htmlFor="due">
-                  {t("billDue")} <span className="font-normal text-muted-foreground">{t("billOptional")}</span>
-                </Label>
-                <Input id="due" type="date" value={due} onChange={(e) => setDue(e.target.value)} />
+                {due ? (
+                  <>
+                    <EthDateFields legend={t("billDue")} lang={locale} today={shiftDay(addisDay(), 366)} value={isoToEth(due)} onChange={(e) => setDue(fieldsToDay(e))} />
+                    <p className="text-sm font-semibold">{formatEthiopianDate(due, locale)}</p>
+                    <Button type="button" variant="ghost" className="min-h-12 justify-self-start px-0 underline underline-offset-4" onClick={() => setDue("")}>
+                      {t("billDueRemove")}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm font-medium">
+                      {t("billDue")} <span className="font-normal text-muted-foreground">{t("billOptional")}</span>
+                    </p>
+                    <Button type="button" variant="outline" className="min-h-12 justify-self-start" onClick={() => setDue(shiftDay(addisDay(), 7))}>
+                      {t("billDueAdd")}
+                    </Button>
+                  </>
+                )}
               </div>
             ) : (
               <p className="rounded-md border border-warning bg-warning/10 p-3 text-sm">{t("billErrorBalance")}</p>

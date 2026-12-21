@@ -151,6 +151,8 @@
     "billReference": "Telebirr transaction number",
     "billDue": "Pay back by",
     "billOptional": "(optional)",
+    "billDueAdd": "Add a pay-back day",
+    "billDueRemove": "No pay-back day",
     "billConfirm": "Take payment and close",
     "billConfirmCredit": "Close with credit",
     "billSaving": "Saving…",

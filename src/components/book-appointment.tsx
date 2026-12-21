@@ -11,6 +11,9 @@ import { Label } from "@/components/ui/label";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { APPOINTMENT_MINUTES } from "@/lib/appointments";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { EthDateFields } from "@/components/galmee/period-picker";
+import { isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
+import { fieldsToDay } from "@/lib/galmee/period-picker";
 
 /** Reception books a patient in with a doctor; the database refuses a doctor's double booking. */
 export function BookAppointment({
@@ -35,6 +38,7 @@ export function BookAppointment({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const validDay = /^\d{4}-\d{2}-\d{2}$/.test(day);
+  const pastDay = validDay && day < today;
 
   if (doctors.length === 0) return <p className="text-sm text-muted-foreground">{t("noDoctors")}</p>;
 
@@ -92,21 +96,15 @@ export function BookAppointment({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="grid min-w-0 gap-2">
-              <Label htmlFor="ap-day">{t("date")}</Label>
-              <Input id="ap-day" type="date" min={today} value={day} onChange={(e) => setDay(e.target.value)} className="h-12" required />
-            </div>
-            <div className="grid min-w-0 gap-2">
-              <Label htmlFor="ap-time">{t("time")}</Label>
-              <Input id="ap-time" type="time" step={300} value={time} onChange={(e) => setTime(e.target.value)} className="num h-12" required />
-            </div>
+          {/* The day is picked in the Ethiopian calendar; years start a year ahead so bookings can cross the new year. */}
+          <EthDateFields legend={t("date")} lang={locale} today={shiftDay(today, 366)} value={isoToEth(validDay ? day : today)} onChange={(e) => setDay(fieldsToDay(e))} />
+          <p className={`-mt-2 text-sm font-medium ${pastDay ? "text-destructive" : "text-muted-foreground"}`} aria-live="polite">
+            {pastDay ? t("errors.in_past") : formatEthiopianDate(day, locale)}
+          </p>
+          <div className="grid min-w-0 gap-2">
+            <Label htmlFor="ap-time">{t("time")}</Label>
+            <Input id="ap-time" type="time" step={300} value={time} onChange={(e) => setTime(e.target.value)} className="num h-12" required />
           </div>
-          {validDay ? (
-            <p className="-mt-2 text-sm font-medium text-muted-foreground" aria-live="polite">
-              {formatEthiopianDate(day, locale)}
-            </p>
-          ) : null}
 
           <fieldset className="grid gap-2">
             <legend className="mb-2 text-sm font-medium">{t("minutes")}</legend>
@@ -136,7 +134,7 @@ export function BookAppointment({
               {error}
             </p>
           ) : null}
-          <Button type="submit" className="h-12" disabled={pending || !doctorId}>
+          <Button type="submit" className="h-12" disabled={pending || !doctorId || pastDay}>
             {t("save")}
           </Button>
         </form>

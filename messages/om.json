@@ -151,6 +151,8 @@
     "billReference": "Lakkoofsa daldala Telebirr",
     "billDue": "Guyyaa deebisuu",
     "billOptional": "(filannoo)",
+    "billDueAdd": "Guyyaa deebisuu dabali",
+    "billDueRemove": "Guyyaa deebisuu malee",
     "billConfirm": "Kaffaltii fudhii cufi",
     "billConfirmCredit": "Liqiidhaan cufi",
     "billSaving": "Olkaa'aa jira…",
