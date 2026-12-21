@@ -22,6 +22,8 @@ import { PayBalance } from "@/components/pay-balance";
 import { PatientAttachments } from "@/components/patient-attachments";
 import { listAttachments } from "@/server/dal/attachments";
 import { getSession } from "@/server/dal/session";
+import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { balanceShareText } from "@/lib/galmee/balance-share";
 import { BookAppointment } from "@/components/book-appointment";
 import { clinicClock, clinicDayOf } from "@/lib/appointments";
 import { getUpcomingForPatient, listDoctors } from "@/server/dal/appointments";
@@ -168,6 +170,18 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
               ))}
             </tbody>
           </table>
+          <div className="px-3 pb-2">
+            <ShareTextButton
+              lang={locale}
+              text={balanceShareText({
+                lang: locale,
+                business: session.tenant.name,
+                name: patient.fullName,
+                balance: Math.max(patient.balance, 0),
+                entries: statement.map((l) => ({ at: l.at, kind: l.type === "debt" ? "debt" : "paid", amount: l.amount })),
+              })}
+            />
+          </div>
         </details>
       ) : null}
 

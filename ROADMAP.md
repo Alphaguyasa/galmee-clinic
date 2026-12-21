@@ -29,6 +29,7 @@
 ## M-polish: everyday details
 
 - [x] Appointment and credit pay-back days picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a past appointment day is flagged before booking; the pay-back day can be added or removed
+- [x] Share a patient's bill statement from the phone's share menu (Telegram, WhatsApp, SMS, or copy): balance and the last 5 entries, money only
 
 ## M0: Foundation (shared pattern for all Galmee products)
 
