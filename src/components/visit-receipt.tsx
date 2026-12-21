@@ -71,7 +71,7 @@ export function VisitReceipt(props: {
           </button>
         ))}
       </div>
-      <ReceiptPreview {...props} width={width} />
+      <ReceiptPreview {...props} paper={width} />
       <Button type="button" variant="outline" className="h-12 w-full" onClick={() => window.print()}>
         <Printer aria-hidden />
         {t("receiptPrint")}
