@@ -13,6 +13,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
 import { clinicToday, getTodayQueue } from "@/server/dal/visits";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
 
@@ -129,6 +130,8 @@ export default async function QueuePage() {
           </a>
         </section>
       ) : null}
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
