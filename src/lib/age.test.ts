@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { ageInYears, birthDateForAge } from "./age";
+import { ageInYears, birthDateAfterEdit, birthDateForAge } from "./age";
 import { cleanPatientQuery, patientSchema } from "@/server/validation";
 
 const today = new Date(Date.UTC(2026, 10, 12));
 
 describe("age", () => {
+  it("saving a patient again keeps the birth date while the age is the same", () => {
+    expect(birthDateAfterEdit("1992-03-05", 34, today)).toBe("1992-03-05");
+    expect(birthDateAfterEdit("1992-03-05", 35, today)).toBe("1991-11-12");
+    expect(birthDateAfterEdit(null, 2, today)).toBe("2024-11-12");
+    expect(birthDateAfterEdit("1992-03-05", undefined, today)).toBeUndefined();
+  });
   it("round-trips an age through the stored birth date", () => {
     expect(birthDateForAge(34, today)).toBe("1992-11-12");
     expect(ageInYears(birthDateForAge(34, today), today)).toBe(34);

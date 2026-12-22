@@ -1,27 +1,43 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
-import { addPatient, type PatientFormState } from "@/actions/patients";
+import { addPatient, editPatient, type PatientFormState } from "@/actions/patients";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-/** Register a patient. The client reference makes a double tap create one patient, not two. */
-export function PatientForm() {
+export type PatientFormValues = { id: string; fullName: string; phone: string; sex: "female" | "male" | null; age: string; address: string };
+
+/**
+ * Register a patient, or correct one (`patient`). The client reference makes a double tap create one
+ * patient, not two.
+ */
+export function PatientForm({ patient }: { patient?: PatientFormValues }) {
   const t = useTranslations("patients");
   const [clientRef] = useState(() => crypto.randomUUID());
-  const [state, action, pending] = useActionState<PatientFormState, FormData>(addPatient, undefined);
+  const [state, action, pending] = useActionState<PatientFormState, FormData>(patient ? editPatient : addPatient, undefined);
   const error = state?.error;
 
   return (
-    <form action={action} className="grid gap-5" noValidate>
+    <form
+      className="grid gap-5"
+      noValidate
+      onSubmit={(e) => {
+        // Not `action={...}`: React would empty the form after a refused save (a wrong phone, no connection).
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+    >
       <input type="hidden" name="clientRef" value={clientRef} />
+      {patient ? <input type="hidden" name="patientId" value={patient.id} /> : null}
       <div className="grid gap-2">
         <Label htmlFor="fullName">{t("fullName")}</Label>
         <Input
           id="fullName"
           name="fullName"
+          defaultValue={patient?.fullName}
           required
           minLength={2}
           maxLength={120}
@@ -37,6 +53,7 @@ export function PatientForm() {
         <Input
           id="phone"
           name="phone"
+          defaultValue={patient?.phone}
           type="tel"
           inputMode="tel"
           autoComplete="off"
@@ -55,7 +72,7 @@ export function PatientForm() {
               key={sex}
               className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-md border bg-card font-medium has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring"
             >
-              <input type="radio" name="sex" value={sex} className="size-4 accent-primary" />
+              <input type="radio" name="sex" value={sex} defaultChecked={patient?.sex === sex} className="size-4 accent-primary" />
               {t(sex)}
             </label>
           ))}
@@ -68,6 +85,7 @@ export function PatientForm() {
         <Input
           id="age"
           name="age"
+          defaultValue={patient?.age}
           inputMode="numeric"
           pattern="[0-9]*"
           maxLength={3}
@@ -81,15 +99,15 @@ export function PatientForm() {
         <Label htmlFor="address">
           {t("address")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
         </Label>
-        <Input id="address" name="address" maxLength={200} autoComplete="off" />
+        <Input id="address" name="address" defaultValue={patient?.address} maxLength={200} autoComplete="off" />
       </div>
       {error ? (
         <p id="form-error" role="alert" className="text-sm font-medium text-destructive">
-          {t(error)}
+          {t(error === "errorGeneric" && patient ? "errorEdit" : error)}
         </p>
       ) : null}
       <Button type="submit" size="lg" disabled={pending}>
-        {pending ? t("saving") : t("register")}
+        {pending ? t("saving") : t(patient ? "save" : "register")}
       </Button>
     </form>
   );

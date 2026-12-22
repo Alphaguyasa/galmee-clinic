@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { summarizeIncome, type DailyIncome, type IncomeVisit } from "@/lib/income";
 import { monthRange, summarizeByDay, weekRange, type EthMonth, type MonthlyIncome } from "@/lib/month-report";
@@ -11,16 +12,22 @@ async function closedVisits(fromDay: string, toDay: string): Promise<(IncomeVisi
   const { profile } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") return null;
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("cl_visits")
-    .select("closed_at, paid_total, debt_posted, cl_visit_services(service_id, service_name, kind, line_total, reversed_at)")
-    .eq("status", "done")
-    .gte("closed_at", `${fromDay}T00:00:00+03:00`)
-    .lt("closed_at", `${toDay}T00:00:00+03:00`)
-    .order("closed_at", { ascending: true })
-    .limit(10000);
-  if (error) throw new Error("income_failed");
-  return data.map((v) => ({
+  const { rows, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("cl_visits")
+        .select("closed_at, paid_total, debt_posted, cl_visit_services(service_id, service_name, kind, line_total, reversed_at)")
+        .eq("status", "done")
+        .gte("closed_at", `${fromDay}T00:00:00+03:00`)
+        .lt("closed_at", `${toDay}T00:00:00+03:00`)
+        .order("closed_at", { ascending: true })
+        .order("id")
+        .range(from, to),
+    50_000,
+  );
+  // A total with visits missing would be a wrong number shown as a right one.
+  if (capped) throw new Error("income_too_many_visits");
+  return rows.map((v) => ({
     day: v.closed_at ? addisDay(v.closed_at) : fromDay,
     paidTotal: Number(v.paid_total),
     debtPosted: Number(v.debt_posted),

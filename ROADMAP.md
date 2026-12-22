@@ -94,9 +94,9 @@
 
 - [x] Call the next patient from the queue: the number and name with the doctor now, one button for the next waiting number, "did not come" moves a patient to the end with a new number, and patients who were passed over stay in sight; two phones cannot call past each other, and the queue reloads by itself
 - [x] Queue number by SMS from the visit (the phone can be a relative's; clinic name and numbers only, once per visit); the SMS leaves once the clinic's SMS sender is switched on
-- [ ] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
-- [ ] Change a service's name or price; bills already made keep their old price
-- [ ] Reports, statements and the import's duplicate check read every row, however busy the clinic is
+- [x] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
+- [x] Change a service's name or price; bills already made keep their old price
+- [x] Reports, statements and the import's duplicate check read every row, however busy the clinic is
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 

@@ -49,6 +49,9 @@ export const patientSchema = z.object({
 });
 export type PatientInput = z.output<typeof patientSchema>;
 
+export const patientEditSchema = patientSchema.extend({ patientId: z.string().uuid() });
+export type PatientEditInput = z.output<typeof patientEditSchema>;
+
 /** Search text for patients: letters (any script), digits, spaces and + only, at most 60 characters. */
 export function cleanPatientQuery(raw: unknown): string {
   return String(raw ?? "")
@@ -71,6 +74,7 @@ export const serviceSchema = z.object({
     .pipe(z.string().regex(/^\d{1,9}(\.\d{1,2})?$/))
     .transform(Number),
 });
+export const serviceEditSchema = serviceSchema.extend({ id: z.string().uuid() });
 export type ServiceInput = z.output<typeof serviceSchema>;
 
 const birrAmount = z

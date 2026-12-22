@@ -101,7 +101,13 @@
     "errorName": "Enter the patient's full name.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567, or leave it empty.",
     "errorAge": "Enter the age as a whole number of years, 0 to 120.",
-    "errorGeneric": "Could not register the patient. Please try again."
+    "errorGeneric": "Could not register the patient. Please try again.",
+    "backToCard": "Back to the card",
+    "editTitle": "Correct details",
+    "editIntro": "Everything on this form is saved as it stands. Visits, bills and the card number stay the same.",
+    "editLink": "Correct details",
+    "save": "Save",
+    "errorEdit": "Could not save. Check the connection and try again."
   },
   "queue": {
     "title": "Today's queue",
@@ -131,7 +137,6 @@
       "nobodyWaiting": "Nobody is waiting to be called.",
       "called": "No. {no} was called.",
       "missed": "Did not come: move to the end",
-      "missedFor": "{name} did not come: move to the end of the queue",
       "passed": "Passed over, still waiting",
       "requeued": "New number: {no}, at the end of the queue.",
       "ticketTitle": "Queue number by SMS",
@@ -264,7 +269,12 @@
     "errorPrice": "Enter the price in birr, for example 150 or 150.50.",
     "errorDuplicate": "A service with this name already exists.",
     "errorNotAllowed": "Only the owner or a manager can change prices.",
-    "errorGeneric": "Could not save. Try again."
+    "errorGeneric": "Could not save. Try again.",
+    "edit": "Change",
+    "editFor": "Change {name}",
+    "save": "Save",
+    "cancel": "Close",
+    "priceNote": "Bills already made keep their old price."
   },
   "lab": {
     "title": "Lab",

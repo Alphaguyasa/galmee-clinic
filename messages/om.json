@@ -101,7 +101,13 @@
     "errorName": "Maqaa guutuu dhukkubsataa galchi.",
     "errorPhone": "Lakkoofsa bilbilaa Itoophiyaa galchi, fkn 0911 234 567, yookaan duwwaa dhiisi.",
     "errorAge": "Umurii waggaa guutuun galchi, 0 hanga 120.",
-    "errorGeneric": "Dhukkubsataa galmeessuun hin danda'amne. Irra deebi'ii yaali."
+    "errorGeneric": "Dhukkubsataa galmeessuun hin danda'amne. Irra deebi'ii yaali.",
+    "backToCard": "Gara kaardiitti deebi'i",
+    "editTitle": "Odeeffannoo sirreessi",
+    "editIntro": "Wanti unka kana irra jiru hundi akkuma jirutti olkaa'ama. Daawwannaan, kaffaltiin fi lakkoofsi kaardii hin jijjiiraman.",
+    "editLink": "Odeeffannoo sirreessi",
+    "save": "Olkaa'i",
+    "errorEdit": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessii irra deebi'ii yaali."
   },
   "queue": {
     "title": "Tarree har'aa",
@@ -131,7 +137,6 @@
       "nobodyWaiting": "Kan waamamuuf eegu hin jiru.",
       "called": "Lak. {no} waamameera.",
       "missed": "Hin dhufne: gara dhumaatti dabarsi",
-      "missedFor": "{name} hin dhufne: gara dhuma tarreetti dabarsi",
       "passed": "Kan irra darbame, ammas eegaa jiran",
       "requeued": "Lakkoofsa haaraa: {no}, dhuma tarree irratti.",
       "ticketTitle": "Lakkoofsa tarree SMSn",
@@ -264,7 +269,12 @@
     "errorPrice": "Gatii birriin galchi, fkn 150 yookaan 150.50.",
     "errorDuplicate": "Tajaajilli maqaa kanaan duraan jira.",
     "errorNotAllowed": "Gatii jijjiiruu kan danda'u abbaa qabeenyaa yookaan hoogganaa qofa.",
-    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali."
+    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali.",
+    "edit": "Jijjiiri",
+    "editFor": "{name} jijjiiri",
+    "save": "Olkaa'i",
+    "cancel": "Cufi",
+    "priceNote": "Kaffaltiin duraan hojjetame gatii duraaniin tura."
   },
   "lab": {
     "title": "Laabraatoorii",

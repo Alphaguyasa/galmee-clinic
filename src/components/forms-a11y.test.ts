@@ -18,15 +18,18 @@ import { CloseVisit } from "./close-visit";
 import { LabResultsForm } from "./lab-results-form";
 import { PatientForm } from "./patient-form";
 import { PayBalance } from "./pay-balance";
+import { QueueTicket } from "./queue-ticket";
+import { ServiceForm } from "./service-form";
 import { VisitNotesForm } from "./visit-notes-form";
 
 // Forms post to server actions and use the app router; the check only renders them.
-vi.mock("@/actions/patients", () => ({ addPatient: async () => undefined }));
+vi.mock("@/actions/patients", () => ({ addPatient: async () => undefined, editPatient: async () => undefined }));
+vi.mock("@/actions/services", () => ({ addService: async () => undefined, editService: async () => undefined }));
 vi.mock("@/actions/repayments", () => ({ payBalance: async () => undefined }));
 vi.mock("@/actions/labs", () => ({ requestLabTest: async () => undefined, saveLabResults: async () => undefined }));
 vi.mock("@/actions/appointments", () => ({ book: async () => undefined }));
 vi.mock("@/actions/visit-notes", () => ({ saveNotes: async () => undefined }));
-vi.mock("@/actions/visits", () => ({ closeAndBill: async () => undefined }));
+vi.mock("@/actions/visits", () => ({ closeAndBill: async () => undefined, requeue: async () => undefined, sendTicket: async () => undefined }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push() {}, refresh() {}, replace() {} }), usePathname: () => "/" }));
 
 const MESSAGES = { en, am, om } as const;
@@ -35,6 +38,9 @@ const Intl = NextIntlClientProvider as unknown as FC<{ locale: string; messages:
 
 const cases: [string, () => ReactElement][] = [
   ["PatientForm", () => createElement(PatientForm)],
+  ["PatientForm (edit)", () => createElement(PatientForm, { patient: { id: "p1", fullName: "Chaltu Abebe", phone: "", sex: "female", age: "36", address: "" } })],
+  ["QueueTicket", () => createElement(QueueTicket, { visitId: "v1", patientName: "Chaltu Abebe", phone: null, sentAt: null, waiting: true })],
+  ["ServiceForm (edit)", () => createElement(ServiceForm, { service: { id: "s1", name: "CBC", kind: "lab", price: 250 } })],
   ["PayBalance", () => createElement(PayBalance, { patientId: "p1", owed: 45000 })],
   ["LabResultsForm", () => createElement(LabResultsForm, { orderId: "o1", testName: "CBC" })],
   ["BookAppointment", () => createElement(BookAppointment, { patientId: "p1", doctors: [{ userId: "d1", fullName: "Dr. Meron" }], today: "2026-12-21" })],

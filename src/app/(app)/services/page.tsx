@@ -1,12 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ListChecks } from "lucide-react";
-import { toggleService } from "@/actions/services";
 import { EmptyState } from "@/components/galmee/empty-state";
-import { ListRow, ListSheet } from "@/components/galmee/list-row";
+import { ListSheet } from "@/components/galmee/list-row";
+import { ServiceActions } from "@/components/service-actions";
 import { ServiceForm } from "@/components/service-form";
-import { Button } from "@/components/ui/button";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
+import { cn } from "@/lib/utils";
 import { listServices } from "@/server/dal/services";
 import { getSession } from "@/server/dal/session";
 
@@ -33,31 +33,19 @@ export default async function ServicesPage() {
         ) : (
           <ListSheet aria-label={t("title")}>
             {services.map((s) => (
-              <ListRow
-                key={s.id}
-                title={s.name}
-                sub={
-                  <span>
-                    {t(`kinds.${s.kind}`)}
-                    {s.active ? null : ` · ${t("inactive")}`}
-                  </span>
-                }
-                className={s.active ? undefined : "bg-muted/50"}
-                right={
-                  <>
-                    <span className="num font-semibold">{formatBirr(s.price, locale)}</span>
-                    {canEdit ? (
-                      <form action={toggleService}>
-                        <input type="hidden" name="id" value={s.id} />
-                        <input type="hidden" name="active" value={String(!s.active)} />
-                        <Button type="submit" variant="ghost" size="sm" aria-label={`${s.active ? t("deactivate") : t("activate")}: ${s.name}`}>
-                          {s.active ? t("deactivate") : t("activate")}
-                        </Button>
-                      </form>
-                    ) : null}
-                  </>
-                }
-              />
+              <li key={s.id} className={cn("grid gap-2 p-3", !s.active && "bg-muted/50")}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="grid min-w-0 gap-0.5">
+                    <p className="font-semibold break-words">{s.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {t(`kinds.${s.kind}`)}
+                      {s.active ? null : ` · ${t("inactive")}`}
+                    </p>
+                  </div>
+                  <span className="num shrink-0 font-semibold">{formatBirr(s.price, locale)}</span>
+                </div>
+                {canEdit ? <ServiceActions service={s} /> : null}
+              </li>
             ))}
           </ListSheet>
         )}

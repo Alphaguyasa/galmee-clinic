@@ -1,7 +1,8 @@
 import "server-only";
-import { birthDateForAge } from "@/lib/age";
+import { birthDateAfterEdit, birthDateForAge } from "@/lib/age";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
-import type { PatientInput } from "@/server/validation";
+import type { PatientEditInput, PatientInput } from "@/server/validation";
 import { getSession } from "./session";
 
 export type PatientRowDTO = {
@@ -71,11 +72,30 @@ export async function registerPatient(input: PatientInput): Promise<RegisterResu
   return { ok: true, id, cardNo: row.card_no };
 }
 
+/** Saves corrected details through the clinic RPC, which also keeps the name on the patient's credit account in step. */
+export async function updatePatient(input: PatientEditInput): Promise<boolean> {
+  await getSession();
+  const supabase = await createClient();
+  const { data: now, error: readError } = await supabase.from("cl_patients").select("birth_date").eq("id", input.patientId).maybeSingle();
+  if (readError || !now) return false;
+  const { error } = await supabase.rpc("cl_update_patient", {
+    p_patient: input.patientId,
+    p_full_name: input.fullName,
+    p_phone: input.phone,
+    p_sex: input.sex,
+    p_birth_date: birthDateAfterEdit(now.birth_date, input.age),
+    p_address: input.address,
+  });
+  return !error;
+}
+
 /** Name and phone of every patient (for the import's "already a patient" check). */
 export async function listPatientKeys(): Promise<{ fullName: string; phone: string | null }[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase.from("cl_patients").select("full_name, phone").limit(20_000);
-  if (error) throw new Error("patients_failed");
-  return data.map((r) => ({ fullName: r.full_name, phone: r.phone }));
+  const { rows } = await readPages(
+    (from, to) => supabase.from("cl_patients").select("full_name, phone").order("card_no").order("id").range(from, to),
+    100_000,
+  );
+  return rows.map((r) => ({ fullName: r.full_name, phone: r.phone }));
 }

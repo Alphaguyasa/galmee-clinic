@@ -33,6 +33,20 @@ export async function createService(input: ServiceInput): Promise<ServiceWriteRe
   return { ok: false, code: error.code === "23505" ? "duplicate" : error.code === "42501" ? "notAllowed" : "generic" };
 }
 
+/** New name, type or price from now on; lines already on a visit keep the name and price they were billed with. */
+export async function updateService(id: string, input: ServiceInput): Promise<ServiceWriteResult> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { ok: false, code: "notAllowed" };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cl_services")
+    .update({ name: input.name, kind: input.kind, price: input.price })
+    .eq("id", id)
+    .select("id");
+  if (error) return { ok: false, code: error.code === "23505" ? "duplicate" : error.code === "42501" ? "notAllowed" : "generic" };
+  return data.length > 0 ? { ok: true } : { ok: false, code: "generic" };
+}
+
 export async function setServiceActive(id: string, active: boolean): Promise<ServiceWriteResult> {
   const { profile } = await getSession();
   if (profile.role === "staff") return { ok: false, code: "notAllowed" };

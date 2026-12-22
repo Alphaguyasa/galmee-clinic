@@ -28,11 +28,11 @@ export function QueueCall({ serving, current, next, passed }: { serving: number;
       variant="outline"
       className="h-auto min-h-11 w-full justify-start py-2 text-left whitespace-normal"
       disabled={pending}
-      aria-label={t("missedFor", { name: p.name })}
       onClick={() => run(() => requeue(p.visitId), "requeued")}
     >
       <ArrowDownToLine aria-hidden />
       {t("missed")}
+      <span className="sr-only"> ({p.name})</span>
     </Button>
   );
 

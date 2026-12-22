@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, CalendarClock, ClipboardList, FlaskConical } from "lucide-react";
+import { ArrowLeft, CalendarClock, ClipboardList, FlaskConical, Pencil } from "lucide-react";
 import { z } from "zod";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -92,6 +92,14 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
         <p className="text-sm text-muted-foreground">
           {t("registeredOn", { date: formatEthiopianDate(patient.registeredAt, locale) })}
         </p>
+        <Link
+          href={`/patients/${patient.id}/edit`}
+          prefetch={false}
+          className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          <Pencil className="size-4" aria-hidden />
+          {tPatients("editLink")}
+        </Link>
         <div className="pt-1">
           {openVisit ? (
             <Link href={`/visits/${openVisit.id}`} className="inline-flex">

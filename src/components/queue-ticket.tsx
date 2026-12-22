@@ -80,8 +80,7 @@ export function QueueTicket({
           variant="outline"
           className="h-auto min-h-11 w-full justify-start py-2 text-left whitespace-normal"
           disabled={pending}
-          aria-label={t("missedFor", { name: patientName })}
-          onClick={() =>
+              onClick={() =>
             start(async () => {
               setNote(null);
               const r = await requeue(visitId).catch(() => ({ ok: false as const, code: "generic" as const }));
@@ -92,6 +91,7 @@ export function QueueTicket({
         >
           <ArrowDownToLine aria-hidden />
           {t("missed")}
+          <span className="sr-only"> ({patientName})</span>
         </Button>
         {sentAt ? <p className="text-sm text-muted-foreground">{t("ticketNew")}</p> : null}
       </div>

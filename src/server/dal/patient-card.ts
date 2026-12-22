@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { statementLines, type StatementLineDTO } from "@/lib/statement";
 import type { VisitStatus } from "@/lib/visit-status";
@@ -128,26 +129,35 @@ export async function getCardLabs(patientId: string): Promise<CardLabDTO[]> {
   }));
 }
 
+/** Far more entries than one patient can have. */
+const LEDGER_CAP = 20_000;
+
 /** Debts minus repayments on the core credit ledger for one customer, rounded to cents. */
 export async function customerBalance(customerId: string): Promise<number> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("credit_ledger").select("type, amount").eq("customer_id", customerId).limit(2000);
-  if (error) throw new Error("balance_failed");
-  return statementLines(data.map((r) => ({ ...r, created_at: "" }))).balance;
+  const { rows } = await readPages(
+    (from, to) => supabase.from("credit_ledger").select("type, amount").eq("customer_id", customerId).order("id").range(from, to),
+    LEDGER_CAP,
+  );
+  return statementLines(rows.map((r) => ({ ...r, created_at: "" }))).balance;
 }
 
 /** The patient's credit statement: every debt and repayment, oldest first, with the running balance. */
 export async function getStatement(customerId: string): Promise<StatementLineDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("credit_ledger")
-    .select("type, amount, created_at")
-    .eq("customer_id", customerId)
-    .order("created_at", { ascending: true })
-    .limit(2000);
-  if (error) throw new Error("statement_failed");
-  return statementLines(data).lines;
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("credit_ledger")
+        .select("type, amount, created_at")
+        .eq("customer_id", customerId)
+        .order("created_at", { ascending: true })
+        .order("id")
+        .range(from, to),
+    LEDGER_CAP,
+  );
+  return statementLines(rows).lines;
 }
 
 export type RepaymentResult = { ok: true } | { ok: false; code: "tooMuch" | "nothingOwed" | "notFound" | "generic" };
