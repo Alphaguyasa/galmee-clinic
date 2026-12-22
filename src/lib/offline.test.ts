@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
 
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
-import { closeErrorKey, toRpcArgs, waitingBillFor, waitingVisitIds } from "./offline";
+import { closeErrorKey, toRpcArgs, waitingBillFor, waitingRepaid, waitingVisitIds } from "./offline";
 
 describe("toRpcArgs", () => {
   it("moves the kit's client_ref into close-and-bill's close_ref", () => {
@@ -60,5 +60,15 @@ describe("waitingVisitIds", () => {
       created_at: seq,
     });
     expect([...waitingVisitIds([e(1, "a"), e(2, "a"), e(3, "b", "dead"), e(4, 7), e(5, "c")])]).toEqual(["a", "c"]);
+  });
+});
+
+describe("waitingRepaid", () => {
+  const paid = (customer: string, amount: number, state: QueueEntry["state"] = "pending"): QueueEntry => ({
+    seq: 1, client_ref: "r", rpc: "record_repayment", args: { p_customer: customer, p_amount: amount }, state, attempts: 0, created_at: 1,
+  });
+  it("adds what this patient paid back that was not sent yet", () => {
+    expect(waitingRepaid([paid("c1", 100.1), paid("c1", 50.2), paid("c2", 900), paid("c1", 70, "dead")], "c1")).toBe(150.3);
+    expect(waitingRepaid([], "c1")).toBe(0);
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { HandCoins } from "lucide-react";
 import { payBalance } from "@/actions/repayments";
@@ -10,14 +11,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { defaultLocale, isLocale } from "@/i18n/config";
+import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useBilling } from "@/lib/galmee/use-billing";
+import { useSyncState } from "@/lib/galmee/use-sync-state";
 import { formatBirr } from "@/lib/money";
-import { PAY_METHODS } from "@/server/validation";
+import { getOffline, waitingRepaid } from "@/lib/offline";
+import { PAY_METHODS, repaymentSchema } from "@/server/validation";
 
 const ERROR_KEYS: Record<string, string> = {
   tooMuch: "payErrorTooMuch",
   nothingOwed: "payErrorNothing",
   amount: "payErrorAmount",
   reference: "payErrorReference",
+  locked: "errorLocked",
 };
 
 function typedAmount(raw: string): number | null {
@@ -26,12 +32,29 @@ function typedAmount(raw: string): number | null {
 }
 
 /** A patient pays off all or part of what they owe, by cash or Telebirr. */
-export function PayBalance({ patientId, owed }: { patientId: string; owed: number }) {
+export function PayBalance({ patientId, customerId, owed: onServer }: { patientId: string; customerId: string; owed: number }) {
   const t = useTranslations("card");
   const tVisit = useTranslations("visit");
   const rawLocale = useLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const { locked } = useBilling();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [{ queue, engine }] = useState(getOffline);
+  const syncState = useSyncState(engine);
+  const [waiting, setWaiting] = useState(0);
+  // What was paid without network and still waits here: the saved page does not know it.
+  useEffect(() => {
+    let live = true;
+    queue
+      .list("pending")
+      .then((entries) => live && setWaiting(waitingRepaid(entries, customerId)))
+      .catch(() => {}); // no storage on this browser: nothing can be waiting
+    return () => {
+      live = false;
+    };
+  }, [queue, customerId, syncState]);
+  const owed = Math.max(0, Math.round((onServer - waiting) * 100) / 100);
   const [amount, setAmount] = useState(owed.toFixed(2));
   const [method, setMethod] = useState<(typeof PAY_METHODS)[number]>("cash");
   const [reference, setReference] = useState("");
@@ -44,12 +67,36 @@ export function PayBalance({ patientId, owed }: { patientId: string; owed: numbe
   const over = value !== null && value > owed;
   const left = value === null || over ? null : Math.round((owed - value) * 100) / 100;
 
+  /** No network: the payment waits on this phone; the same reference makes sending it again safe. */
+  async function keepOnPhone(input: { patientId: string; amount: string; method: string; reference: string; clientRef: string }) {
+    const parsed = repaymentSchema.safeParse(input);
+    if (!parsed.success) return setError(t(parsed.error.issues[0]?.path[0] === "reference" ? "payErrorReference" : "payErrorAmount"));
+    try {
+      const r = await engine.callOrQueue("record_repayment", {
+        p_customer: customerId,
+        p_amount: parsed.data.amount,
+        p_method: parsed.data.method,
+        p_reference: parsed.data.reference ?? null,
+        p_client_ref: parsed.data.clientRef,
+      });
+      if (r.status === "rejected") return setError(t("payErrorGeneric"));
+      setDone(t(r.status === "queued" ? "paidOnPhone" : "paidDone", { amount: formatBirr(parsed.data.amount, locale) }));
+      setOpen(false);
+      if (r.status === "ok") router.refresh();
+    } catch (e) {
+      setError(t(e instanceof QueueClosedError ? "errorLocked" : "payErrorGeneric"));
+    }
+  }
+
   return (
     <>
+      {waiting > 0 ? <p className="text-sm font-medium text-warning">{t("payWaiting", { amount: formatBirr(waiting, locale) })}</p> : null}
+      {locked ? <p className="text-sm font-medium text-destructive">{t("errorLocked")}</p> : null}
       <Button
         type="button"
         variant="outline"
         className="h-12 w-full"
+        disabled={locked || owed === 0}
         onClick={() => {
           setAmount(owed.toFixed(2));
           setError(null);
@@ -74,7 +121,14 @@ export function PayBalance({ patientId, owed }: { patientId: string; owed: numbe
             e.preventDefault();
             start(async () => {
               setError(null);
-              const r = await payBalance({ patientId, amount, method, reference, clientRef });
+              const input = { patientId, amount, method, reference, clientRef };
+              let r;
+              try {
+                if (!navigator.onLine || waiting > 0) return await keepOnPhone(input);
+                r = await payBalance(input);
+              } catch {
+                return keepOnPhone(input); // the request did not get through
+              }
               if (r.ok) {
                 setDone(t("paidDone", { amount: formatBirr(value ?? 0, locale) }));
                 setOpen(false);

@@ -152,6 +152,7 @@ export type VisitDTO = {
   debtPosted: number;
   closedAt: string | null;
   ticketSentAt: string | null;
+  doctorId: string | null;
   patient: { id: string; cardNo: number; fullName: string; phone: string | null };
 };
 
@@ -160,7 +161,7 @@ export async function getVisit(id: string): Promise<VisitDTO | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cl_visits")
-    .select("id, queue_no, status, visit_date, services_total, paid_total, debt_posted, closed_at, ticket_sent_at, cl_patients(id, card_no, full_name, phone)")
+    .select("id, queue_no, status, visit_date, services_total, paid_total, debt_posted, closed_at, ticket_sent_at, doctor_id, cl_patients(id, card_no, full_name, phone)")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("visit_failed");
@@ -175,6 +176,7 @@ export async function getVisit(id: string): Promise<VisitDTO | null> {
     debtPosted: Number(data.debt_posted),
     closedAt: data.closed_at,
     ticketSentAt: data.ticket_sent_at,
+    doctorId: data.doctor_id,
     patient: {
       id: data.cl_patients.id,
       cardNo: data.cl_patients.card_no,
@@ -258,7 +260,7 @@ export async function countPendingLabs(visitId: string): Promise<number> {
 
 export type CloseResult =
   | { ok: true }
-  | { ok: false; code: "closed" | "labPending" | "overpayment" | "balanceDue" | "generic" };
+  | { ok: false; code: "closed" | "labPending" | "overpayment" | "balanceDue" | "locked" | "generic" };
 
 export async function closeVisitAndBill(input: {
   visitId: string;
@@ -288,7 +290,9 @@ export async function closeVisitAndBill(input: {
         ? "overpayment"
         : msg.includes("balance_due")
           ? "balanceDue"
-          : "generic";
+          : /^(locked|paused)$/.test(msg.trim())
+            ? "locked"
+            : "generic";
   return { ok: false, code };
 }
 

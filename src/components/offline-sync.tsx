@@ -39,7 +39,10 @@ export function OfflineSync({ role }: { role: string }) {
     };
   }, []);
 
-  const summarize = (e: QueueEntry) => t("queuedBill", { amount: formatBirr(Number(e.args.p_paid ?? 0), locale) });
+  const summarize = (e: QueueEntry) =>
+    e.rpc === "record_repayment"
+      ? t("queuedRepayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) })
+      : t("queuedBill", { amount: formatBirr(Number(e.args.p_paid ?? 0), locale) });
 
   return (
     <>

@@ -16,6 +16,8 @@ import { EthDateFields } from "@/components/galmee/period-picker";
 import { addisDay, isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
 import { fieldsToDay } from "@/lib/galmee/period-picker";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { useSyncState } from "@/lib/galmee/use-sync-state";
 import { closeErrorKey, getOffline, waitingBillFor } from "@/lib/offline";
 import { closeVisitSchema, PAY_METHODS } from "@/server/validation";
@@ -25,6 +27,7 @@ const ERROR_KEYS: Record<string, string> = {
   labPending: "billErrorLab",
   overpayment: "billErrorOver",
   balanceDue: "billErrorBalance",
+  locked: "errorLocked",
   reference: "billErrorReference",
   amount: "billErrorAmount",
 };
@@ -90,6 +93,7 @@ export function CloseVisit({
     };
   }, [queue, visitId, syncState]);
   const waiting = queued || waitingOnPhone;
+  const { locked } = useBilling();
 
   /** No network: keep the bill on this phone; the same close_ref makes the replay safe. */
   async function queueBill(input: { visitId: string; paid: string; method: string; reference: string; due: string; closeRef: string }) {
@@ -100,14 +104,17 @@ export function CloseVisit({
       return;
     }
     const d = parsed.data;
-    const r = await engine.callOrQueue("cl_close_visit_and_bill", {
-      p_visit: d.visitId,
-      p_paid: d.paid,
-      p_method: d.method,
-      p_reference: d.reference ?? null,
-      p_due: d.due ?? null,
-      p_client_ref: d.closeRef,
-    });
+    const r = await engine
+      .callOrQueue("cl_close_visit_and_bill", {
+        p_visit: d.visitId,
+        p_paid: d.paid,
+        p_method: d.method,
+        p_reference: d.reference ?? null,
+        p_due: d.due ?? null,
+        p_client_ref: d.closeRef,
+      })
+      .catch((e: unknown) => (e instanceof QueueClosedError ? null : Promise.reject(e)));
+    if (r === null) return setError(t("errorLocked"));
     if (r.status === "queued") setQueued(true);
     else if (r.status === "ok") {
       setOpen(false);
@@ -130,7 +137,8 @@ export function CloseVisit({
     <>
       {labPending ? <p className="text-sm text-muted-foreground">{t("billLabWaiting")}</p> : null}
       {waiting ? <p className="text-sm text-muted-foreground">{tOff("billWaiting")}</p> : null}
-      <Button type="button" className="h-12 w-full" disabled={labPending || waiting} onClick={openSheet}>
+      {locked ? <p className="text-sm font-medium text-destructive">{t("errorLocked")}</p> : null}
+      <Button type="button" className="h-12 w-full" disabled={labPending || waiting || locked} onClick={openSheet}>
         <ReceiptText aria-hidden />
         {t("closeAndBill")}
       </Button>

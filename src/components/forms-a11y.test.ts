@@ -41,7 +41,7 @@ const cases: [string, () => ReactElement][] = [
   ["PatientForm (edit)", () => createElement(PatientForm, { patient: { id: "p1", fullName: "Chaltu Abebe", phone: "", sex: "female", age: "36", address: "" } })],
   ["QueueTicket", () => createElement(QueueTicket, { visitId: "v1", patientName: "Chaltu Abebe", phone: null, sentAt: null, waiting: true })],
   ["ServiceForm (edit)", () => createElement(ServiceForm, { service: { id: "s1", name: "CBC", kind: "lab", price: 250 } })],
-  ["PayBalance", () => createElement(PayBalance, { patientId: "p1", owed: 45000 })],
+  ["PayBalance", () => createElement(PayBalance, { patientId: "p1", customerId: "c1", owed: 45000 })],
   ["LabResultsForm", () => createElement(LabResultsForm, { orderId: "o1", testName: "CBC" })],
   ["BookAppointment", () => createElement(BookAppointment, { patientId: "p1", doctors: [{ userId: "d1", fullName: "Dr. Meron" }], today: "2026-12-21" })],
   ["VisitNotesForm", () => createElement(VisitNotesForm, { visitId: "v1", initial: { complaint: "Cough", findings: "", diagnosis: "", treatment: "" }, savedLabel: null })],

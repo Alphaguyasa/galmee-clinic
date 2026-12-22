@@ -124,3 +124,12 @@
 - [x] Medical certificate from a visit: days of rest, was seen here, or fit again; addressed to an employer or school; the diagnosis only when the doctor ticks it
 - [x] All of a patient's visits can be opened from the card, not only the newest 30
 - [x] Cash of the day for closing the drawer: by method and by person, old balances paid back included, with signature lines on paper; staff see only what they took in themselves
+
+## M-care: safer and quicker with the patient
+
+- [x] Pay back a debt without network: the payment waits on the phone, the card shows what waits and takes it off what is left to pay
+- [x] An unpaid clinic is read-only: closing a visit and taking a payment say why, and bills that waited offline are kept and sent once it is paid
+- [x] Book the next visit from the visit itself: come back in 3, 7, 14 or 30 days with the same doctor
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [ ] Allergies and long-term illness on the card, shown in red on every visit and prescription
+- [ ] Vital signs at each visit (temperature, blood pressure, pulse, weight, height, oxygen), with the last values beside them

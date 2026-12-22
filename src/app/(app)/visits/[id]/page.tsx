@@ -11,6 +11,8 @@ import { VisitServices } from "@/components/visit-services";
 import { CloseVisit } from "@/components/close-visit";
 import { VisitReceipt } from "@/components/visit-receipt";
 import { VisitLabs } from "@/components/visit-labs";
+import { BookAppointment } from "@/components/book-appointment";
+import { listDoctors } from "@/server/dal/appointments";
 import { VisitNotesForm } from "@/components/visit-notes-form";
 import { getVisitNotes } from "@/server/dal/visit-notes";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
@@ -58,6 +60,8 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
         }).format(new Date(notes.updatedAt))}`,
       })
     : null;
+
+  const doctors = visit.status === "cancelled" ? [] : await listDoctors();
 
   return (
     <div className="mx-auto grid w-full max-w-xl gap-6 *:min-w-0">
@@ -175,6 +179,12 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
               .map((s) => ({ id: s.id, name: s.name, priceText: formatBirr(s.price, locale) }))}
             canRequest={open && isDoctor}
           />
+        </section>
+      ) : null}
+
+      {doctors.length > 0 ? (
+        <section aria-label={(await getTranslations("appointments"))("bookAgain")} className="grid gap-2">
+          <BookAppointment patientId={visit.patient.id} doctors={doctors} today={clinicToday()} followUp preferredDoctor={visit.doctorId} />
         </section>
       ) : null}
 

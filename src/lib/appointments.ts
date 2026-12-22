@@ -4,6 +4,9 @@
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const CLOCK = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
+/** "Come back in": days from today offered at the end of a visit. */
+export const COME_BACK_DAYS = [3, 7, 14, 30] as const;
+
 export const APPOINTMENT_MINUTES = [15, 30, 45, 60] as const;
 export type AppointmentStatus = "booked" | "checked_in" | "done" | "cancelled" | "no_show";
 

@@ -244,7 +244,8 @@
     "notesErrorTooLong": "Yaadannoon baay'ee dheeraa dha. Gabaabsiitii irra deebi'ii olkaa'i.",
     "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali.",
     "referralLink": "Xalayaa riferaalaa",
-    "prescriptionLink": "Ajaja qorichaa maxxansi"
+    "prescriptionLink": "Ajaja qorichaa maxxansi",
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "services": {
     "title": "Tajaajilaafi gatii",
@@ -375,7 +376,10 @@
     "openedBy": "Kaardii kana eenyutu bane ({count} dhumaa)",
     "openedByFormer": "Hojjetaa duraanii",
     "allVisits": "Daawwannaa hunda agarsiisi",
-    "newestVisits": "Daawwannaa dhihoo {count}"
+    "newestVisits": "Daawwannaa dhihoo {count}",
+    "paidOnPhone": "Neetworkiin hin jiru: {amount} bilbila kana irratti olkaa'ameera; interneetiin yommuu deebi'u ni galmaa'a.",
+    "payWaiting": "Kan deebi'e {amount} ammallee bilbila kana irratti eegaa jira.",
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "income": {
     "title": "Galii tajaajilaan",
@@ -497,7 +501,10 @@
       "notAllowed": "Yaadachiisa erguu kan danda'an simannaa, abbaa qabeenyaa ykn hoogganaa qofa.",
       "error": "Yaadachiisni hin ergamne. Irra deebi'ii yaali.",
       "sent": "SMS ergameera"
-    }
+    },
+    "bookAgain": "Beellama itti aanu qabadhu",
+    "comeBackIn": "Yeroo deebi'an",
+    "comeBackDays": "{days, plural, one {Guyyaa # booda} other {Guyyoota # booda}}"
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",
@@ -639,9 +646,10 @@
     "error_lab_pending": "Daawwannaa kanaaf bu'aan laabiraatoorii hin galle.",
     "error_overpayment": "Maallaqa waliigala daawwannaa caalu.",
     "error_balance_due": "Herrega gar-tokkoon liqiin dhiisuu kan danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
-    "error_other": "Sarvarichi herrega kana hin fudhanne. Daawwannaa mirkaneessaa irra deebi'aa herrega hojjedhaa.",
+    "error_other": "Sarvarri hin fudhanne. Mirkaneessiitii irra deebi'ii galchi.",
     "billWaiting": "Herregni kun hanga interneetiin deebi'utti bilbila kana irratti eega; si'a lama herregamuu hin danda'u.",
-    "waitingMark": "Kaffaltii eeggata"
+    "waitingMark": "Kaffaltii eeggata",
+    "queuedRepayment": "Liqii deebi'e · {amount}"
   },
   "access": {
     "title": "Kaardii dhukkubsataa banaman",

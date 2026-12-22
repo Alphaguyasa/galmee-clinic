@@ -165,7 +165,7 @@ export async function getStatement(customerId: string): Promise<StatementLineDTO
   return statementLines(rows).lines;
 }
 
-export type RepaymentResult = { ok: true } | { ok: false; code: "tooMuch" | "nothingOwed" | "notFound" | "generic" };
+export type RepaymentResult = { ok: true } | { ok: false; code: "tooMuch" | "nothingOwed" | "notFound" | "locked" | "generic" };
 
 /** Records a repayment through the core RPC, never more than the patient owes. */
 export async function recordPatientRepayment(input: {
@@ -189,5 +189,6 @@ export async function recordPatientRepayment(input: {
     p_reference: input.reference,
     p_client_ref: input.clientRef,
   });
-  return error ? { ok: false, code: "generic" } : { ok: true };
+  if (!error) return { ok: true };
+  return { ok: false, code: /^(locked|paused)$/.test(error.message.trim()) ? "locked" : "generic" };
 }

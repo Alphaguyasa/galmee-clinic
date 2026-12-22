@@ -244,7 +244,8 @@
     "notesErrorTooLong": "A note is too long. Shorten it and save again.",
     "notesErrorGeneric": "The notes could not be saved. Check the connection and try again.",
     "referralLink": "Referral letter",
-    "prescriptionLink": "Prescription to print"
+    "prescriptionLink": "Prescription to print",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "services": {
     "title": "Services and prices",
@@ -375,7 +376,10 @@
     "openedBy": "Who opened this card (last {count})",
     "openedByFormer": "Former staff member",
     "allVisits": "Show all visits",
-    "newestVisits": "The newest {count} visits"
+    "newestVisits": "The newest {count} visits",
+    "paidOnPhone": "No network: {amount} is saved on this phone and will be recorded when the internet is back.",
+    "payWaiting": "{amount} paid back is still waiting on this phone.",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "income": {
     "title": "Income by service",
@@ -497,7 +501,10 @@
       "notAllowed": "Only reception, the owner or a manager can send reminders.",
       "error": "Reminders could not be sent. Try again.",
       "sent": "SMS sent"
-    }
+    },
+    "bookAgain": "Book the next visit",
+    "comeBackIn": "Come back in",
+    "comeBackDays": "{days, plural, one {# day} other {# days}}"
   },
   "export": {
     "title": "Keep a copy of everything",
@@ -639,9 +646,10 @@
     "error_lab_pending": "A lab result is still missing for this visit.",
     "error_overpayment": "More money than the visit total.",
     "error_balance_due": "Only the owner or a manager can leave part of a bill on credit.",
-    "error_other": "The server refused this bill. Check the visit and bill it again.",
+    "error_other": "The server refused this. Check it and enter it again.",
     "billWaiting": "This bill is waiting on this phone for the internet; it cannot be billed twice.",
-    "waitingMark": "Bill waiting"
+    "waitingMark": "Bill waiting",
+    "queuedRepayment": "Paid back · {amount}"
   },
   "access": {
     "title": "Patient cards opened",

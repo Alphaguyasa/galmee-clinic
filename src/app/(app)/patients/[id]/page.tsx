@@ -147,7 +147,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
         size="md"
       />
 
-      {patient.balance > 0 ? <PayBalance key={patient.balance} patientId={patient.id} owed={patient.balance} /> : null}
+      {patient.balance > 0 ? <PayBalance key={patient.balance} patientId={patient.id} customerId={patient.customerId} owed={patient.balance} /> : null}
 
       {statement.length > 0 ? (
         <details className="rounded-md border bg-card">

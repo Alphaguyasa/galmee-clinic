@@ -5,7 +5,7 @@ import { createSyncEngine, type RpcCall, type SyncEngine } from "@/lib/galmee/of
 import { createClient } from "@/lib/supabase/client";
 
 /** Money RPCs that may wait on this phone for the network. */
-export const QUEUEABLE_RPCS = ["cl_close_visit_and_bill"] as const;
+export const QUEUEABLE_RPCS = ["cl_close_visit_and_bill", "record_repayment"] as const;
 
 /**
  * The kit fixes one `p_client_ref` per action before the first try; close-and-bill keeps that
@@ -15,6 +15,12 @@ export function toRpcArgs(rpc: string, args: Record<string, unknown>): Record<st
   if (rpc !== "cl_close_visit_and_bill") return args;
   const { p_client_ref, ...rest } = args;
   return { ...rest, p_close_ref: p_client_ref };
+}
+
+/** Says whether the clinic is read-only (unpaid after the grace days, or closed). Set by the signed-in frame. */
+let writeLocked: () => boolean = () => false;
+export function setWriteLock(check: (() => boolean) | null): void {
+  writeLocked = check ?? (() => false);
 }
 
 let instance: { queue: OfflineQueue; engine: SyncEngine } | null = null;
@@ -29,8 +35,16 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
     return { data, error, status };
   };
   const queue = createOfflineQueue({ dbName: "galmee-clinic-queue", rpcs: QUEUEABLE_RPCS });
-  instance = { queue, engine: createSyncEngine({ queue, call }) };
+  instance = { queue, engine: createSyncEngine({ queue, call, isClosed: () => writeLocked() }) };
   return instance;
+}
+
+/** What this patient paid back that still waits on this phone, in birr. */
+export function waitingRepaid(entries: readonly QueueEntry[], customerId: string): number {
+  const cents = entries
+    .filter((e) => e.state === "pending" && e.rpc === "record_repayment" && e.args.p_customer === customerId)
+    .reduce((s, e) => s + Math.round(Number(e.args.p_amount ?? 0) * 100), 0);
+  return cents / 100;
 }
 
 /** The close-and-bill error codes a replay can meet, as keys of the "offline" messages. */
