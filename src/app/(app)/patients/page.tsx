@@ -31,7 +31,7 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="grid gap-5">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <Link href="/patients/new" className={cn(buttonVariants(), "shrink-0")}>
           <UserPlus aria-hidden />

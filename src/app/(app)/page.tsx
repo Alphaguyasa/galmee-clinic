@@ -111,7 +111,7 @@ export default async function QueuePage() {
                   </span>
                 }
                 right={<VisitStatusBadge status={v.status} />}
-                className={v.status === "done" ? "opacity-70" : undefined}
+                className={v.status === "done" ? "bg-muted/50" : undefined}
               />
             ))}
           </ListSheet>

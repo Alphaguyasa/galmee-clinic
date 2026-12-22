@@ -6,7 +6,7 @@ export function CardNoTab({ cardNo, label, className }: { cardNo: number; label:
     <span
       aria-label={`${label} ${cardNo}`}
       className={cn(
-        "num inline-flex h-7 min-w-14 items-center justify-center rounded-t-md rounded-b-sm bg-manila px-2 text-lg leading-none font-bold text-foreground",
+        "num inline-flex h-7 min-w-14 items-center justify-center rounded-t-md rounded-b-sm bg-manila px-2 text-lg leading-none font-bold text-on-manila",
         className,
       )}
     >
