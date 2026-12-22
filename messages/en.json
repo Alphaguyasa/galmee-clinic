@@ -523,7 +523,9 @@
       "labResults": "Lab results",
       "notes": "Doctors' notes",
       "staff": "Staff",
-      "cardViews": "Card openings"
+      "cardViews": "Card openings",
+      "alerts": "Allergies",
+      "vitals": "Vital signs"
     },
     "col": {
       "id": "ID",
@@ -577,7 +579,10 @@
       "clinicalRoles": "Clinic roles",
       "active": "Active",
       "openedAt": "Opened at",
-      "openedBy": "Opened by"
+      "openedBy": "Opened by",
+      "alertName": "Allergy or illness",
+      "endedAt": "Ended",
+      "takenAt": "Measured at"
     },
     "about": {
       "field": "Field",
@@ -868,5 +873,63 @@
     "print": "Print for closing",
     "handedBy": "Handed over by, signature",
     "receivedBy": "Received by, signature"
+  },
+  "care": {
+    "alertsTitle": "Allergies and long-term illness",
+    "allergies": "Allergies",
+    "allergy": "Allergy",
+    "conditions": "Long-term illness",
+    "condition": "Long-term illness",
+    "noneKnown": "Asked: no known allergies.",
+    "noneKnownShort": "None known",
+    "notAsked": "Allergies: not asked yet.",
+    "askedNone": "Asked: none known",
+    "add": "Add allergy or illness",
+    "close": "Close",
+    "allergyTo": "Allergic to",
+    "reaction": "What happens (optional)",
+    "conditionName": "Illness",
+    "conditionDetail": "Since when, treatment (optional)",
+    "save": "Save",
+    "end": "No longer true: {name}",
+    "endYes": "No longer true",
+    "keep": "Keep",
+    "vitals": "Vital signs",
+    "noVitals": "Not measured at this visit yet.",
+    "before": "Last time",
+    "take": "Measure",
+    "takeHint": "Fill in only what you measured.",
+    "strike": "Strike out the entry of {when}",
+    "strikeYes": "Wrong entry",
+    "fields": {
+      "temperature": "Temperature (°C)",
+      "systolic": "Blood pressure, upper",
+      "diastolic": "Blood pressure, lower",
+      "pulse": "Pulse (per minute)",
+      "respiration": "Breaths (per minute)",
+      "oxygen": "Oxygen (%)",
+      "weight_kg": "Weight (kg)",
+      "height_cm": "Height (cm)"
+    },
+    "short": {
+      "temperature": "Temp.",
+      "pressure": "BP",
+      "pulse": "Pulse",
+      "respiration": "Breaths",
+      "oxygen": "Oxygen",
+      "weight_kg": "Weight",
+      "height_cm": "Height"
+    },
+    "errors": {
+      "notAllowed": "Your role at the clinic may not do this.",
+      "hasAllergy": "An allergy is recorded. End it first if it is wrong.",
+      "invalid": "This could not be saved. Check what you typed.",
+      "generic": "Not saved. Check the connection and try again.",
+      "empty": "Fill in at least one measurement.",
+      "number": "Check this number: {field}.",
+      "pressure": "Blood pressure needs both numbers, the upper one higher.",
+      "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    },
+    "none_known": "None known"
   }
 }

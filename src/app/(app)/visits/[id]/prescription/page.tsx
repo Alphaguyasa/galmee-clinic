@@ -8,6 +8,8 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { ageInYears } from "@/lib/age";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
+import { allergyLine } from "@/lib/vitals";
+import { listAlerts, listVitals } from "@/server/dal/care";
 import { openPatientCard } from "@/server/dal/patient-card";
 import { getSession } from "@/server/dal/session";
 import { getVisitNotes } from "@/server/dal/visit-notes";
@@ -31,6 +33,10 @@ export default async function PrescriptionPage({ params }: { params: Promise<{ i
   // Reading the patient's details for the paper is a card opening, so it is logged like one.
   const [patient, notes] = await Promise.all([openPatientCard(visit.patient.id), getVisitNotes(visit.id)]);
   if (!patient) notFound();
+  const [alerts, vitals, tCare] = await Promise.all([listAlerts(patient.id), listVitals(patient.id), getTranslations("care")]);
+  const allergies = alerts ? allergyLine(alerts, tCare("noneKnownShort")) : null;
+  // Only a weight taken at this very visit: a child's old one would give a wrong dose.
+  const weight = vitals?.find((v) => v.visitId === visit.id && v.values.weight_kg !== undefined)?.values.weight_kg;
   const today = clinicToday();
 
   return (
@@ -49,7 +55,10 @@ export default async function PrescriptionPage({ params }: { params: Promise<{ i
           ...(patient.birthDate ? [{ label: t("age"), value: t("years", { n: ageInYears(patient.birthDate) }) }] : []),
           ...(patient.phone ? [{ label: t("phone"), value: patient.phone }] : []),
           ...(patient.address ? [{ label: t("address"), value: patient.address }] : []),
+          ...(allergies ? [{ label: tCare("allergies"), value: allergies }] : []),
         ]}
+        warning={alerts ? (alerts.some((a) => a.kind === "allergy") ? `${tCare("allergies")}: ${allergies}` : allergies ? null : tCare("notAsked")) : null}
+        measuredWeight={weight === undefined ? "" : String(weight)}
         treatment={notes?.treatment ?? ""}
         diagnosis={notes?.diagnosis ?? null}
         doctorId={session.userId}

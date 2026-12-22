@@ -131,5 +131,5 @@
 - [x] An unpaid clinic is read-only: closing a visit and taking a payment say why, and bills that waited offline are kept and sent once it is paid
 - [x] Book the next visit from the visit itself: come back in 3, 7, 14 or 30 days with the same doctor
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
-- [ ] Allergies and long-term illness on the card, shown in red on every visit and prescription
-- [ ] Vital signs at each visit (temperature, blood pressure, pulse, weight, height, oxygen), with the last values beside them
+- [ ] Allergies and long-term illness on the card, shown in red on every visit and prescription. The screens and papers are ready and appear once the tables are in the database
+- [ ] Vital signs at each visit (temperature, blood pressure, pulse, breaths, oxygen, weight, height) with the last values beside them; the weight goes on the prescription. Ready, waits for the same tables

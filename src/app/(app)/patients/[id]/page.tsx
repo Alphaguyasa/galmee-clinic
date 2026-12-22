@@ -20,6 +20,9 @@ import { getCardOpenings } from "@/server/dal/card-access";
 import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/server/dal/patient-card";
 import { PayBalance } from "@/components/pay-balance";
 import { PatientAttachments } from "@/components/patient-attachments";
+import { PatientAlerts } from "@/components/patient-alerts";
+import { vitalLines } from "@/lib/vitals";
+import { listAlerts, listVitals } from "@/server/dal/care";
 import { listAttachments } from "@/server/dal/attachments";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
@@ -63,6 +66,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
     getSession(),
   ]);
   const tFiles = await getTranslations("attachments");
+  const [alerts, vitals, tCare] = await Promise.all([seesLabs ? listAlerts(id) : null, isDoctor ? listVitals(id) : null, getTranslations("care")]);
   const openVisit = visits.find((v) => (OPEN_STATUSES as readonly string[]).includes(v.status));
 
   const details = [
@@ -112,6 +116,8 @@ export default async function PatientCardPage({ params, searchParams }: { params
           )}
         </div>
       </header>
+
+      {alerts ? <PatientAlerts patientId={patient.id} alerts={alerts} canEdit={isDoctor} /> : null}
 
       <section aria-labelledby="appointments" className="grid gap-2">
         <h2 id="appointments" className="text-lg font-bold">
@@ -241,6 +247,24 @@ export default async function PatientCardPage({ params, searchParams }: { params
           </Link>
         ) : null}
       </section>
+
+      {vitals && vitals.length > 0 ? (
+        <section aria-labelledby="vitals" className="grid gap-2">
+          <h2 id="vitals" className="text-lg font-bold">
+            {tCare("vitals")}
+          </h2>
+          <ListSheet>
+            {vitals.map((v) => (
+              <ListRow
+                key={v.id}
+                href={`/visits/${v.visitId}`}
+                title={formatEthiopianDate(v.at, locale)}
+                sub={<span className="num text-foreground">{vitalLines(v.values).map((l) => `${tCare(`short.${l.key}`)} ${l.value}`).join(" · ")}</span>}
+              />
+            ))}
+          </ListSheet>
+        </section>
+      ) : null}
 
       {files.enabled ? (
         <section aria-labelledby="files" className="grid gap-2">

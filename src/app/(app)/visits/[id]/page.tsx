@@ -12,6 +12,9 @@ import { CloseVisit } from "@/components/close-visit";
 import { VisitReceipt } from "@/components/visit-receipt";
 import { VisitLabs } from "@/components/visit-labs";
 import { BookAppointment } from "@/components/book-appointment";
+import { PatientAlerts } from "@/components/patient-alerts";
+import { VisitVitals, type VitalsRow } from "@/components/visit-vitals";
+import { listAlerts, listVitals, type VitalsDTO } from "@/server/dal/care";
 import { listDoctors } from "@/server/dal/appointments";
 import { VisitNotesForm } from "@/components/visit-notes-form";
 import { getVisitNotes } from "@/server/dal/visit-notes";
@@ -61,6 +64,14 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
       })
     : null;
 
+  const [alerts, vitals, tCare] = await Promise.all([seesLabs ? listAlerts(visit.patient.id) : null, roles.size > 0 ? listVitals(visit.patient.id) : null, getTranslations("care")]);
+  const vitalsRow = (v: VitalsDTO): VitalsRow => ({
+    id: v.id,
+    when: `${formatEthiopianDate(v.at, locale, { withEra: false })} ${clinicClock(v.at)}`,
+    values: v.values,
+    canStrike: v.visitId === visit.id && (isDoctor || v.takenBy === session.userId),
+  });
+  const older = isDoctor ? vitals?.find((v) => v.visitId !== visit.id) : undefined;
   const doctors = visit.status === "cancelled" ? [] : await listDoctors();
 
   return (
@@ -106,6 +117,17 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
           sentAt={visit.ticketSentAt ? clinicClock(visit.ticketSentAt) : null}
           waiting={visit.status === "waiting"}
         />
+      ) : null}
+
+      {alerts ? <PatientAlerts patientId={visit.patient.id} alerts={alerts} canEdit={isDoctor} /> : null}
+
+      {vitals && visit.status !== "cancelled" ? (
+        <section aria-labelledby="vitals" className="grid gap-3 rounded-md border bg-card p-4">
+          <h2 id="vitals" className="text-lg font-bold">
+            {tCare("vitals")}
+          </h2>
+          <VisitVitals visitId={visit.id} now={vitals.filter((v) => v.visitId === visit.id).map(vitalsRow)} before={older ? vitalsRow(older) : null} canTake />
+        </section>
       ) : null}
 
       {showNotes ? (

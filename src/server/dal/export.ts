@@ -1,6 +1,8 @@
 import "server-only";
 import type { ClinicExportInput, ExportTable } from "@/lib/clinic-export";
 import { createClient } from "@/lib/supabase/server";
+import { VITAL_FIELDS } from "@/lib/vitals";
+import { careAvailable } from "./care";
 import { getClinicalRoles } from "./clinical-roles";
 import { getSession } from "./session";
 
@@ -17,6 +19,8 @@ type Table =
   | "cl_lab_results"
   | "cl_visit_notes"
   | "cl_card_views"
+  | "cl_patient_alerts"
+  | "cl_vitals"
   | "cl_staff_roles"
   | "profiles";
 
@@ -62,8 +66,9 @@ export async function exportClinicData(): Promise<ExportResult> {
   }
 
   const none = Promise.resolve(null);
+  const hasCare = await careAvailable();
   try {
-    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews] = await Promise.all([
+    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews, alerts, vitals] = await Promise.all([
       readAll("cl_patients", "id, card_no, full_name, sex, birth_date, phone, address, created_at", "card_no", "id"),
       readAll(
         "cl_visits",
@@ -100,6 +105,8 @@ export async function exportClinicData(): Promise<ExportResult> {
         ? readAll("cl_visit_notes", "visit_id, complaint, findings, diagnosis, treatment, author_id, updated_at", "updated_at", "visit_id")
         : none,
       readAll("cl_card_views", "id, patient_id, viewer_id, viewed_at", "viewed_at", "id"),
+      !hasCare ? undefined : labAccess ? readAll("cl_patient_alerts", "id, patient_id, kind, label, detail, added_by, added_at, ended_at", "added_at", "id") : none,
+      !hasCare ? undefined : doctor ? readAll("cl_vitals", `id, visit_id, taken_at, taken_by, struck_at, ${VITAL_FIELDS.join(", ")}`, "taken_at", "id") : none,
     ]);
     return {
       ok: true,
@@ -115,6 +122,8 @@ export async function exportClinicData(): Promise<ExportResult> {
         labResults,
         notes,
         cardViews,
+        alerts,
+        vitals,
       },
     };
   } catch {

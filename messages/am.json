@@ -523,7 +523,9 @@
       "labResults": "የላብራቶሪ ውጤቶች",
       "notes": "የሐኪም ማስታወሻዎች",
       "staff": "ሠራተኞች",
-      "cardViews": "የካርድ መክፈቻዎች"
+      "cardViews": "የካርድ መክፈቻዎች",
+      "alerts": "አለርጂ",
+      "vitals": "የሰውነት ልኬቶች"
     },
     "col": {
       "id": "መለያ",
@@ -577,7 +579,10 @@
       "clinicalRoles": "የክሊኒክ ሚናዎች",
       "active": "ንቁ",
       "openedAt": "የተከፈተበት ጊዜ",
-      "openedBy": "የከፈተው"
+      "openedBy": "የከፈተው",
+      "alertName": "አለርጂ ወይም ሕመም",
+      "endedAt": "ያበቃበት",
+      "takenAt": "የተለካበት"
     },
     "about": {
       "field": "ርዕስ",
@@ -868,5 +873,63 @@
     "print": "ለመዝጊያ አትም",
     "handedBy": "ያስረከበው፣ ፊርማ",
     "receivedBy": "የተረከበው፣ ፊርማ"
+  },
+  "care": {
+    "alertsTitle": "አለርጂ እና የቆየ ሕመም",
+    "allergies": "አለርጂ",
+    "allergy": "አለርጂ",
+    "conditions": "የቆየ ሕመም",
+    "condition": "የቆየ ሕመም",
+    "noneKnown": "ተጠይቋል፦ የሚታወቅ አለርጂ የለም።",
+    "noneKnownShort": "የሚታወቅ የለም",
+    "notAsked": "አለርጂ፦ ገና አልተጠየቀም።",
+    "askedNone": "ተጠይቋል፦ የሚታወቅ የለም",
+    "add": "አለርጂ ወይም ሕመም ጨምር",
+    "close": "ዝጋ",
+    "allergyTo": "አለርጂ የሆነበት",
+    "reaction": "ምን ይከሰታል (ካለ)",
+    "conditionName": "ሕመም",
+    "conditionDetail": "ከመቼ ጀምሮ፣ ሕክምና (ካለ)",
+    "save": "አስቀምጥ",
+    "end": "ከእንግዲህ የለም፦ {name}",
+    "endYes": "ከእንግዲህ የለም",
+    "keep": "ይቆይ",
+    "vitals": "የሰውነት ልኬቶች",
+    "noVitals": "በዚህ ጉብኝት ገና አልተለካም።",
+    "before": "ባለፈው ጊዜ",
+    "take": "ለካ",
+    "takeHint": "የለኩትን ብቻ ይሙሉ።",
+    "strike": "የ{when} ምዝገባ ስህተት ነው",
+    "strikeYes": "የተሳሳተ ምዝገባ",
+    "fields": {
+      "temperature": "ሙቀት (°C)",
+      "systolic": "የደም ግፊት፣ የላይኛው",
+      "diastolic": "የደም ግፊት፣ የታችኛው",
+      "pulse": "የልብ ምት (በደቂቃ)",
+      "respiration": "ትንፋሽ (በደቂቃ)",
+      "oxygen": "ኦክስጅን (%)",
+      "weight_kg": "ክብደት (ኪ.ግ)",
+      "height_cm": "ቁመት (ሴ.ሜ)"
+    },
+    "short": {
+      "temperature": "ሙቀት",
+      "pressure": "ግፊት",
+      "pulse": "ምት",
+      "respiration": "ትንፋሽ",
+      "oxygen": "ኦክስጅን",
+      "weight_kg": "ክብደት",
+      "height_cm": "ቁመት"
+    },
+    "errors": {
+      "notAllowed": "በክሊኒኩ ያለዎት ሚና ይህን አይፈቅድም።",
+      "hasAllergy": "አለርጂ ተመዝግቧል። ስህተት ከሆነ መጀመሪያ እሱን ያንሱ።",
+      "invalid": "ማስቀመጥ አልተቻለም። ያስገቡትን ያረጋግጡ።",
+      "generic": "አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።",
+      "empty": "ቢያንስ አንድ ልኬት ይሙሉ።",
+      "number": "ይህን ቁጥር ያረጋግጡ፦ {field}።",
+      "pressure": "የደም ግፊት ሁለቱም ቁጥሮች ያስፈልጋሉ፣ የላይኛው የሚበልጥ።",
+      "locked": "ለማየት ብቻ፦ የደንበኝነት ክፍያ ስላልተከፈለ አዲስ ነገር መመዝገብ አይቻልም። ባለቤቱ ወይም ሥራ አስኪያጁ በደንበኝነት ገጹ ላይ መክፈል ይችላሉ።"
+    },
+    "none_known": "የሚታወቅ የለም"
   }
 }

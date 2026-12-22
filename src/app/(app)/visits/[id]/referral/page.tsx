@@ -7,6 +7,8 @@ import { ReferralLetter } from "@/components/referral-letter";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { ageInYears } from "@/lib/age";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { allergyLine, vitalLines } from "@/lib/vitals";
+import { listAlerts, listVitals } from "@/server/dal/care";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getCardLabs, openPatientCard } from "@/server/dal/patient-card";
 import { getSession } from "@/server/dal/session";
@@ -47,7 +49,13 @@ export default async function ReferralPage({ params }: { params: Promise<{ id: s
     ...(patient.address ? [{ label: t("address"), value: patient.address }] : []),
     { label: t("visitDate"), value: `${formatEthiopianDate(visit.visitDate, locale)} (${visit.visitDate})` },
   ];
+  const [alerts, vitals, tCare] = await Promise.all([listAlerts(patient.id), listVitals(patient.id), getTranslations("care")]);
+  const conditions = (alerts ?? []).filter((a) => a.kind === "condition").map((a) => (a.detail ? `${a.label} (${a.detail})` : a.label));
+  const measured = vitals?.find((v) => v.visitId === visit.id);
   const clinical = [
+    { label: tCare("allergies"), value: alerts ? allergyLine(alerts, tCare("noneKnownShort")) : null },
+    { label: tCare("conditions"), value: conditions.join(", ") || null },
+    { label: tCare("vitals"), value: measured ? vitalLines(measured.values).map((l) => `${tCare(`short.${l.key}`)} ${l.value}`).join(" · ") : null },
     { label: t("complaint"), value: notes?.complaint ?? null },
     { label: t("findings"), value: notes?.findings ?? null },
     { label: t("diagnosis"), value: notes?.diagnosis ?? null },

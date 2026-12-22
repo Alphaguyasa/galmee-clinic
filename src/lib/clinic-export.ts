@@ -1,3 +1,4 @@
+import { VITAL_FIELDS } from "@/lib/vitals";
 import type { XlsxCell, XlsxSheet } from "@/lib/xlsx";
 
 type Row = Record<string, unknown>;
@@ -19,6 +20,9 @@ export type ClinicExportInput = {
   labOrders: ExportTable | null;
   labResults: ExportTable | null;
   notes: ExportTable | null;
+  /** Left out completely (undefined) while the database cannot keep them. */
+  alerts?: ExportTable | null;
+  vitals?: ExportTable | null;
   cardViews: ExportTable | null;
 };
 
@@ -48,6 +52,7 @@ const WORDS: Record<string, { prefix: string; codes: readonly string[] }> = {
   labStatus: { prefix: "lab.status", codes: ["requested", "completed", "cancelled"] },
   flag: { prefix: "lab.flags", codes: ["normal", "low", "high", "abnormal"] },
   appRole: { prefix: "roles", codes: ["owner", "manager", "staff"] },
+  alertKind: { prefix: "care", codes: ["allergy", "condition", "none_known"] },
   clinicalRole: { prefix: "staff.roles", codes: ["doctor", "lab", "reception"] },
 };
 
@@ -56,6 +61,8 @@ const NEEDS: Record<string, string> = {
   labOrders: "needsLab",
   labResults: "needsLab",
   notes: "needsDoctor",
+  alerts: "needsLab",
+  vitals: "needsDoctor",
   cardViews: "needsManager",
 };
 
@@ -177,6 +184,24 @@ export function clinicExportSheets(data: ClinicExportInput, t: ExportT, exported
         ]),
       ],
     },
+    ...(data.alerts === undefined ? [] : [{
+      key: "alerts",
+      table: data.alerts,
+      rows: [
+        head("cardNo", "name", "kind", "alertName", "note", "added", "writtenBy", "endedAt"),
+        ...(data.alerts?.rows ?? []).map((r) => [
+          ...patient(r.patient_id), word("alertKind", r.kind), text(r.label), text(r.detail), text(r.added_at), person(r.added_by), text(r.ended_at),
+        ]),
+      ],
+    }]),
+    ...(data.vitals === undefined ? [] : [{
+      key: "vitals",
+      table: data.vitals,
+      rows: [
+        [...head("day", "queueNo", "cardNo", "name", "takenAt"), ...VITAL_FIELDS.map((f) => t(`care.fields.${f}`)), ...head("enteredBy", "takenBack")],
+        ...(data.vitals?.rows ?? []).map((r) => [...visit(r.visit_id), text(r.taken_at), ...VITAL_FIELDS.map((f) => num(r[f])), person(r.taken_by), text(r.struck_at)]),
+      ],
+    }]),
     {
       key: "staff",
       table: data.staff,

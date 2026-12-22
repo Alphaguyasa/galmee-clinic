@@ -523,7 +523,9 @@
       "labResults": "Bu'aa laab.",
       "notes": "Yaadannoo ogeessaa",
       "staff": "Hojjettoota",
-      "cardViews": "Banamuu kaardii"
+      "cardViews": "Banamuu kaardii",
+      "alerts": "Alarjii",
+      "vitals": "Safartuu qaamaa"
     },
     "col": {
       "id": "Eenyummeessaa",
@@ -577,7 +579,10 @@
       "clinicalRoles": "Gahee kilinikaa",
       "active": "Hojii irra",
       "openedAt": "Yeroo banname",
-      "openedBy": "Kan bane"
+      "openedBy": "Kan bane",
+      "alertName": "Alarjii ykn dhukkuba",
+      "endedAt": "Kan dhume",
+      "takenAt": "Yeroo safarame"
     },
     "about": {
       "field": "Wanta",
@@ -868,5 +873,63 @@
     "print": "Cufiinsaaf maxxansi",
     "handedBy": "Kan kenne, mallattoo",
     "receivedBy": "Kan fuudhe, mallattoo"
+  },
+  "care": {
+    "alertsTitle": "Alarjii fi dhukkuba dheeraa",
+    "allergies": "Alarjii",
+    "allergy": "Alarjii",
+    "conditions": "Dhukkuba dheeraa",
+    "condition": "Dhukkuba dheeraa",
+    "noneKnown": "Gaafatameera: alarjiin beekamu hin jiru.",
+    "noneKnownShort": "Kan beekamu hin jiru",
+    "notAsked": "Alarjii: ammallee hin gaafatamne.",
+    "askedNone": "Gaafatameera: hin jiru",
+    "add": "Alarjii ykn dhukkuba dabali",
+    "close": "Cufi",
+    "allergyTo": "Alarjii maalii",
+    "reaction": "Maaltu uumama (yoo jiraate)",
+    "conditionName": "Dhukkuba",
+    "conditionDetail": "Yoom irraa, wal'aansa (yoo jiraate)",
+    "save": "Olkaa'i",
+    "end": "Kana booda hin jiru: {name}",
+    "endYes": "Kana booda hin jiru",
+    "keep": "Haa turu",
+    "vitals": "Safartuu qaamaa",
+    "noVitals": "Daawwannaa kanatti ammallee hin safaramne.",
+    "before": "Yeroo darbe",
+    "take": "Safari",
+    "takeHint": "Kan safarte qofa guuti.",
+    "strike": "Galmeen {when} dogoggora",
+    "strikeYes": "Galmee dogoggoraa",
+    "fields": {
+      "temperature": "Ho'a (°C)",
+      "systolic": "Dhiibbaa dhiigaa, olii",
+      "diastolic": "Dhiibbaa dhiigaa, gadii",
+      "pulse": "Dha'annaa onnee (daqiiqaatti)",
+      "respiration": "Hargansuu (daqiiqaatti)",
+      "oxygen": "Oksijiinii (%)",
+      "weight_kg": "Ulfaatina (kg)",
+      "height_cm": "Dheerina (cm)"
+    },
+    "short": {
+      "temperature": "Ho'a",
+      "pressure": "Dhiibbaa",
+      "pulse": "Dha'annaa",
+      "respiration": "Hargansuu",
+      "oxygen": "Oksijiinii",
+      "weight_kg": "Ulfaatina",
+      "height_cm": "Dheerina"
+    },
+    "errors": {
+      "notAllowed": "Gaheen kilinika keessatti qabdu kana hin eeyyamu.",
+      "hasAllergy": "Alarjiin galmaa'eera. Dogoggora yoo ta'e dura isa kaasi.",
+      "invalid": "Olkaa'uun hin danda'amne. Kan barreessite mirkaneessi.",
+      "generic": "Hin olkaa'amne. Walqunnamtii mirkaneessii irra deebi'ii yaali.",
+      "empty": "Yoo xiqqaate safartuu tokko guuti.",
+      "number": "Lakkoofsa kana mirkaneessi: {field}.",
+      "pressure": "Dhiibbaan dhiigaa lakkoofsa lamaan barbaada, kan olii caaluu qaba.",
+      "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    },
+    "none_known": "Kan beekamu hin jiru"
   }
 }

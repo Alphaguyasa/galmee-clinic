@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Printer } from "lucide-react";
+import { Printer, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +24,8 @@ export function PrescriptionPaper({
   diagnosis,
   doctorId,
   doctorName,
+  warning,
+  measuredWeight,
 }: {
   clinicName: string;
   dateLabel: string;
@@ -33,11 +35,15 @@ export function PrescriptionPaper({
   diagnosis: string | null;
   doctorId: string;
   doctorName: string;
+  /** The patient's allergies, or that nobody asked, above the box where the medicines are written. */
+  warning: string | null;
+  /** The weight taken at this visit, or empty. */
+  measuredWeight: string;
 }) {
   const t = useTranslations("prescription");
   const uid = useId();
   const [text, setText] = useState(treatment);
-  const [weight, setWeight] = useState("");
+  const [weight, setWeight] = useState(measuredWeight);
   const [registration, setRegistration] = useState("");
   const [showDiagnosis, setShowDiagnosis] = useState(false);
   const lines = prescriptionLines(text);
@@ -74,6 +80,12 @@ export function PrescriptionPaper({
           </h1>
           <p className="text-sm text-muted-foreground">{t("notSaved")}</p>
         </div>
+        {warning ? (
+          <p className="flex items-start gap-2 rounded-md border-2 border-destructive p-3 font-bold text-destructive">
+            <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
+            {warning}
+          </p>
+        ) : null}
         <div className="grid gap-2">
           <Label htmlFor={`${uid}-text`}>{t("medicines")}</Label>
           <Textarea
