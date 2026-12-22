@@ -21,10 +21,11 @@ const KINDS = ["consultation", "lab", "procedure", "other"] as const;
 export default async function IncomePage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
   const today = clinicToday();
   const day = pickIncomeDay((await searchParams).d, today);
-  const [income, t, tKinds, rawLocale] = await Promise.all([
+  const [income, t, tKinds, tCash, rawLocale] = await Promise.all([
     getDailyIncome(day),
     getTranslations("income"),
     getTranslations("services.kinds"),
+    getTranslations("cashDay"),
     getLocale(),
   ]);
   if (!income) notFound();
@@ -35,7 +36,10 @@ export default async function IncomePage({ searchParams }: { searchParams: Promi
     <div className="mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-x-4">
+          <Link href={`/income/cash?d=${day}`} prefetch={false} className="inline-flex h-11 items-center text-sm font-medium text-primary">
+            {tCash("link")}
+          </Link>
           <Link
             href={`/income/month?m=${formatMonthParam(monthOf(day))}`}
             prefetch={false}

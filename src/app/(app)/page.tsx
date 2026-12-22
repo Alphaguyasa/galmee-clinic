@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, HandCoins, ListChecks, Receipt, MessageSquareText, Search } from "lucide-react";
+import { ClipboardList, Download, HandCoins, ListChecks, Receipt, MessageSquareText, Search, Wallet } from "lucide-react";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { CardNoTab } from "@/components/card-no-tab";
 import { QueueCall } from "@/components/queue-call";
@@ -21,7 +21,7 @@ const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
 
 /** Reception's home: today's bench of patients, in the order they arrived. */
 export default async function QueuePage() {
-  const [session, queue, roles, t, tStatus, tIncome, tOwed, tNav, tExport, locale] = await Promise.all([
+  const [session, queue, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, locale] = await Promise.all([
     getSession(),
     getTodayQueue(),
     getClinicalRoles(),
@@ -31,6 +31,7 @@ export default async function QueuePage() {
     getTranslations("owed"),
     getTranslations("nav"),
     getTranslations("export"),
+    getTranslations("cashDay"),
     getLocale(),
   ]);
   const board = queue.length > 0 && (await canRunQueue()) ? await getQueueBoard(queue) : null;
@@ -83,6 +84,10 @@ export default async function QueuePage() {
             <HandCoins aria-hidden />
             {tOwed("link")}
           </Link>
+          <Link href="/income/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+            <Wallet aria-hidden />
+            {tCash("link")}
+          </Link>
           {roles.has("lab") ? (
             // The phone bar has no room for Prices when this person also runs the lab.
             <Link href="/services" className={cn(buttonVariants({ variant: "outline" }), "w-fit md:hidden")}>
@@ -91,7 +96,12 @@ export default async function QueuePage() {
             </Link>
           ) : null}
         </div>
-      ) : null}
+      ) : (
+        <Link href="/income/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+          <Wallet aria-hidden />
+          {tCash("linkMine")}
+        </Link>
+      )}
 
       {ordered.length === 0 ? (
         <EmptyState

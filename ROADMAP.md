@@ -123,3 +123,4 @@
 - [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
 - [x] Medical certificate from a visit: days of rest, was seen here, or fit again; addressed to an employer or school; the diagnosis only when the doctor ticks it
 - [x] All of a patient's visits can be opened from the card, not only the newest 30
+- [x] Cash of the day for closing the drawer: by method and by person, old balances paid back included, with signature lines on paper; staff see only what they took in themselves

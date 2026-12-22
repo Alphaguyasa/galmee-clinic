@@ -836,5 +836,29 @@
     },
     "age": "Age",
     "years": "{n} years"
+  },
+  "cashDay": {
+    "link": "Cash of the day",
+    "linkMine": "My cash today",
+    "title": "Cash of the day",
+    "titleMine": "Money I took in",
+    "backHome": "Today's queue",
+    "drawer": "Cash that should be in the drawer",
+    "allMoney": "All money taken in: {amount} · {count, plural, one {# payment} other {# payments}}",
+    "byMethod": "By payment method",
+    "byPerson": "By person",
+    "method": "Method",
+    "otherMethod": "Other",
+    "forVisits": "Visits",
+    "oldBalances": "Old balances",
+    "total": "Total",
+    "person": "Taken in by",
+    "cashHeld": "Cash",
+    "noName": "No longer here",
+    "note": "Counts every payment on the day it was recorded, also patients paying back an old balance.",
+    "empty": "No money was taken in on this day.",
+    "print": "Print for closing",
+    "handedBy": "Handed over by, signature",
+    "receivedBy": "Received by, signature"
   }
 }
