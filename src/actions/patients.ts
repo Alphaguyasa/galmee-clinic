@@ -2,11 +2,17 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { registerPatient, updatePatient } from "@/server/dal/patients";
+import { findSamePatients, registerPatient, updatePatient, type SamePatientDTO } from "@/server/dal/patients";
 import { getSession } from "@/server/dal/session";
 import { formToObject, patientEditSchema, patientSchema } from "@/server/validation";
 
-export type PatientFormState = { error?: "errorName" | "errorPhone" | "errorAge" | "errorGeneric" } | undefined;
+export type PatientFormState =
+  | {
+      error?: "errorName" | "errorPhone" | "errorAge" | "errorGeneric";
+      /** Someone with this phone or name already has a card: asked once, before anything is saved. */
+      same?: { key: string; patients: SamePatientDTO[] };
+    }
+  | undefined;
 
 const FIELDS = ["fullName", "phone", "sex", "age", "address", "clientRef"] as const;
 
@@ -19,6 +25,12 @@ export async function addPatient(_prev: PatientFormState, formData: FormData): P
   if (!parsed.success) return fieldError(parsed.error.issues[0]?.path[0]);
   // Server Actions are public endpoints: re-check the session here, not only on the page.
   await getSession();
+  // The answer "register anyway" counts only for the name and phone it was given for.
+  const key = `${parsed.data.fullName.toLowerCase()}|${parsed.data.phone ?? ""}`;
+  if (formData.get("sameKey") !== key) {
+    const patients = await findSamePatients(parsed.data);
+    if (patients.length > 0) return { same: { key, patients } };
+  }
   const result = await registerPatient(parsed.data);
   if (!result.ok) return { error: "errorGeneric" };
   revalidatePath("/patients");

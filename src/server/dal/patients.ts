@@ -53,6 +53,26 @@ export async function searchPatients(q: string): Promise<PatientRowDTO[]> {
   }));
 }
 
+export type SamePatientDTO = { id: string; cardNo: number; fullName: string; phone: string | null };
+
+/** Patients already on a card with this phone (however it was typed) or exactly this name, for the "already registered?" question. */
+export async function findSamePatients(input: { fullName: string; phone?: string }): Promise<SamePatientDTO[]> {
+  await getSession();
+  const supabase = await createClient();
+  const columns = "id, card_no, full_name, phone";
+  const name = input.fullName.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const [byName, byPhone] = await Promise.all([
+    supabase.from("cl_patients").select(columns).ilike("full_name", name).order("card_no").limit(5),
+    input.phone
+      ? supabase.from("cl_patients").select(columns).like("phone", `%${input.phone.slice(-9)}`).order("card_no").limit(5)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+  // The question is a help, not a gate: when it cannot be answered the registration goes on.
+  if (byName.error || byPhone.error) return [];
+  const all = new Map([...byPhone.data, ...byName.data].map((p) => [p.id, p]));
+  return [...all.values()].slice(0, 5).map((p) => ({ id: p.id, cardNo: p.card_no, fullName: p.full_name, phone: p.phone }));
+}
+
 export type RegisterResult = { ok: true; id: string; cardNo: number } | { ok: false };
 
 export async function registerPatient(input: PatientInput): Promise<RegisterResult> {

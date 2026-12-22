@@ -1,8 +1,10 @@
 "use client";
 
 import { startTransition, useActionState, useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { addPatient, editPatient, type PatientFormState } from "@/actions/patients";
+import { CardNoTab } from "@/components/card-no-tab";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +20,7 @@ export function PatientForm({ patient }: { patient?: PatientFormValues }) {
   const [clientRef] = useState(() => crypto.randomUUID());
   const [state, action, pending] = useActionState<PatientFormState, FormData>(patient ? editPatient : addPatient, undefined);
   const error = state?.error;
+  const same = state?.same;
 
   return (
     <form
@@ -106,8 +109,30 @@ export function PatientForm({ patient }: { patient?: PatientFormValues }) {
           {t(error === "errorGeneric" && patient ? "errorEdit" : error)}
         </p>
       ) : null}
+      {same ? (
+        <div role="alert" className="grid gap-3 rounded-md border border-warning p-3">
+          <input type="hidden" name="sameKey" value={same.key} />
+          <p className="font-semibold">{t("sameTitle")}</p>
+          <ul className="grid gap-1">
+            {same.patients.map((p) => (
+              <li key={p.id}>
+                <Link
+                  href={`/patients/${p.id}`}
+                  prefetch={false}
+                  className="flex min-h-11 flex-wrap items-center gap-x-2 font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  <CardNoTab cardNo={p.cardNo} label={t("cardNo")} className="h-6 min-w-10 text-sm" />
+                  <span className="break-words">{p.fullName}</span>
+                  {p.phone ? <span className="num text-sm text-muted-foreground">{p.phone}</span> : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-muted-foreground">{t("sameHint")}</p>
+        </div>
+      ) : null}
       <Button type="submit" size="lg" disabled={pending}>
-        {pending ? t("saving") : t(patient ? "save" : "register")}
+        {pending ? t("saving") : t(patient ? "save" : same ? "registerAnyway" : "register")}
       </Button>
     </form>
   );

@@ -107,7 +107,10 @@
     "editIntro": "Wanti unka kana irra jiru hundi akkuma jirutti olkaa'ama. Daawwannaan, kaffaltiin fi lakkoofsi kaardii hin jijjiiraman.",
     "editLink": "Odeeffannoo sirreessi",
     "save": "Olkaa'i",
-    "errorEdit": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessii irra deebi'ii yaali."
+    "errorEdit": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessii irra deebi'ii yaali.",
+    "sameTitle": "Namni kun duraan galmaa'eeraa?",
+    "sameHint": "Yoo galmaa'e kaardii isaa bani. Firri bilbila kana fayyadamu kaardii ofii argachuu danda'a.",
+    "registerAnyway": "Lakki, kaardii haaraa galmeessi"
   },
   "queue": {
     "title": "Tarree har'aa",

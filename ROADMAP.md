@@ -16,7 +16,7 @@
 
 - [x] Daily income by service screen
 - [x] Patient card (visits, labs, balance) screen, every opening logged
-- [ ] Attachments upload on the patient card (screen built for doctors and lab staff: photo or PDF up to 5 MB, large photos made smaller on the phone, kind and name, open, remove from the card; switches on with the database part)
+- [x] Attachments upload on the patient card (for doctors and lab staff: photo or PDF up to 5 MB, large photos made smaller on the phone, kind and name, open, remove from the card)
 - [x] Appointment calendar on `bookings` + day-before SMS rows
 - [x] Partial payment + statement
 - [x] Telegram-to-doctor on lab completion (notifications row)
@@ -53,7 +53,7 @@
 ## M2: Galmee Clinic features
 
 - [x] Reception queue: today's patients with status (waiting, with doctor, lab, done)
-- [ ] Patient card: history, visits, lab results, attachments
+- [x] Patient card: history, visits, lab results, attachments
 - [x] Appointment calendar (core `bookings`, resource = doctor)
 - [x] Lab request and result entry
 - [x] Daily income by service
@@ -96,6 +96,7 @@
 - [x] Queue number by SMS from the visit (the phone can be a relative's; clinic name and numbers only, once per visit); the SMS leaves once the clinic's SMS sender is switched on
 - [x] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
 - [x] Change a service's name or price; bills already made keep their old price
+- [x] Registering warns when the phone or the name is already on a card, so one person does not end up with two cards; a relative on the same phone can still be registered
 - [x] Reports, statements and the import's duplicate check read every row, however busy the clinic is
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)

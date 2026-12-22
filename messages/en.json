@@ -107,7 +107,10 @@
     "editIntro": "Everything on this form is saved as it stands. Visits, bills and the card number stay the same.",
     "editLink": "Correct details",
     "save": "Save",
-    "errorEdit": "Could not save. Check the connection and try again."
+    "errorEdit": "Could not save. Check the connection and try again.",
+    "sameTitle": "Is this person already registered?",
+    "sameHint": "Open their card if so. A relative using the same phone can get their own card.",
+    "registerAnyway": "No, register a new card"
   },
   "queue": {
     "title": "Today's queue",
