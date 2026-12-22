@@ -646,7 +646,7 @@
     "intro": "Kaardiin dhukkubsataa yeroo banamu hundi ni galmaa'a. Guyyoota 7 darban, {since} irraa kaasee, namaan.",
     "back": "Gara hojjettootaatti deebi'i",
     "openings": "Banamuu",
-    "patients": "Dhukkubsattoota adda addaa",
+    "patients": "Namoota adda addaa",
     "recent": "Dhukkubsattoota dhiyoo banaman",
     "formerStaff": "Hojjetaa duraanii",
     "removedPatient": "Dhukkubsataa haqame",
@@ -769,5 +769,29 @@
     "note": "Bu'aa kana doktorri qorannoo qaamaa wajjin dubbisa. Daawwannaa itti aanutti waraqaa kana qabadhaa kottaa.",
     "signature": "Laaboraatorii: maqaa fi mallattoo",
     "stamp": "Chaappaa kilinikaa"
+  },
+  "patientsSeen": {
+    "title": "Dhukkubsattoota ilaalaman",
+    "link": "Dhukkubsattoota ilaalaman",
+    "visits": "Daawwannaa",
+    "patients": "Namoota adda addaa",
+    "registered": "Kaardii haaraa",
+    "byAge": "Daawwannaa umurii fi saalaan",
+    "age": "Umurii",
+    "female": "Dubartii",
+    "male": "Dhiira",
+    "unknown": "Hin galmoofne",
+    "total": "Ida'ama",
+    "groups": {
+      "u1": "Waggaa 1 gadi",
+      "a1": "1 hanga 4",
+      "a5": "5 hanga 14",
+      "a15": "15 hanga 29",
+      "a30": "30 hanga 64",
+      "a65": "65 fi isaa ol",
+      "unknown": "Hin galmoofne"
+    },
+    "empty": "Ji'a kana daawwannaan hin jiru.",
+    "note": "Daawwannaan haqame hin lakkaa'amne. Umuriin kan guyyaa daawwannaati. Kaardiin haaraan dhukkubsattoota ji'a kana galmaa'anii ji'uma kana dhufani."
   }
 }

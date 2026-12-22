@@ -52,7 +52,7 @@ export async function IncomePeriod({
     <div className="mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{title}</h1>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-x-4">
           {links.map((l) => (
             <Link key={l.href} href={l.href} prefetch={false} className="inline-flex h-11 items-center text-sm font-medium text-primary">
               {l.label}

@@ -11,7 +11,12 @@ import { clinicToday } from "@/server/dal/visits";
 export default async function MonthlyIncomePage({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const today = clinicToday();
   const month = pickMonth((await searchParams).m, today);
-  const [report, t, rawLocale] = await Promise.all([getMonthlyIncome(month), getTranslations("income"), getLocale()]);
+  const [report, t, tSeen, rawLocale] = await Promise.all([
+    getMonthlyIncome(month),
+    getTranslations("income"),
+    getTranslations("patientsSeen"),
+    getLocale(),
+  ]);
   if (!report) notFound();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const current = monthOf(today);
@@ -24,6 +29,7 @@ export default async function MonthlyIncomePage({ searchParams }: { searchParams
       links={[
         { href: "/income", label: t("month.byDayLink") },
         { href: "/income/week", label: t("week.link") },
+        { href: `/income/patients?m=${param}`, label: tSeen("link") },
       ]}
       navLabel={t("month.pickMonth")}
       previous={{ href: `/income/month?m=${formatMonthParam(shiftMonth(month, -1))}`, label: t("month.previousMonth") }}

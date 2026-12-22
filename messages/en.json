@@ -769,5 +769,29 @@
     "note": "A doctor reads these results together with the examination. Please bring this sheet to your next visit.",
     "signature": "Lab: name and signature",
     "stamp": "Clinic stamp"
+  },
+  "patientsSeen": {
+    "title": "Patients seen",
+    "link": "Patients seen",
+    "visits": "Visits",
+    "patients": "Different patients",
+    "registered": "New cards",
+    "byAge": "Visits by age and sex",
+    "age": "Age",
+    "female": "Female",
+    "male": "Male",
+    "unknown": "Not recorded",
+    "total": "Total",
+    "groups": {
+      "u1": "Under 1 year",
+      "a1": "1 to 4",
+      "a5": "5 to 14",
+      "a15": "15 to 29",
+      "a30": "30 to 64",
+      "a65": "65 and over",
+      "unknown": "Not recorded"
+    },
+    "empty": "No visits in this month.",
+    "note": "Cancelled visits are left out. Age is the age on the day of the visit. New cards are patients registered in this month who also came in it."
   }
 }
