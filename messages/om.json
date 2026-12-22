@@ -243,7 +243,8 @@
     "notesErrorCancelled": "Daawwannaan kun haqameera; yaadannoo itti dabaluun hin danda'amu.",
     "notesErrorTooLong": "Yaadannoon baay'ee dheeraa dha. Gabaabsiitii irra deebi'ii olkaa'i.",
     "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali.",
-    "referralLink": "Xalayaa riferaalaa"
+    "referralLink": "Xalayaa riferaalaa",
+    "prescriptionLink": "Ajaja qorichaa maxxansi"
   },
   "services": {
     "title": "Tajaajilaafi gatii",
@@ -317,7 +318,8 @@
     "errorClosed": "Qorannoon kun bu'aa isaa qaba.",
     "errorDuplicate": "Gosni qorannoo tokko al tokko qofa galuu qaba.",
     "errorInvalid": "Sarara hunda irratti gosa qorannoo fi bu'aa guuti.",
-    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali."
+    "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali.",
+    "reportLink": "Bu'aa maxxansi"
   },
   "staff": {
     "title": "Gahee hojjettootaa",
@@ -720,5 +722,52 @@
       "unavailable": "Faayiloonni ammallee hin banamne.",
       "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
     }
+  },
+  "prescription": {
+    "title": "Ajaja qorichaa",
+    "notSaved": "Yaala yaadannoo kee keessa jiru irraa jalqaba. Jijjiiramni asitti maxxansuuf qofa; akka olkaa'amu yaadannoo keessatti barreessi.",
+    "medicines": "Qorichoota",
+    "medicinesExample": "Amoxicillin 500 mg capsule, sa'aatii 8 hundaa 1, guyyaa 7 (21)",
+    "medicinesHint": "Sarara tokko irratti qoricha tokko: maqaa fi cimina, hammam, yeroo hammamii, guyyaa meeqa.",
+    "weight": "Ulfaatina kg'n",
+    "weightShort": "Ulfaatina",
+    "registration": "Lakkoofsa galmee kee",
+    "registrationShort": "Lakk. galmee",
+    "optional": "(filannoo)",
+    "showDiagnosis": "Adda baasa dhukkubaas maxxansi",
+    "diagnosis": "Adda baasa dhukkubaa",
+    "tooMany": "Waraqaa tokko irratti yoo baay'ate qoricha {max} qofa ga'a.",
+    "print": "Ajajicha maxxansi",
+    "backToVisit": "Gara daawwannaatti deebi'i",
+    "patient": "Dhukkubsataa",
+    "cardNo": "Lakk. kaardii",
+    "sex": "Saala",
+    "sexes": {
+      "female": "Dubartii",
+      "male": "Dhiira"
+    },
+    "age": "Umurii",
+    "years": "Waggaa {n}",
+    "phone": "Bilbila",
+    "address": "Teessoo",
+    "signature": "Maqaa fi mallattoo ogeessa ajajee",
+    "dispenser": "Kan kenne (maqaa, mallattoo, guyyaa)"
+  },
+  "labReport": {
+    "title": "Bu'aa dhukkubsataaf kennamu",
+    "heading": "Bu'aa laaboraatorii",
+    "back": "Gara qorannootti deebi'i",
+    "print": "Bu'aa maxxansi",
+    "stillWaiting": "Qorannoon daawwannaa kanaa {count} bu'aa ammallee hin qabu; waraqaa kana irra hin jiru.",
+    "patient": "Dhukkubsataa",
+    "cardNo": "Lakk. kaardii",
+    "sex": "Saala",
+    "age": "Umurii",
+    "years": "Waggaa {n}",
+    "requested": "Kan ajajame",
+    "reported": "Bu'aan kan galmaa'e",
+    "note": "Bu'aa kana doktorri qorannoo qaamaa wajjin dubbisa. Daawwannaa itti aanutti waraqaa kana qabadhaa kottaa.",
+    "signature": "Laaboraatorii: maqaa fi mallattoo",
+    "stamp": "Chaappaa kilinikaa"
   }
 }

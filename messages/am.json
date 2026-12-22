@@ -243,7 +243,8 @@
     "notesErrorCancelled": "ይህ ጉብኝት ተሰርዟል፤ ማስታወሻ መጨመር አይቻልም።",
     "notesErrorTooLong": "ማስታወሻው በጣም ረጅም ነው። አሳጥረው እንደገና ያስቀምጡ።",
     "notesErrorGeneric": "ማስታወሻው አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።",
-    "referralLink": "የሪፈራል ደብዳቤ"
+    "referralLink": "የሪፈራል ደብዳቤ",
+    "prescriptionLink": "የመድኃኒት ማዘዣ አትም"
   },
   "services": {
     "title": "አገልግሎቶችና ዋጋዎች",
@@ -317,7 +318,8 @@
     "errorClosed": "ይህ ምርመራ ውጤቱ ገብቷል።",
     "errorDuplicate": "እያንዳንዱ የምርመራ ዓይነት አንድ ጊዜ ብቻ መግባት አለበት።",
     "errorInvalid": "በእያንዳንዱ መስመር የምርመራ ዓይነትና ውጤት ሙላ።",
-    "errorGeneric": "ማስቀመጥ አልተቻለም። እንደገና ሞክር።"
+    "errorGeneric": "ማስቀመጥ አልተቻለም። እንደገና ሞክር።",
+    "reportLink": "ውጤቱን አትም"
   },
   "staff": {
     "title": "የሠራተኞች ሚና",
@@ -720,5 +722,52 @@
       "unavailable": "ፋይሎች ገና አልተከፈቱም።",
       "generic": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
     }
+  },
+  "prescription": {
+    "title": "የመድኃኒት ማዘዣ",
+    "notSaved": "በማስታወሻዎ ላይ ካለው ሕክምና ይጀምራል። እዚህ የሚቀየረው ለህትመት ብቻ ነው፤ እንዲቀመጥ በማስታወሻው ላይ ይጻፉት።",
+    "medicines": "መድኃኒቶች",
+    "medicinesExample": "Amoxicillin 500 mg capsule፣ በየ8 ሰዓቱ 1፣ ለ7 ቀን (21)",
+    "medicinesHint": "በእያንዳንዱ መስመር አንድ መድኃኒት፦ ስምና መጠን፣ ምን ያህል፣ በየስንት ሰዓቱ፣ ለስንት ቀን።",
+    "weight": "ክብደት በኪ.ግ",
+    "weightShort": "ክብደት",
+    "registration": "የምዝገባ ቁጥርዎ",
+    "registrationShort": "የምዝገባ ቁ.",
+    "optional": "(አማራጭ)",
+    "showDiagnosis": "የበሽታ ምርመራ ውጤቱንም አትም",
+    "diagnosis": "የበሽታ ምርመራ ውጤት",
+    "tooMany": "በአንድ ወረቀት ላይ ቢበዛ {max} መድኃኒቶች ይገባሉ።",
+    "print": "ማዘዣውን አትም",
+    "backToVisit": "ወደ ጉብኝቱ ተመለስ",
+    "patient": "ታካሚ",
+    "cardNo": "የካርድ ቁ.",
+    "sex": "ጾታ",
+    "sexes": {
+      "female": "ሴት",
+      "male": "ወንድ"
+    },
+    "age": "ዕድሜ",
+    "years": "{n} ዓመት",
+    "phone": "ስልክ",
+    "address": "አድራሻ",
+    "signature": "ያዘዘው ባለሙያ ስምና ፊርማ",
+    "dispenser": "ያስረከበው (ስም፣ ፊርማ፣ ቀን)"
+  },
+  "labReport": {
+    "title": "ለታካሚው የሚሰጥ ውጤት",
+    "heading": "የላብራቶሪ ውጤት",
+    "back": "ወደ ምርመራው ተመለስ",
+    "print": "ውጤቱን አትም",
+    "stillWaiting": "የዚህ ጉብኝት {count} ምርመራ ውጤት ገና አልገባም፤ በዚህ ወረቀት ላይ የለም።",
+    "patient": "ታካሚ",
+    "cardNo": "የካርድ ቁ.",
+    "sex": "ጾታ",
+    "age": "ዕድሜ",
+    "years": "{n} ዓመት",
+    "requested": "የታዘዘበት",
+    "reported": "ውጤቱ የገባበት",
+    "note": "ይህን ውጤት ሐኪም ከምርመራው ጋር አብሮ ያነበዋል። በሚቀጥለው ጉብኝትዎ ይህን ወረቀት ይዘው ይምጡ።",
+    "signature": "ላብራቶሪ፦ ስምና ፊርማ",
+    "stamp": "የክሊኒኩ ማኅተም"
   }
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, CalendarClock, ClipboardList, FlaskConical, Pencil } from "lucide-react";
+import { ArrowLeft, CalendarClock, ClipboardList, FlaskConical, Pencil, Printer } from "lucide-react";
 import { z } from "zod";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -296,6 +296,12 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
                     </tbody>
                   </table>
                 )}
+                {o.status === "completed" && o.results.length > 0 ? (
+                  <Link href={`/lab/${o.id}/report`} prefetch={false} aria-label={`${tLab("reportLink")}: ${o.testName}`} className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+                    <Printer className="size-4" aria-hidden />
+                    {tLab("reportLink")}
+                  </Link>
+                ) : null}
               </article>
             ))
           )}

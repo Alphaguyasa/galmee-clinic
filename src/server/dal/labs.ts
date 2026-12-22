@@ -113,6 +113,51 @@ export async function getLabOrder(id: string): Promise<LabOrderDetailDTO | null>
   };
 }
 
+export type LabReportDTO = {
+  patient: { cardNo: number; fullName: string; sex: string | null; birthDate: string | null };
+  requestedAt: string;
+  /** When the last of these results was entered. */
+  reportedAt: string;
+  tests: { id: string; testName: string; results: LabOrderDetailDTO["results"] }[];
+  /** Tests of the same visit that have no result yet. */
+  waiting: number;
+};
+
+/** Every finished test of the visit this order belongs to, for the printed sheet. Null when nothing is finished (or not allowed: RLS). */
+export async function getLabReport(orderId: string): Promise<LabReportDTO | null> {
+  await getSession();
+  const supabase = await createClient();
+  const { data: order } = await supabase.from("cl_lab_orders").select("visit_id").eq("id", orderId).maybeSingle();
+  if (!order) return null;
+  const { data, error } = await supabase
+    .from("cl_lab_orders")
+    .select(
+      "id, test_name, status, requested_at, cl_patients(card_no, full_name, sex, birth_date), cl_lab_results(analyte, value, unit, reference_range, flag, entered_at)",
+    )
+    .eq("visit_id", order.visit_id)
+    .neq("status", "cancelled")
+    .order("requested_at", { ascending: true })
+    .order("id");
+  if (error) throw new Error("lab_report_failed");
+  const done = data.filter((o) => o.status === "completed" && o.cl_lab_results.length > 0);
+  const patient = done[0]?.cl_patients;
+  if (!patient) return null;
+  const entered = done.flatMap((o) => o.cl_lab_results.map((r) => r.entered_at)).sort();
+  return {
+    patient: { cardNo: patient.card_no, fullName: patient.full_name, sex: patient.sex, birthDate: patient.birth_date },
+    requestedAt: done[0].requested_at,
+    reportedAt: entered[entered.length - 1],
+    tests: done.map((o) => ({
+      id: o.id,
+      testName: o.test_name,
+      results: [...o.cl_lab_results]
+        .sort((a, b) => a.entered_at.localeCompare(b.entered_at))
+        .map((r) => ({ analyte: r.analyte, value: r.value, unit: r.unit, referenceRange: r.reference_range, flag: r.flag })),
+    })),
+    waiting: data.filter((o) => o.status === "requested").length,
+  };
+}
+
 export type EnterResultsResult = { ok: true } | { ok: false; code: "notAllowed" | "closed" | "duplicate" | "generic" };
 
 export async function enterLabResults(input: {

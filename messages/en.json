@@ -243,7 +243,8 @@
     "notesErrorCancelled": "This visit was cancelled, so notes cannot be added.",
     "notesErrorTooLong": "A note is too long. Shorten it and save again.",
     "notesErrorGeneric": "The notes could not be saved. Check the connection and try again.",
-    "referralLink": "Referral letter"
+    "referralLink": "Referral letter",
+    "prescriptionLink": "Prescription to print"
   },
   "services": {
     "title": "Services and prices",
@@ -317,7 +318,8 @@
     "errorClosed": "This test already has its result.",
     "errorDuplicate": "Each test item can appear only once.",
     "errorInvalid": "Fill in the test item and result on every line.",
-    "errorGeneric": "Could not save. Try again."
+    "errorGeneric": "Could not save. Try again.",
+    "reportLink": "Print the results"
   },
   "staff": {
     "title": "Staff roles",
@@ -720,5 +722,52 @@
       "unavailable": "Files are not switched on yet.",
       "generic": "Could not save. Try again."
     }
+  },
+  "prescription": {
+    "title": "Prescription",
+    "notSaved": "Starts from the treatment in your notes. Changes here are printed only: write them in the notes to keep them.",
+    "medicines": "Medicines",
+    "medicinesExample": "Amoxicillin 500 mg capsule, 1 every 8 hours, 7 days (21)",
+    "medicinesHint": "One medicine on each line: name and strength, how much, how often, how many days.",
+    "weight": "Weight in kg",
+    "weightShort": "Weight",
+    "registration": "Your registration number",
+    "registrationShort": "Reg. no.",
+    "optional": "(optional)",
+    "showDiagnosis": "Print the diagnosis too",
+    "diagnosis": "Diagnosis",
+    "tooMany": "At most {max} medicines fit on one sheet.",
+    "print": "Print prescription",
+    "backToVisit": "Back to the visit",
+    "patient": "Patient",
+    "cardNo": "Card no.",
+    "sex": "Sex",
+    "sexes": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "age": "Age",
+    "years": "{n} years",
+    "phone": "Phone",
+    "address": "Address",
+    "signature": "Prescriber's name and signature",
+    "dispenser": "Dispensed by (name, signature, date)"
+  },
+  "labReport": {
+    "title": "Results for the patient",
+    "heading": "Laboratory report",
+    "back": "Back to the test",
+    "print": "Print results",
+    "stillWaiting": "{count, plural, one {# test of this visit has no result yet and is not on this sheet.} other {# tests of this visit have no result yet and are not on this sheet.}}",
+    "patient": "Patient",
+    "cardNo": "Card no.",
+    "sex": "Sex",
+    "age": "Age",
+    "years": "{n} years",
+    "requested": "Requested",
+    "reported": "Reported",
+    "note": "A doctor reads these results together with the examination. Please bring this sheet to your next visit.",
+    "signature": "Lab: name and signature",
+    "stamp": "Clinic stamp"
   }
 }

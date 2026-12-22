@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, FileText, Pill } from "lucide-react";
 import { z } from "zod";
 import { CardNoTab } from "@/components/card-no-tab";
 import { VisitStatusBadge } from "@/components/visit-status-badge";
@@ -122,6 +122,10 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
             }}
             savedLabel={notesSavedLabel}
           />
+          <Link href={`/visits/${visit.id}/prescription`} prefetch={false} className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <Pill className="size-4" aria-hidden />
+            {t("prescriptionLink")}
+          </Link>
           <Link
             href={`/visits/${visit.id}/referral`}
             prefetch={false}

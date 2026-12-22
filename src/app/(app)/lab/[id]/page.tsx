@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import { z } from "zod";
 import { CardNoTab } from "@/components/card-no-tab";
 import { LabResultsForm } from "@/components/lab-results-form";
@@ -78,6 +78,12 @@ export default async function LabOrderPage({ params }: { params: Promise<{ id: s
             </tbody>
           </table>
         )}
+        {order.status === "completed" && order.results.length > 0 ? (
+          <Link href={`/lab/${order.id}/report`} className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <Printer className="size-4" aria-hidden />
+            {t("reportLink")}
+          </Link>
+        ) : null}
       </section>
     </div>
   );

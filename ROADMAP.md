@@ -97,6 +97,8 @@
 - [x] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
 - [x] Change a service's name or price; bills already made keep their old price
 - [x] Registering warns when the phone or the name is already on a card, so one person does not end up with two cards; a relative on the same phone can still be registered
+- [x] Printed prescription from the visit notes: one medicine per line, weight and registration number if wanted, the diagnosis only when the doctor chooses, a line for the pharmacy to sign
+- [x] Printed lab report for the patient: every finished test of the visit on one sheet, and a warning when one is still waiting
 - [x] Reports, statements and the import's duplicate check read every row, however busy the clinic is
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
