@@ -666,8 +666,15 @@ export type Database = {
           },
         ]
       }
+      cl_queue_state: {
+        Row: { now_serving: number; queue_date: string; tenant_id: string; updated_at: string }
+        Insert: { now_serving?: number; queue_date: string; tenant_id?: string; updated_at?: string }
+        Update: { now_serving?: number; queue_date?: string; tenant_id?: string; updated_at?: string }
+        Relationships: []
+      }
       cl_visits: {
         Row: {
+          almost_sent: boolean
           client_ref: string | null
           close_ref: string | null
           closed_at: string | null
@@ -682,9 +689,12 @@ export type Database = {
           services_total: number
           status: string
           tenant_id: string
+          ticket_phone: string | null
+          ticket_sent_at: string | null
           visit_date: string
         }
         Insert: {
+          almost_sent?: boolean
           client_ref?: string | null
           close_ref?: string | null
           closed_at?: string | null
@@ -699,9 +709,12 @@ export type Database = {
           services_total?: number
           status?: string
           tenant_id?: string
+          ticket_phone?: string | null
+          ticket_sent_at?: string | null
           visit_date?: string
         }
         Update: {
+          almost_sent?: boolean
           client_ref?: string | null
           close_ref?: string | null
           closed_at?: string | null
@@ -716,6 +729,8 @@ export type Database = {
           services_total?: number
           status?: string
           tenant_id?: string
+          ticket_phone?: string | null
+          ticket_sent_at?: string | null
           visit_date?: string
         }
         Relationships: [
@@ -1448,6 +1463,9 @@ export type Database = {
         Args: { p_id: string }
         Returns: boolean
       }
+      cl_call_next: { Args: never; Returns: number }
+      cl_requeue: { Args: { p_visit: string }; Returns: number }
+      cl_send_ticket: { Args: { p_phone: string; p_visit: string }; Returns: Json }
       cl_close_visit_and_bill: {
         Args: {
           p_close_ref?: string

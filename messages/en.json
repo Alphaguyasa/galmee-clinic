@@ -121,7 +121,38 @@
       "done": "Done",
       "cancelled": "Cancelled"
     },
-    "addShort": "Queue"
+    "addShort": "Queue",
+    "call": {
+      "serving": "Now with the doctor",
+      "servingNone": "Nobody called yet today",
+      "nextIs": "Next: No. {no}, {name}",
+      "callNext": "Call No. {no}",
+      "calling": "Calling…",
+      "nobodyWaiting": "Nobody is waiting to be called.",
+      "called": "No. {no} was called.",
+      "missed": "Did not come: move to the end",
+      "missedFor": "{name} did not come: move to the end of the queue",
+      "passed": "Passed over, still waiting",
+      "requeued": "New number: {no}, at the end of the queue.",
+      "ticketTitle": "Queue number by SMS",
+      "ticketHint": "The SMS has only the clinic's name, the queue number and how many are ahead. The phone can be a relative's.",
+      "ticketPhone": "Phone for the SMS",
+      "ticketSend": "Send queue number",
+      "ticketSending": "Sending…",
+      "ticketDone": "The SMS with the queue number was requested at {time}. When two patients are left ahead, a second one follows.",
+      "ticketMark": "SMS",
+      "ticketMarkFull": "Has the queue number by SMS",
+      "ticketNew": "A patient with an SMS number gets the new number by SMS too.",
+      "errors": {
+        "empty": "Nobody is waiting to be called.",
+        "moved": "A colleague just called someone. The list is up to date now; check before calling again.",
+        "notWaiting": "This patient is no longer waiting in today's queue.",
+        "ticketSent": "The queue number was already sent for this visit.",
+        "badPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
+        "notAllowed": "Only reception, a doctor, the owner or a manager can do this.",
+        "generic": "That did not work. Check the connection and try again."
+      }
+    }
   },
   "visit": {
     "backToQueue": "Back to the queue",

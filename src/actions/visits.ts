@@ -4,15 +4,19 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSession } from "@/server/dal/session";
 import { MOVABLE_STATUSES } from "@/lib/visit-status";
-import { closeVisitSchema } from "@/server/validation";
+import { closeVisitSchema, phoneSchema } from "@/server/validation";
 import {
   addVisitService,
+  callNextPatient,
   closeVisitAndBill,
   type CloseResult,
   openVisit,
+  requeueVisit,
   reverseVisitService,
+  sendQueueTicket,
   setVisitStatus,
   type LineResult,
+  type QueueResult,
   type OpenVisitResult,
   type SetStatusResult,
 } from "@/server/dal/visits";
@@ -40,6 +44,39 @@ export async function moveVisit(input: unknown): Promise<SetStatusResult> {
   await getSession();
   const result = await setVisitStatus(parsed.data);
   if (result.ok) {
+    revalidatePath("/");
+    revalidatePath(`/visits/${parsed.data.visitId}`);
+  }
+  return result;
+}
+
+export async function callNext(serving: unknown): Promise<QueueResult> {
+  const parsed = z.number().int().min(0).safeParse(serving);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  await getSession();
+  const result = await callNextPatient(parsed.data);
+  revalidatePath("/");
+  return result;
+}
+
+export async function requeue(visitId: unknown): Promise<QueueResult> {
+  const parsed = z.string().uuid().safeParse(visitId);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  await getSession();
+  const result = await requeueVisit(parsed.data);
+  revalidatePath("/");
+  revalidatePath(`/visits/${parsed.data}`);
+  return result;
+}
+
+const ticketSchema = z.object({ visitId: z.string().uuid(), phone: phoneSchema });
+
+export async function sendTicket(input: unknown): Promise<QueueResult> {
+  const parsed = ticketSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: parsed.error.issues[0]?.path[0] === "phone" ? "badPhone" : "generic" };
+  await getSession();
+  const result = await sendQueueTicket(parsed.data);
+  if (result.ok || result.code === "ticketSent") {
     revalidatePath("/");
     revalidatePath(`/visits/${parsed.data.visitId}`);
   }

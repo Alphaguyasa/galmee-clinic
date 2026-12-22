@@ -90,6 +90,14 @@
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, route pattern only and long numbers removed, nothing sent while the DSN is unset
 - [x] README: setup, env vars, deploy steps
 
+## M-desk: The front desk every day
+
+- [x] Call the next patient from the queue: the number and name with the doctor now, one button for the next waiting number, "did not come" moves a patient to the end with a new number, and patients who were passed over stay in sight; two phones cannot call past each other, and the queue reloads by itself
+- [x] Queue number by SMS from the visit (the phone can be a relative's; clinic name and numbers only, once per visit); the SMS leaves once the clinic's SMS sender is switched on
+- [ ] Correct a patient's name, phone, sex, age or address, with what was typed kept when something is refused
+- [ ] Change a service's name or price; bills already made keep their old price
+- [ ] Reports, statements and the import's duplicate check read every row, however busy the clinic is
+
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
 
 - [x] `docs/DESIGN.md` written per the frontend guidelines (palette, type with Ethiopic support, layout wireframes, reviewed against generic defaults)

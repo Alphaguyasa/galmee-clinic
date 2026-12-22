@@ -121,7 +121,38 @@
       "done": "Xumurameera",
       "cancelled": "Haqameera"
     },
-    "addShort": "Tarree"
+    "addShort": "Tarree",
+    "call": {
+      "serving": "Amma doktora bira",
+      "servingNone": "Har'a ammaaf namni hin waamamne",
+      "nextIs": "Itti aanu: Lak. {no}, {name}",
+      "callNext": "Lak. {no} waami",
+      "calling": "Waamaa jira…",
+      "nobodyWaiting": "Kan waamamuuf eegu hin jiru.",
+      "called": "Lak. {no} waamameera.",
+      "missed": "Hin dhufne: gara dhumaatti dabarsi",
+      "missedFor": "{name} hin dhufne: gara dhuma tarreetti dabarsi",
+      "passed": "Kan irra darbame, ammas eegaa jiran",
+      "requeued": "Lakkoofsa haaraa: {no}, dhuma tarree irratti.",
+      "ticketTitle": "Lakkoofsa tarree SMSn",
+      "ticketHint": "SMS sun maqaa kilinikaa, lakkoofsa tarree fi baay'ina namoota dura jiranii qofa qaba. Bilbilli kan firaa ta'uu danda'a.",
+      "ticketPhone": "Bilbila SMSn itti ergamu",
+      "ticketSend": "Lakkoofsa tarree ergi",
+      "ticketSending": "Ergaa jira…",
+      "ticketDone": "SMS lakkoofsa tarree sa'aatii {time} irratti akka ergamu ajajameera. Dhukkubsattoonni lama yommuu dura hafan, kan lammaffaa itti aana.",
+      "ticketMark": "SMS",
+      "ticketMarkFull": "Lakkoofsi tarree SMSn ergameeraaf",
+      "ticketNew": "Dhukkubsataan lakkoofsi isaa SMSn ergame, lakkoofsa haaraas SMSn argata.",
+      "errors": {
+        "empty": "Kan waamamuuf eegu hin jiru.",
+        "moved": "Hojjetaan biraa amma nama waameera. Tarreen haaromeera; utuu irra deebitee hin waamin mirkaneessi.",
+        "notWaiting": "Dhukkubsataan kun kana booda tarree har'aa irratti hin eegu.",
+        "ticketSent": "Daawwannaa kanaaf lakkoofsi tarree duraan ergameera.",
+        "badPhone": "Lakkoofsa bilbila Itoophiyaa galchi, fkn 0911 234 567.",
+        "notAllowed": "Kana gochuu kan danda'an simannaa, doktora, abbaa qabeenyaa ykn hoogganaa qofa.",
+        "generic": "Hin milkoofne. Walqunnamtii mirkaneessii irra deebi'ii yaali."
+      }
+    }
   },
   "visit": {
     "backToQueue": "Gara tarreetti deebi'i",

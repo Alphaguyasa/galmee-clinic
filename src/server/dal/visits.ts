@@ -1,7 +1,9 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getClinicalRoles } from "./clinical-roles";
 import { getSession } from "./session";
 
+import { queueBoard, type QueueBoard } from "@/lib/queue-board";
 import { OPEN_STATUSES, type MovableStatus, type VisitStatus } from "@/lib/visit-status";
 
 export type QueueRowDTO = {
@@ -12,6 +14,8 @@ export type QueueRowDTO = {
   cardNo: number;
   fullName: string;
   openedAt: string;
+  /** The patient's queue number went out by SMS. */
+  ticketSent: boolean;
 };
 
 /** Today's date at the clinic (Addis Ababa), as stored in `cl_visits.visit_date`. */
@@ -25,7 +29,7 @@ export async function getTodayQueue(): Promise<QueueRowDTO[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cl_visits")
-    .select("id, queue_no, status, patient_id, opened_at, cl_patients(card_no, full_name)")
+    .select("id, queue_no, status, patient_id, opened_at, ticket_sent_at, cl_patients(card_no, full_name)")
     .eq("visit_date", clinicToday())
     .neq("status", "cancelled")
     .order("queue_no", { ascending: true })
@@ -39,7 +43,72 @@ export async function getTodayQueue(): Promise<QueueRowDTO[]> {
     cardNo: v.cl_patients?.card_no ?? 0,
     fullName: v.cl_patients?.full_name ?? "",
     openedAt: v.opened_at,
+    ticketSent: Boolean(v.ticket_sent_at),
   }));
+}
+
+/** Calling, tickets and "missed their turn" are for the owner, managers, reception and doctors (the database refuses the lab). */
+export async function canRunQueue(): Promise<boolean> {
+  const [{ profile }, roles] = await Promise.all([getSession(), getClinicalRoles()]);
+  return profile.role === "owner" || profile.role === "manager" || roles.has("reception") || roles.has("doctor");
+}
+
+/** The number called last today; 0 before the first call. */
+export async function getNowServing(): Promise<number> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("cl_queue_state").select("now_serving").eq("queue_date", clinicToday()).maybeSingle();
+  if (error) throw new Error("queue_failed");
+  return data?.now_serving ?? 0;
+}
+
+export type QueueCode = "empty" | "moved" | "notWaiting" | "ticketSent" | "badPhone" | "notAllowed" | "generic";
+export type QueueResult = { ok: true; queueNo: number } | { ok: false; code: QueueCode };
+
+function queueError(message: string): QueueResult {
+  const known: [string, QueueCode][] = [
+    ["queue_empty", "empty"],
+    ["not_waiting", "notWaiting"],
+    ["visit_closed", "notWaiting"],
+    ["ticket_sent", "ticketSent"],
+    ["bad_phone", "badPhone"],
+    ["not_allowed", "notAllowed"],
+  ];
+  return { ok: false, code: known.find(([m]) => message.includes(m))?.[1] ?? "generic" };
+}
+
+/**
+ * Sends the next waiting patient to the doctor. `serving` is the number the caller's screen showed: when a
+ * colleague has called someone in the meantime nobody is skipped, the screen just catches up.
+ */
+export async function callNextPatient(serving: number): Promise<QueueResult> {
+  if ((await getNowServing()) !== serving) return { ok: false, code: "moved" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cl_call_next");
+  return error ? queueError(error.message) : { ok: true, queueNo: data };
+}
+
+/** Missed their turn: a new number at the back of today's queue (a patient with an SMS ticket gets the new number by SMS). */
+export async function requeueVisit(visitId: string): Promise<QueueResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cl_requeue", { p_visit: visitId });
+  return error ? queueError(error.message) : { ok: true, queueNo: data };
+}
+
+/** Texts the queue number and how many are ahead, once per visit. */
+export async function sendQueueTicket(input: { visitId: string; phone: string }): Promise<QueueResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cl_send_ticket", { p_visit: input.visitId, p_phone: input.phone });
+  if (error) return queueError(error.message);
+  const no = data && typeof data === "object" && !Array.isArray(data) ? Number(data.queue_no) : 0;
+  return { ok: true, queueNo: no };
+}
+
+/** Who was called, who is next and who was passed over, for the panel above the queue. */
+export async function getQueueBoard(queue: QueueRowDTO[]): Promise<QueueBoard<QueueRowDTO>> {
+  return queueBoard(queue, await getNowServing());
 }
 
 /** Queue numbers of the open visits for these patients, keyed by patient id. */
@@ -82,6 +151,7 @@ export type VisitDTO = {
   paidTotal: number;
   debtPosted: number;
   closedAt: string | null;
+  ticketSentAt: string | null;
   patient: { id: string; cardNo: number; fullName: string; phone: string | null };
 };
 
@@ -90,7 +160,7 @@ export async function getVisit(id: string): Promise<VisitDTO | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cl_visits")
-    .select("id, queue_no, status, visit_date, services_total, paid_total, debt_posted, closed_at, cl_patients(id, card_no, full_name, phone)")
+    .select("id, queue_no, status, visit_date, services_total, paid_total, debt_posted, closed_at, ticket_sent_at, cl_patients(id, card_no, full_name, phone)")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("visit_failed");
@@ -104,6 +174,7 @@ export async function getVisit(id: string): Promise<VisitDTO | null> {
     paidTotal: Number(data.paid_total),
     debtPosted: Number(data.debt_posted),
     closedAt: data.closed_at,
+    ticketSentAt: data.ticket_sent_at,
     patient: {
       id: data.cl_patients.id,
       cardNo: data.cl_patients.card_no,

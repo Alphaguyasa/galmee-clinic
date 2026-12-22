@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, HandCoins, ListChecks, Receipt, Search } from "lucide-react";
+import { ClipboardList, Download, HandCoins, ListChecks, Receipt, MessageSquareText, Search } from "lucide-react";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { CardNoTab } from "@/components/card-no-tab";
+import { QueueCall } from "@/components/queue-call";
+import { QueueRefresh } from "@/components/queue-refresh";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +14,7 @@ import { isLocale, defaultLocale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
-import { clinicToday, getTodayQueue } from "@/server/dal/visits";
+import { canRunQueue, clinicToday, getQueueBoard, getTodayQueue } from "@/server/dal/visits";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
@@ -31,6 +33,8 @@ export default async function QueuePage() {
     getTranslations("export"),
     getLocale(),
   ]);
+  const board = queue.length > 0 && (await canRunQueue()) ? await getQueueBoard(queue) : null;
+  const person = (v: (typeof queue)[number]) => ({ visitId: v.id, queueNo: v.queueNo, name: v.fullName });
   const counts = Object.fromEntries(COUNTED.map((s) => [s, queue.filter((v) => v.status === s).length]));
   // Patients still on the bench first, finished visits at the bottom.
   const ordered = [...queue.filter((v) => v.status !== "done"), ...queue.filter((v) => v.status === "done")];
@@ -58,6 +62,16 @@ export default async function QueuePage() {
           </div>
         ))}
       </dl>
+
+      <QueueRefresh />
+      {board ? (
+        <QueueCall
+          serving={board.serving}
+          current={board.current ? person(board.current) : null}
+          next={board.next ? person(board.next) : null}
+          passed={board.passed.map(person)}
+        />
+      ) : null}
 
       {session.profile.role === "owner" || session.profile.role === "manager" ? (
         <div className="flex flex-wrap gap-2">
@@ -107,6 +121,13 @@ export default async function QueuePage() {
                 sub={
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <CardNoTab cardNo={v.cardNo} label={t("cardNo")} className="h-6 min-w-10 text-sm" />
+                    {v.ticketSent && v.status === "waiting" ? (
+                      <span className="inline-flex h-6 items-center gap-1 text-xs font-medium">
+                        <MessageSquareText className="size-3.5" aria-hidden />
+                        <span aria-hidden>{t("call.ticketMark")}</span>
+                        <span className="sr-only">{t("call.ticketMarkFull")}</span>
+                      </span>
+                    ) : null}
                     {v.status !== "done" ? <WaitingBillMark visitId={v.id} /> : null}
                   </span>
                 }

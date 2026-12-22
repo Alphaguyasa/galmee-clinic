@@ -6,6 +6,7 @@ import { z } from "zod";
 import { CardNoTab } from "@/components/card-no-tab";
 import { VisitStatusBadge } from "@/components/visit-status-badge";
 import { VisitStatusControl } from "@/components/visit-status-control";
+import { QueueTicket } from "@/components/queue-ticket";
 import { VisitServices } from "@/components/visit-services";
 import { CloseVisit } from "@/components/close-visit";
 import { VisitReceipt } from "@/components/visit-receipt";
@@ -15,11 +16,12 @@ import { getVisitNotes } from "@/server/dal/visit-notes";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getVisitLabOrders } from "@/server/dal/labs";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { clinicClock } from "@/lib/appointments";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { listServices } from "@/server/dal/services";
 import { getSession } from "@/server/dal/session";
-import { countPendingLabs, getVisit, getVisitLines, getVisitPayments } from "@/server/dal/visits";
+import { canRunQueue, clinicToday, countPendingLabs, getVisit, getVisitLines, getVisitPayments } from "@/server/dal/visits";
 
 export default async function VisitPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -41,6 +43,8 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
   if (!visit) notFound();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const open = visit.status === "waiting" || visit.status === "with_doctor" || visit.status === "lab";
+  const inTodaysQueue = visit.visitDate === clinicToday() && (visit.status === "waiting" || visit.status === "with_doctor");
+  const runsQueue = inTodaysQueue && (await canRunQueue());
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
   const showNotes = isDoctor && visit.status !== "cancelled";
@@ -88,6 +92,16 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
         <section className="rounded-md border bg-card p-4">
           <VisitStatusControl visitId={visit.id} status={visit.status} />
         </section>
+      ) : null}
+
+      {runsQueue ? (
+        <QueueTicket
+          visitId={visit.id}
+          patientName={visit.patient.fullName}
+          phone={visit.patient.phone}
+          sentAt={visit.ticketSentAt ? clinicClock(visit.ticketSentAt) : null}
+          waiting={visit.status === "waiting"}
+        />
       ) : null}
 
       {showNotes ? (
