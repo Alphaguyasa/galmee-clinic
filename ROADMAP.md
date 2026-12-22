@@ -117,3 +117,9 @@
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (visit notes kept from reception and the lab, card openings recorded), payments that cannot be edited, billing without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-paper: papers and the office
+
+- [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+- [x] Medical certificate from a visit: days of rest, was seen here, or fit again; addressed to an employer or school; the diagnosis only when the doctor ticks it
+- [x] All of a patient's visits can be opened from the card, not only the newest 30

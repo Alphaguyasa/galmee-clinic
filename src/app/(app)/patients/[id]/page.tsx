@@ -32,17 +32,17 @@ import { clinicToday } from "@/server/dal/visits";
 // Every opening of a card is logged, so the page is always rendered fresh.
 export const dynamic = "force-dynamic";
 
-export default async function PatientCardPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function PatientCardPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
   if (!z.string().uuid().safeParse(id).success) notFound();
   const patient = await openPatientCard(id);
   if (!patient) notFound();
 
   const today = clinicToday();
   // After openPatientCard, so this opening is already in the list.
-  const [roles, visits, statement, upcoming, doctors, openings, t, tPatients, tQueue, tLab, tAppt, rawLocale] = await Promise.all([
+  const [roles, { visits, more }, statement, upcoming, doctors, openings, t, tPatients, tQueue, tLab, tAppt, rawLocale] = await Promise.all([
     getClinicalRoles(),
-    getCardVisits(id),
+    getCardVisits(id, sp.visits === "all"),
     getStatement(patient.customerId),
     getUpcomingForPatient(patient.customerId, today),
     listDoctors(),
@@ -195,7 +195,7 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
 
       <section aria-labelledby="visits" className="grid gap-2">
         <h2 id="visits" className="text-lg font-bold">
-          {t("visits", { count: visits.length })}
+          {more ? t("newestVisits", { count: visits.length }) : t("visits", { count: visits.length })}
         </h2>
         {visits.length === 0 ? (
           <EmptyState icon={ClipboardList} message={t("noVisits")} />
@@ -235,6 +235,11 @@ export default async function PatientCardPage({ params }: { params: Promise<{ id
             ))}
           </ListSheet>
         )}
+        {more ? (
+          <Link href={`/patients/${id}?visits=all#visits`} prefetch={false} className="inline-flex h-12 w-fit items-center text-sm font-medium text-primary underline-offset-4 hover:underline">
+            {t("allVisits")}
+          </Link>
+        ) : null}
       </section>
 
       {files.enabled ? (

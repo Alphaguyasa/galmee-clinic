@@ -78,20 +78,24 @@ export async function openPatientCard(patientId: string): Promise<PatientCardDTO
   };
 }
 
-/** The patient's visits, newest first, with billed services and (for doctors) the notes. */
-export async function getCardVisits(patientId: string): Promise<CardVisitDTO[]> {
+/** The patient's visits, newest first, with billed services and (for doctors) the notes. `more`: older ones were left out. */
+export async function getCardVisits(patientId: string, all = false): Promise<{ visits: CardVisitDTO[]; more: boolean }> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("cl_visits")
-    .select(
-      "id, visit_date, queue_no, status, services_total, opened_at, cl_visit_services(service_name, reversed_at), cl_visit_notes(complaint, diagnosis, treatment)",
-    )
-    .eq("patient_id", patientId)
-    .order("opened_at", { ascending: false })
-    .limit(CARD_VISIT_LIMIT);
-  if (error) throw new Error("card_visits_failed");
-  return data.map((v) => {
+  const { rows, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("cl_visits")
+        .select(
+          "id, visit_date, queue_no, status, services_total, opened_at, cl_visit_services(service_name, reversed_at), cl_visit_notes(complaint, diagnosis, treatment)",
+        )
+        .eq("patient_id", patientId)
+        .order("opened_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    all ? 2000 : CARD_VISIT_LIMIT,
+  );
+  const visits = rows.map((v) => {
     const note = Array.isArray(v.cl_visit_notes) ? v.cl_visit_notes[0] : v.cl_visit_notes;
     return {
       id: v.id,
@@ -103,6 +107,7 @@ export async function getCardVisits(patientId: string): Promise<CardVisitDTO[]> 
       notes: note ? { complaint: note.complaint, diagnosis: note.diagnosis, treatment: note.treatment } : null,
     };
   });
+  return { visits, more: capped };
 }
 
 /** Lab orders and results for the patient. Doctor and lab roles only (RLS); others get an empty list. */

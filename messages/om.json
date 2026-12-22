@@ -373,7 +373,9 @@
     "lineDebt": "Liqiin hafe",
     "lineRepayment": "Kan kaffalame",
     "openedBy": "Kaardii kana eenyutu bane ({count} dhumaa)",
-    "openedByFormer": "Hojjetaa duraanii"
+    "openedByFormer": "Hojjetaa duraanii",
+    "allVisits": "Daawwannaa hunda agarsiisi",
+    "newestVisits": "Daawwannaa dhihoo {count}"
   },
   "income": {
     "title": "Galii tajaajilaan",
@@ -793,5 +795,46 @@
     },
     "empty": "Ji'a kana daawwannaan hin jiru.",
     "note": "Daawwannaan haqame hin lakkaa'amne. Umuriin kan guyyaa daawwannaati. Kaardiin haaraan dhukkubsattoota ji'a kana galmaa'anii ji'uma kana dhufani."
+  },
+  "certificate": {
+    "title": "Ragaa yaalaa",
+    "notSaved": "Hojjechiisaa ykn mana barumsaaf. Wanti asitti barreeffamu maxxansuuf qofa; hin olkaa'amu.",
+    "kind": "Kan inni ibsu",
+    "kinds": {
+      "rest": "Boqonnaan barbaachisa",
+      "attended": "Kilinikitti ilaalameera",
+      "fit": "Gara hojii ykn barumsaatti deebi'uu danda'a"
+    },
+    "days": "Guyyoota boqonnaa",
+    "daysHint": "Guyyaa daawwannaa irraa jalqabee, guyyaa 1 hanga {max}.",
+    "to": "Kan barreeffamuuf",
+    "toExample": "Maqaa hojjechiisaa ykn mana barumsaa",
+    "toLine": "{to}f",
+    "toAll": "Warra dhimmi ilaallatu hundaaf",
+    "note": "Yaada dabalataa",
+    "showDiagnosis": "Adda baasa dhukkubaas maxxansi",
+    "showDiagnosisHint": "Waraqaan kun nama biraatti kennama: yoo dhukkubsataan walii gale qofa maxxansi.",
+    "examined": "Dhukkubsataa kana {date} qoradheera.",
+    "restText": "Dhukkubsataan kun {from} irraa hanga {until} guyyaa {days} boqonnaa barbaadu.",
+    "attendedText": "Dhukkubsataan kun guyyaa sana qorannoof kilinika kana turan.",
+    "fitText": "Dhukkubsataan kun gara hojii ykn barumsaatti deebi'uu danda'u.",
+    "signature": "Maqaa fi mallattoo doktaraa",
+    "stamp": "Chaappaa kilinikaa",
+    "print": "Ragaa maxxansi",
+    "link": "Ragaa yaalaa",
+    "registration": "Lakkoofsa galmee kee",
+    "registrationShort": "Lakk. galmee",
+    "optional": "(filannoo)",
+    "diagnosis": "Adda baasa dhukkubaa",
+    "backToVisit": "Gara daawwannaatti deebi'i",
+    "patient": "Dhukkubsataa",
+    "cardNo": "Lakk. kaardii",
+    "sex": "Saala",
+    "sexes": {
+      "female": "Dubartii",
+      "male": "Dhiira"
+    },
+    "age": "Umurii",
+    "years": "Waggaa {n}"
   }
 }

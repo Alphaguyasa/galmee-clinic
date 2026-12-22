@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Eye } from "lucide-react";
+import { CreditCard, Eye } from "lucide-react";
 import { StaffRoleToggles } from "@/components/staff-roles";
 import { StaffScreen } from "@/components/staff/staff-screen";
+import { subscriptionStrings } from "@/lib/galmee/billing-payments";
 import { staffStrings } from "@/lib/galmee/staff";
 import { listStaffRoles } from "@/server/dal/clinical-roles";
 import { getSession } from "@/server/dal/session";
@@ -68,6 +69,12 @@ export default async function StaffPage() {
           <Link href="/access" className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
             <Eye className="size-4" aria-hidden />
             {t("accessLink")}
+          </Link>
+        ) : null}
+        {canInvite ? (
+          <Link href="/subscription" className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <CreditCard className="size-4" aria-hidden />
+            {subscriptionStrings(locale).title}
           </Link>
         ) : null}
       </section>

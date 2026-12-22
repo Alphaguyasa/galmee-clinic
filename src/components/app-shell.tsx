@@ -15,6 +15,8 @@ type ShellProps = {
   role: string;
   canManage: boolean;
   showLab: boolean;
+  /** A note under the header on every screen, such as a payment that is due. */
+  notice?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -36,10 +38,10 @@ function TenantBadge({
   );
 }
 
-export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, canManage, showLab, children }: ShellProps) {
+export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, canManage, showLab, notice, children }: ShellProps) {
   const tCommon = await getTranslations("common");
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] print:block">
+    <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr] print:block">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-foreground"
@@ -49,7 +51,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
       <aside className="hidden print:!hidden border-r bg-card md:flex md:flex-col md:gap-6 md:p-4">
         <TenantBadge tenantName={tenantName} logoUrl={logoUrl} />
         <AppNav variant="side" canManage={canManage} showLab={showLab} />
-        <div className="mt-auto grid gap-3">
+        <div className="mt-auto grid grid-cols-1 gap-3">
           <div className="text-sm">
             <div className="truncate font-medium">{userName}</div>
             <div className="text-muted-foreground">{roleLabel}</div>
@@ -65,7 +67,8 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
         <header className="print:hidden sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-primary px-4 text-primary-foreground md:hidden">
           <TenantBadge tenantName={tenantName} logoUrl={logoUrl} inverse />
           <div className="flex items-center gap-1">
-            <span className="rounded-full bg-card">
+            {/* With nothing waiting to be sent the sign leaves the room to the clinic's name. */}
+            <span className="rounded-md bg-card has-data-[sync=synced]:hidden">
               <OfflineSync role={role} />
             </span>
             <LanguageSwitcher inverse />
@@ -73,6 +76,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} />
+        <div className="print:hidden">{notice}</div>
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:p-0">{children}</main>
       </div>
 

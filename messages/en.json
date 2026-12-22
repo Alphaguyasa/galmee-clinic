@@ -373,7 +373,9 @@
     "lineDebt": "Left on credit",
     "lineRepayment": "Paid",
     "openedBy": "Who opened this card (last {count})",
-    "openedByFormer": "Former staff member"
+    "openedByFormer": "Former staff member",
+    "allVisits": "Show all visits",
+    "newestVisits": "The newest {count} visits"
   },
   "income": {
     "title": "Income by service",
@@ -793,5 +795,46 @@
     },
     "empty": "No visits in this month.",
     "note": "Cancelled visits are left out. Age is the age on the day of the visit. New cards are patients registered in this month who also came in it."
+  },
+  "certificate": {
+    "title": "Medical certificate",
+    "notSaved": "For an employer or a school. What you type here is printed only and not saved.",
+    "kind": "What it says",
+    "kinds": {
+      "rest": "Needs rest",
+      "attended": "Was seen at the clinic",
+      "fit": "Is fit for work or school again"
+    },
+    "days": "Days of rest",
+    "daysHint": "From the day of the visit, 1 to {max} days.",
+    "to": "Addressed to",
+    "toExample": "Name of the employer or school",
+    "toLine": "To {to}",
+    "toAll": "To whom it may concern",
+    "note": "Extra line",
+    "showDiagnosis": "Print the diagnosis too",
+    "showDiagnosisHint": "The paper goes to other people: print it only when the patient agrees.",
+    "examined": "I examined this patient on {date}.",
+    "restText": "The patient needs {days, plural, one {# day} other {# days}} of rest, from {from} until {until}.",
+    "attendedText": "The patient was at this clinic on that day for examination.",
+    "fitText": "The patient is fit to go back to work or school.",
+    "signature": "Doctor's name and signature",
+    "stamp": "Clinic stamp",
+    "print": "Print certificate",
+    "link": "Medical certificate",
+    "registration": "Your registration number",
+    "registrationShort": "Reg. no.",
+    "optional": "(optional)",
+    "diagnosis": "Diagnosis",
+    "backToVisit": "Back to the visit",
+    "patient": "Patient",
+    "cardNo": "Card no.",
+    "sex": "Sex",
+    "sexes": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "age": "Age",
+    "years": "{n} years"
   }
 }
