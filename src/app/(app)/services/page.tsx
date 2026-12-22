@@ -42,7 +42,7 @@ export default async function ServicesPage() {
                     {s.active ? null : ` · ${t("inactive")}`}
                   </span>
                 }
-                className={s.active ? undefined : "opacity-60"}
+                className={s.active ? undefined : "bg-muted/50"}
                 right={
                   <>
                     <span className="num font-semibold">{formatBirr(s.price, locale)}</span>
