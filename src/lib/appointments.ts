@@ -56,6 +56,7 @@ export type AppointmentRow = {
   patientId: string | null;
   cardNo: number | null;
   fullName: string | null;
+  phone: string | null;
 };
 
 export type DoctorDay = { doctorId: string; doctorName: string; rows: AppointmentRow[] };

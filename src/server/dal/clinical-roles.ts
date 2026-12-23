@@ -14,6 +14,12 @@ export const getClinicalRoles = cache(async (): Promise<Set<ClinicalRole>> => {
   return new Set(data.map((r) => r.clinical_role as ClinicalRole));
 });
 
+/** Who writes to patients about appointments: reception, the owner and managers. */
+export async function isFrontDesk(): Promise<boolean> {
+  const [{ profile }, roles] = await Promise.all([getSession(), getClinicalRoles()]);
+  return profile.role !== "staff" || roles.has("reception");
+}
+
 export const CLINICAL_ROLES = ["doctor", "lab", "reception"] as const;
 
 export type StaffRolesDTO = {

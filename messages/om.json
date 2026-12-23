@@ -521,7 +521,8 @@
     "missedCount": "{count, plural, one {Dhukkubsataa # bilbiluuf} other {Dhukkubsattoota # bilbiluuf}}",
     "missedTimes": "yeroo {count} hafan",
     "call": "{name}f bilbili",
-    "noPhone": "Kaardii irratti lakkoofsi bilbilaa hin jiru."
+    "noPhone": "Kaardii irratti lakkoofsi bilbilaa hin jiru.",
+    "ownPhone": "Bilbila kana irraa yaadachiisi"
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",
@@ -992,5 +993,20 @@
     "share": "Qooda: {amount}",
     "shareNote": "Daawwannaa ji'a kanaa cufaman, doktara daawwannaa irra jiruun. Qoodni dhibbeentaa herrega gaafatamee ti, kan liqaan jirus dabalata. Asitti qofa herregama, hin kuufamu.",
     "print": "Maxxansi"
+  },
+  "patientMessages": {
+    "title": "Ergaa dhukkubsattootaaf",
+    "about": "Waa'ee maalii",
+    "today": "Beellama har'aa",
+    "tomorrow": "Beellama boruu",
+    "missed": "Kan hin dhufne",
+    "owed": "Kan hin kaffalamne",
+    "language": "Afaan ergaa",
+    "intro": "Ergaan maqaa kilinikaa, lakkoofsa kaardii, guyyaa fi sa'aatii ykn maallaqa qofa qaba. Maqaa namaa fi waa'ee fayyaa hin qabu; bilbilli yeroo baay'ee waliin fayyadama.",
+    "noneToday": "Har'a beellamni eegamu hin jiru.",
+    "noneTomorrow": "Boru beellamni hin jiru.",
+    "noneMissed": "Namni barreessaniif hin jiru: guyyoota 30 darban kan beellama dabarsan hundi dhufaniiru ykn haaraa qabataniiru.",
+    "noneOwed": "Namni liqii qabu hin jiru.",
+    "fromOwed": "Warra liqii qabaniif barreessi"
   }
 }

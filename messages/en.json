@@ -521,7 +521,8 @@
     "missedCount": "{count, plural, one {# patient to call} other {# patients to call}}",
     "missedTimes": "missed {count} times",
     "call": "Call {name}",
-    "noPhone": "No phone number on the card."
+    "noPhone": "No phone number on the card.",
+    "ownPhone": "Remind from this phone"
   },
   "export": {
     "title": "Keep a copy of everything",
@@ -992,5 +993,20 @@
     "share": "Share: {amount}",
     "shareNote": "Closed visits of the month, by the doctor on the visit. The share is a percentage of what was billed, also of what is still on credit. It is worked out here only and not saved.",
     "print": "Print"
+  },
+  "patientMessages": {
+    "title": "Messages to patients",
+    "about": "What about",
+    "today": "Appointments today",
+    "tomorrow": "Appointments tomorrow",
+    "missed": "Did not come",
+    "owed": "Still to pay",
+    "language": "Language of the messages",
+    "intro": "A message carries the clinic, the card number, the day and the time, or the sum. No name and nothing about health: phones are often shared.",
+    "noneToday": "No appointment is still ahead today.",
+    "noneTomorrow": "No appointments tomorrow.",
+    "noneMissed": "Nobody to write to: everyone who missed an appointment in the last 30 days has come or booked again.",
+    "noneOwed": "Nobody owes anything.",
+    "fromOwed": "Write to those who owe"
   }
 }

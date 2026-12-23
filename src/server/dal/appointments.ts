@@ -37,9 +37,9 @@ type BookingRow = { id: string; resource_id: string; starts_at: string; ends_at:
 async function withPatients(rows: BookingRow[]): Promise<AppointmentRow[]> {
   const ids = [...new Set(rows.flatMap((r) => (r.customer_id ? [r.customer_id] : [])))];
   const supabase = await createClient();
-  const patients = new Map<string, { id: string; card_no: number; full_name: string }>();
+  const patients = new Map<string, { id: string; card_no: number; full_name: string; phone: string | null }>();
   if (ids.length > 0) {
-    const { data, error } = await supabase.from("cl_patients").select("id, card_no, full_name, customer_id").in("customer_id", ids).limit(500);
+    const { data, error } = await supabase.from("cl_patients").select("id, card_no, full_name, phone, customer_id").in("customer_id", ids).limit(500);
     if (error) throw new Error("appointments_failed");
     for (const p of data) if (p.customer_id) patients.set(p.customer_id, p);
   }
@@ -55,6 +55,7 @@ async function withPatients(rows: BookingRow[]): Promise<AppointmentRow[]> {
       patientId: p?.id ?? null,
       cardNo: p?.card_no ?? null,
       fullName: p?.full_name ?? null,
+      phone: p?.phone ?? null,
     };
   });
 }

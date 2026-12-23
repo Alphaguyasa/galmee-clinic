@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Download, FileUp } from "lucide-react";
 import { checkPatientImport, runPatientImport, type ImportCheck, type ImportDone } from "@/actions/patient-import";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 import { MAX_IMPORT_CHARS, MAX_IMPORT_ROWS } from "@/lib/patient-import";
 
 function csvCell(v: string | number | null): string {
@@ -32,7 +33,7 @@ export function PatientImportForm() {
     file.text().then((body) => {
       if (body.length > MAX_IMPORT_CHARS) return setTooBig(true);
       setText(body);
-      start(async () => setCheck(await checkPatientImport({ text: body, importId })));
+      start(steadily(async () => setCheck(await checkPatientImport({ text: body, importId }))));
     });
   }
 
@@ -118,7 +119,7 @@ export function PatientImportForm() {
               size="lg"
               className="h-12 w-fit"
               disabled={pending}
-              onClick={() => start(async () => setDone(await runPatientImport({ text, importId })))}
+              onClick={() => start(steadily(async () => setDone(await runPatientImport({ text, importId }))))}
             >
               <FileUp aria-hidden />
               {pending ? t("adding") : t("add", { count: check.plan.rows.length })}

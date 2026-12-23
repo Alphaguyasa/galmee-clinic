@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarCheck, CalendarClock, CalendarDays, CalendarX, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarCheck, CalendarClock, CalendarDays, CalendarX, ChevronLeft, ChevronRight, MessageSquareText } from "lucide-react";
 import { AppointmentActions } from "@/components/appointment-actions";
 import { SendReminders } from "@/components/send-reminders";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -13,8 +13,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { shiftDay } from "@/lib/income";
 import { cn } from "@/lib/utils";
 import { getAppointmentsForDay, listDoctors, remindedBookings } from "@/server/dal/appointments";
-import { getClinicalRoles } from "@/server/dal/clinical-roles";
-import { getSession } from "@/server/dal/session";
+import { isFrontDesk } from "@/server/dal/clinical-roles";
 import { clinicToday } from "@/server/dal/visits";
 
 export const dynamic = "force-dynamic";
@@ -31,20 +30,17 @@ const BADGE: Record<AppointmentStatus, { tone: "ok" | "sync" | "neutral" | "warn
 export default async function AppointmentsPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
   const today = clinicToday();
   const day = pickAppointmentDay((await searchParams).d, today);
-  const [rows, doctors, session, roles, t, rawLocale] = await Promise.all([
+  const [rows, doctors, frontDesk, t, rawLocale] = await Promise.all([
     getAppointmentsForDay(day),
     listDoctors(),
-    getSession(),
-    getClinicalRoles(),
+    isFrontDesk(),
     getTranslations("appointments"),
     getLocale(),
   ]);
   const booked = rows.filter((r) => r.status === "booked");
   const reminded = await remindedBookings(booked.map((r) => r.id));
   // Reminders go out for today or tomorrow only; reception, the owner and managers send them.
-  const canRemind =
-    (day === today || day === shiftDay(today, 1)) &&
-    (session.profile.role !== "staff" || roles.has("reception"));
+  const canRemind = (day === today || day === shiftDay(today, 1)) && frontDesk;
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const names = new Map(doctors.map((d) => [d.userId, d.fullName]));
   const groups = groupByDoctor(rows, names);
@@ -81,6 +77,13 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
           <ChevronRight aria-hidden />
         </Link>
       </nav>
+
+      {canRemind && booked.length > 0 ? (
+        <Link href={`/messages?about=${isToday ? "today" : "tomorrow"}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+          <MessageSquareText className="shrink-0" aria-hidden />
+          {t("ownPhone")}
+        </Link>
+      ) : null}
 
       <Link href="/appointments/missed" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
         <CalendarX className="size-4" aria-hidden />

@@ -148,3 +148,8 @@
 - [x] A broken connection never throws away the doctor's notes or any other form: what was typed stays, and the screen says whether it was sent
 - [x] Lines a doctor writes often (own diagnoses and treatments) are one tap away under the notes; leaving with unsaved notes asks first
 - [ ] The doctor of a visit: the one who writes the first notes, or chosen by reception; so walk-in visits count for a doctor too (with one doctor in the clinic it is filled in already; the choice switches on by itself with its functions in the database)
+
+## M-reach: a word to the patient from the clinic's own phone
+
+- [x] Appointments of today and tomorrow, patients who did not come, and balances still to pay: the messages are written and open in the SMS app one tap at a time; the list remembers who was written to. A text carries the clinic, card number, day, time or sum, never a name or anything about health
+- [x] A paid bill as text for the patient: the sum and the day, not what it was for

@@ -1,13 +1,16 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { HandCoins } from "lucide-react";
+import { HandCoins, MessageSquareText } from "lucide-react";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
+import { buttonVariants } from "@/components/ui/button";
 import { formatBirr } from "@/lib/money";
+import { cn } from "@/lib/utils";
 import { listPatientsWhoOwe } from "@/server/dal/owed";
 
 // Balances change with every payment; always read fresh.
@@ -15,10 +18,11 @@ export const dynamic = "force-dynamic";
 
 /** Owner and manager: every patient with an unpaid balance, oldest debt first, each linked to the card. */
 export default async function OwedPage() {
-  const [rows, t, tPatients, rawLocale] = await Promise.all([
+  const [rows, t, tPatients, tm, rawLocale] = await Promise.all([
     listPatientsWhoOwe(),
     getTranslations("owed"),
     getTranslations("patients"),
+    getTranslations("patientMessages"),
     getLocale(),
   ]);
   if (!rows) notFound();
@@ -39,6 +43,11 @@ export default async function OwedPage() {
       {rows.length === 0 ? (
         <EmptyState icon={HandCoins} message={t("empty")} />
       ) : (
+        <>
+        <Link href="/messages?about=owed" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+          <MessageSquareText className="shrink-0" aria-hidden />
+          {tm("fromOwed")}
+        </Link>
         <ListSheet>
           {rows.map((r) => {
             const days = r.oldestDebtAt ? -daysBetween(r.oldestDebtAt) : null;
@@ -64,6 +73,7 @@ export default async function OwedPage() {
             );
           })}
         </ListSheet>
+        </>
       )}
 
       <p className="text-xs text-muted-foreground">{t("note")}</p>

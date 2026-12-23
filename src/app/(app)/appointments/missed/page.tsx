@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, CalendarCheck, Phone } from "lucide-react";
+import { ArrowLeft, CalendarCheck, MessageSquareText, Phone } from "lucide-react";
 import { BookAppointment } from "@/components/book-appointment";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListSheet } from "@/components/galmee/list-row";
@@ -11,6 +11,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { MISSED_DAYS } from "@/lib/missed";
 import { cn } from "@/lib/utils";
 import { listDoctors, listMissed } from "@/server/dal/appointments";
+import { isFrontDesk } from "@/server/dal/clinical-roles";
 import { clinicToday } from "@/server/dal/visits";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export default async function MissedAppointmentsPage({ searchParams }: { searchP
   const asked = Number((await searchParams).days);
   const days = MISSED_DAYS.find((d) => d === asked) ?? 30;
   const today = clinicToday();
-  const [rows, doctors, t, rawLocale] = await Promise.all([listMissed(days, today), listDoctors(), getTranslations("appointments"), getLocale()]);
+  const [rows, doctors, office, t, rawLocale] = await Promise.all([listMissed(days, today), listDoctors(), isFrontDesk(), getTranslations("appointments"), getLocale()]);
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const names = new Map(doctors.map((d) => [d.userId, d.fullName]));
 
@@ -46,6 +47,12 @@ export default async function MissedAppointmentsPage({ searchParams }: { searchP
       ) : (
         <>
           <p className="font-semibold">{t("missedCount", { count: rows.length })}</p>
+          {office ? (
+            <Link href="/messages?about=missed" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+              <MessageSquareText className="shrink-0" aria-hidden />
+              {t("ownPhone")}
+            </Link>
+          ) : null}
           <ListSheet>
             {rows.map((r) => (
               <li key={r.id} className="grid gap-3 p-3">

@@ -11,6 +11,8 @@ import { VisitServices } from "@/components/visit-services";
 import { CloseVisit } from "@/components/close-visit";
 import { ReopenBill } from "@/components/reopen-bill";
 import { listBillVoids } from "@/server/dal/bill-voids";
+import { SendText } from "@/components/galmee/send-text";
+import { paidText } from "@/lib/clinic-messages";
 import { VisitReceipt } from "@/components/visit-receipt";
 import { VisitDoctor } from "@/components/visit-doctor";
 import { VisitLabs } from "@/components/visit-labs";
@@ -266,6 +268,13 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
             ]}
             footer={`${visit.patient.fullName} · ${tQueue("cardNo")} ${visit.patient.cardNo}`}
           />
+          {visit.paidTotal > 0 ? (
+            <SendText
+              phone={visit.patient.phone}
+              lang={locale}
+              text={paidText(session.tenant.name, locale, clinicToday(new Date(visit.closedAt ?? visit.visitDate)), { cardNo: visit.patient.cardNo, paid: visit.paidTotal, left: visit.debtPosted })}
+            />
+          ) : null}
           <p className="text-sm text-muted-foreground">{t("closedNote")}</p>
           {office && before ? <ReopenBill visitId={visit.id} /> : null}
         </section>

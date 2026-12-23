@@ -48,7 +48,7 @@ describe("groupByDoctor", () => {
     status: "booked",
     note: null,
     patientId: "p",
-    cardNo: 1,
+    cardNo: 1, phone: null,
     fullName: "P",
   });
   it("groups by doctor name with each list in time order", () => {
