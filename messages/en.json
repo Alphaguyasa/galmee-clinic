@@ -507,7 +507,16 @@
     },
     "bookAgain": "Book the next visit",
     "comeBackIn": "Come back in",
-    "comeBackDays": "{days, plural, one {# day} other {# days}}"
+    "comeBackDays": "{days, plural, one {# day} other {# days}}",
+    "missed": "Did not come",
+    "missedIntro": "Patients who missed an appointment and have not been here or booked since. A short call often brings them back.",
+    "missedRange": "How far back",
+    "lastDays": "{days} days",
+    "missedNone": "Nobody to call: everyone who missed an appointment has come or booked again.",
+    "missedCount": "{count, plural, one {# patient to call} other {# patients to call}}",
+    "missedTimes": "missed {count} times",
+    "call": "Call {name}",
+    "noPhone": "No phone number on the card."
   },
   "export": {
     "title": "Keep a copy of everything",
@@ -933,7 +942,9 @@
       "pressure": "Blood pressure needs both numbers, the upper one higher.",
       "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
     },
-    "none_known": "None known"
+    "none_known": "None known",
+    "trendLabel": "{name}: {count} readings from {from} to {to}, lowest {low}, highest {high}, newest {now}",
+    "lowHigh": "Lowest {low}, highest {high}"
   },
   "billFix": {
     "link": "Is this bill wrong?",

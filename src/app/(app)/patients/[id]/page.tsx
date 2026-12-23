@@ -21,6 +21,7 @@ import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/ser
 import { PayBalance } from "@/components/pay-balance";
 import { PatientAttachments } from "@/components/patient-attachments";
 import { PatientAlerts } from "@/components/patient-alerts";
+import { VitalTrends } from "@/components/vital-trends";
 import { vitalLines } from "@/lib/vitals";
 import { listAlerts, listVitals } from "@/server/dal/care";
 import { listAttachments } from "@/server/dal/attachments";
@@ -272,6 +273,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
           <h2 id="vitals" className="text-lg font-bold">
             {tCare("vitals")}
           </h2>
+          <VitalTrends readings={vitals} locale={locale} />
           <ListSheet>
             {vitals.map((v) => (
               <ListRow

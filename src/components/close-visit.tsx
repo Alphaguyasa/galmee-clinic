@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CloudOff, ReceiptText } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { closeAndBill } from "@/actions/visits";
+import { CashGiven } from "@/components/galmee/cash-given";
 import { BirrInput } from "@/components/galmee/birr-input";
 import { Sheet } from "@/components/galmee/sheet";
 import { Button } from "@/components/ui/button";
@@ -273,6 +274,8 @@ export function CloseVisit({
               <p className="rounded-md border border-warning bg-warning/10 p-3 text-sm">{t("billErrorBalance")}</p>
             )
           ) : null}
+
+          {method === "cash" && amount !== null && amount > 0 && !over ? <CashGiven key={amount} total={amount} lang={locale} birr={(n) => formatBirr(n, locale)} /> : null}
 
           {error ? (
             <p role="alert" className="text-sm font-medium text-destructive">

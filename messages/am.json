@@ -507,7 +507,16 @@
     },
     "bookAgain": "ቀጣዩን ቀጠሮ ይያዙ",
     "comeBackIn": "ተመልሰው የሚመጡት",
-    "comeBackDays": "{days, plural, one {ከ# ቀን በኋላ} other {ከ# ቀናት በኋላ}}"
+    "comeBackDays": "{days, plural, one {ከ# ቀን በኋላ} other {ከ# ቀናት በኋላ}}",
+    "missed": "ያልመጡ",
+    "missedIntro": "ቀጠሮ አምልጧቸው ከዚያ ወዲህ ያልመጡ ወይም እንደገና ያልያዙ ታካሚዎች። አጭር ጥሪ ብዙ ጊዜ ይመልሳቸዋል።",
+    "missedRange": "ምን ያህል ወደ ኋላ",
+    "lastDays": "{days} ቀን",
+    "missedNone": "የሚደወልለት የለም፦ ቀጠሮ ያመለጣቸው ሁሉ መጥተዋል ወይም እንደገና ይዘዋል።",
+    "missedCount": "{count, plural, one {# ታካሚ ይደወልለት} other {# ታካሚዎች ይደወልላቸው}}",
+    "missedTimes": "{count} ጊዜ ቀርተዋል",
+    "call": "ለ{name} ደውል",
+    "noPhone": "በካርዱ ላይ ስልክ ቁጥር የለም።"
   },
   "export": {
     "title": "የሁሉንም ነገር ቅጂ ያስቀምጡ",
@@ -933,7 +942,9 @@
       "pressure": "የደም ግፊት ሁለቱም ቁጥሮች ያስፈልጋሉ፣ የላይኛው የሚበልጥ።",
       "locked": "ለማየት ብቻ፦ የደንበኝነት ክፍያ ስላልተከፈለ አዲስ ነገር መመዝገብ አይቻልም። ባለቤቱ ወይም ሥራ አስኪያጁ በደንበኝነት ገጹ ላይ መክፈል ይችላሉ።"
     },
-    "none_known": "የሚታወቅ የለም"
+    "none_known": "የሚታወቅ የለም",
+    "trendLabel": "{name}፦ ከ{from} እስከ {to} {count} ልኬቶች፣ ዝቅተኛ {low}፣ ከፍተኛ {high}፣ የቅርብ ጊዜ {now}",
+    "lowHigh": "ዝቅተኛ {low}፣ ከፍተኛ {high}"
   },
   "billFix": {
     "link": "ይህ ሂሳብ ስህተት ነው?",

@@ -82,6 +82,11 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
         </Link>
       </nav>
 
+      <Link href="/appointments/missed" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+        <CalendarX className="size-4" aria-hidden />
+        {t("missed")}
+      </Link>
+
       {doctors.length === 0 ? <p className="text-sm text-muted-foreground">{t("noDoctors")}</p> : null}
 
       {canRemind && booked.length > 0 ? (

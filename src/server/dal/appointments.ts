@@ -2,10 +2,14 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import {
   bookingErrorCode,
+  clinicDayOf,
   clinicDayRange,
   type AppointmentRow,
   type AppointmentStatus,
 } from "@/lib/appointments";
+import { shiftDay } from "@/lib/galmee/eth-calendar";
+import { stillMissed, type PastBooking } from "@/lib/missed";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { getSession } from "./session";
 
 export type DoctorDTO = { userId: string; fullName: string };
@@ -137,4 +141,54 @@ export async function queueReminders(day: string): Promise<ReminderResult> {
   }
   const d = data as { queued?: number; no_phone?: number; already?: number };
   return { ok: true, queued: d.queued ?? 0, noPhone: d.no_phone ?? 0, already: d.already ?? 0 };
+}
+
+export type MissedDTO = PastBooking & { times: number; cardNo: number; fullName: string; phone: string | null };
+
+/** Appointments of the last `days` days nobody came to, one per patient, without those who came or booked since. */
+export async function listMissed(days: number, today: string): Promise<MissedDTO[]> {
+  await getSession();
+  const supabase = await createClient();
+  const from = clinicDayRange(shiftDay(today, -days)).from;
+  const start = clinicDayRange(today).from;
+  const [past, ahead] = await Promise.all([
+    readPages(
+      (a, b) =>
+        supabase
+          .from("bookings")
+          .select("id, resource_id, starts_at, notes, customer_id")
+          .eq("resource_type", "cl_doctor")
+          // Past and still "booked": reception never said whether the patient came.
+          .in("status", ["no_show", "booked"])
+          .gte("starts_at", from)
+          .lt("starts_at", start)
+          .order("starts_at")
+          .order("id")
+          .range(a, b),
+      5_000,
+    ),
+    readPages(
+      (a, b) => supabase.from("bookings").select("customer_id").eq("resource_type", "cl_doctor").in("status", ["booked", "checked_in"]).gte("starts_at", start).order("id").range(a, b),
+      5_000,
+    ),
+  ]);
+  const customers = [...new Set(past.rows.flatMap((r) => (r.customer_id ? [r.customer_id] : [])))];
+  const patients = await readByIds(customers, (some, a, b) => supabase.from("cl_patients").select("id, card_no, full_name, phone, customer_id").in("customer_id", some).order("id").range(a, b));
+  const byCustomer = new Map(patients.map((p) => [p.customer_id, p]));
+  const byId = new Map(patients.map((p) => [p.id, p]));
+  const visits = await readByIds(
+    patients.map((p) => p.id),
+    (some, a, b) => supabase.from("cl_visits").select("patient_id, visit_date").in("patient_id", some).neq("status", "cancelled").gte("visit_date", shiftDay(today, -days)).order("id").range(a, b),
+  );
+  const lastVisit = new Map<string, string>();
+  for (const v of visits) if (v.visit_date > (lastVisit.get(v.patient_id) ?? "")) lastVisit.set(v.patient_id, v.visit_date);
+  const bookedAgain = new Set(ahead.rows.flatMap((r) => (r.customer_id && byCustomer.has(r.customer_id) ? [byCustomer.get(r.customer_id)!.id] : [])));
+  const bookings = past.rows.flatMap((r) => {
+    const p = r.customer_id ? byCustomer.get(r.customer_id) : undefined;
+    return p ? [{ id: r.id, patientId: p.id, doctorId: r.resource_id, startsAt: r.starts_at, note: r.notes }] : [];
+  });
+  return stillMissed(bookings, lastVisit, bookedAgain, clinicDayOf).map((m) => {
+    const p = byId.get(m.patientId)!;
+    return { ...m, cardNo: p.card_no, fullName: p.full_name, phone: p.phone };
+  });
 }

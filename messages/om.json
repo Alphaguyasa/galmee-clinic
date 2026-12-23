@@ -507,7 +507,16 @@
     },
     "bookAgain": "Beellama itti aanu qabadhu",
     "comeBackIn": "Yeroo deebi'an",
-    "comeBackDays": "{days, plural, one {Guyyaa # booda} other {Guyyoota # booda}}"
+    "comeBackDays": "{days, plural, one {Guyyaa # booda} other {Guyyoota # booda}}",
+    "missed": "Kan hin dhufne",
+    "missedIntro": "Dhukkubsattoota beellamni isaan jala darbee, ergasii hin dhufne yookaan irra deebi'anii hin beellamamne. Bilbilli gabaabaan yeroo baay'ee isaan deebisa.",
+    "missedRange": "Hammam duubatti",
+    "lastDays": "Guyyaa {days}",
+    "missedNone": "Kan bilbilamuuf hin jiru: warri beellamni jala darbe hundi dhufaniiru yookaan irra deebi'anii beellamamaniiru.",
+    "missedCount": "{count, plural, one {Dhukkubsataa # bilbiluuf} other {Dhukkubsattoota # bilbiluuf}}",
+    "missedTimes": "yeroo {count} hafan",
+    "call": "{name}f bilbili",
+    "noPhone": "Kaardii irratti lakkoofsi bilbilaa hin jiru."
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",
@@ -933,7 +942,9 @@
       "pressure": "Dhiibbaan dhiigaa lakkoofsa lamaan barbaada, kan olii caaluu qaba.",
       "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
     },
-    "none_known": "Kan beekamu hin jiru"
+    "none_known": "Kan beekamu hin jiru",
+    "trendLabel": "{name}: safara {count}, {from} hanga {to}, gadi aanaa {low}, ol'aanaa {high}, haaraa {now}",
+    "lowHigh": "Gadi aanaa {low}, ol'aanaa {high}"
   },
   "billFix": {
     "link": "Herregni kun dogoggoraa?",
