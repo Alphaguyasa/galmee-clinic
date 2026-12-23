@@ -1,3 +1,4 @@
+import { plainNumber } from "@/lib/galmee/typed-number";
 import { z } from "zod";
 
 export const MIN_PASSWORD = 10;
@@ -70,7 +71,7 @@ export const serviceSchema = z.object({
   price: z
     .string()
     .trim()
-    .transform((v) => v.replace(/,/g, ""))
+    .transform(plainNumber)
     .pipe(z.string().regex(/^\d{1,9}(\.\d{1,2})?$/))
     .transform(Number),
 });
@@ -80,7 +81,7 @@ export type ServiceInput = z.output<typeof serviceSchema>;
 const birrAmount = z
   .string()
   .trim()
-  .transform((v) => v.replace(/,/g, ""))
+  .transform(plainNumber)
   .pipe(z.string().regex(/^\d{1,9}(\.\d{1,2})?$/))
   .transform(Number);
 

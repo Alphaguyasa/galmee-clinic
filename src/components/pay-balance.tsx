@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -27,8 +28,8 @@ const ERROR_KEYS: Record<string, string> = {
 };
 
 function typedAmount(raw: string): number | null {
-  const v = raw.replace(/,/g, "").trim();
-  return /^\d{1,9}(\.\d{1,2})?$/.test(v) && Number(v) > 0 ? Number(v) : null;
+  const n = typedNumber(raw);
+  return n !== null && n > 0 && n < 1e9 ? n : null;
 }
 
 /** A patient pays off all or part of what they owe, by cash or Telebirr. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CloudOff, ReceiptText } from "lucide-react";
@@ -35,8 +36,8 @@ const ERROR_KEYS: Record<string, string> = {
 
 /** Parse what the cashier typed, for the live "left on credit" line only; the database does the real math. */
 function typedAmount(raw: string): number | null {
-  const v = raw.replace(/,/g, "").trim();
-  return /^\d{1,9}(\.\d{1,2})?$/.test(v) ? Number(v) : null;
+  const n = typedNumber(raw);
+  return n !== null && n < 1e9 ? n : null;
 }
 
 /**
