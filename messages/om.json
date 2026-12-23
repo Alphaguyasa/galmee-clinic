@@ -445,6 +445,19 @@
         "billed": "Kan gaafatame (Birrii)",
         "paid": "Kan kaffalame (Birrii)",
         "credit": "Liqiin kan hafe (Birrii)"
+      },
+      "book": {
+        "download": "Herregduuf (Excel)",
+        "payments": "Kaffaltiiwwan",
+        "time": "Sa'aatii",
+        "method": "Akkaataa kaffaltii",
+        "amount": "Hanga (ETB)",
+        "reference": "Lakkoofsa daddabarsaa",
+        "forWhat": "Kan",
+        "fromVisits": "Kaffaltii daawwannaa",
+        "repaid": "Liqii duraa deebi'e",
+        "takenIn": "Maallaqa gale",
+        "by": "Kan fudhate"
       }
     },
     "week": {

@@ -157,3 +157,4 @@
 - [x] Waiting room screen for a tablet or television: the number that was called and the next ones, words in three languages, numbers only and never a name; it rings on a new number, stays awake and says when the internet is gone
 - [x] Finished lab tests by day, to print the results again for a patient who comes back
 - [x] Lab tests of the month: how many of each, still waiting, not normal, and the results in words counted (malaria seen or not seen), on paper and as an Excel file
+- [x] The month for the accountant as an Excel file: billed, left on credit and money taken in by day and by payment method, old balances paid back apart, the services, and every payment with its transaction number

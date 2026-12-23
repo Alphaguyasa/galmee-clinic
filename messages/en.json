@@ -445,6 +445,19 @@
         "billed": "Billed (ETB)",
         "paid": "Paid (ETB)",
         "credit": "Left on credit (ETB)"
+      },
+      "book": {
+        "download": "For the accountant (Excel)",
+        "payments": "Payments",
+        "time": "Time",
+        "method": "How paid",
+        "amount": "Amount (ETB)",
+        "reference": "Transaction number",
+        "forWhat": "For",
+        "fromVisits": "Bills of visits",
+        "repaid": "Old balances paid back",
+        "takenIn": "Money taken in",
+        "by": "Taken by"
       }
     },
     "week": {

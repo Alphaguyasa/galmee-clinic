@@ -24,6 +24,7 @@ export async function IncomePeriod({
   currentLabel,
   report,
   csvHref,
+  bookHref,
   emptyMessage,
   locale,
 }: {
@@ -37,6 +38,8 @@ export async function IncomePeriod({
   currentLabel: string | null;
   report: MonthlyIncome;
   csvHref: string;
+  /** The Excel file with every payment; only for a month. */
+  bookHref?: string;
   emptyMessage: string;
   locale: Locale;
 }) {
@@ -100,10 +103,18 @@ export async function IncomePeriod({
         <EmptyState icon={Receipt} message={emptyMessage} />
       ) : (
         <>
-          <a href={csvHref} download className={cn(buttonVariants({ variant: "outline" }), "h-11 justify-self-start")}>
-            <Download aria-hidden />
-            {t("download")}
-          </a>
+          <div className="flex flex-wrap gap-2">
+            {bookHref ? (
+              <a href={bookHref} download className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+                <Download aria-hidden />
+                {t("book.download")}
+              </a>
+            ) : null}
+            <a href={csvHref} download className={cn(buttonVariants({ variant: "outline" }), "h-11")}>
+              <Download aria-hidden />
+              {t("download")}
+            </a>
+          </div>
 
           <section aria-labelledby="period-by-service" className="grid gap-2">
             <h2 id="period-by-service" className="text-lg font-bold">

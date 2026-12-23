@@ -40,6 +40,7 @@ export default async function MonthlyIncomePage({ searchParams }: { searchParams
       currentLabel={isCurrent ? t("month.thisMonth") : null}
       report={report}
       csvHref={`/income/month/csv?m=${param}`}
+      bookHref={`/income/month/book?m=${param}`}
       emptyMessage={isCurrent ? t("month.emptyThisMonth") : t("month.empty")}
       locale={locale}
     />

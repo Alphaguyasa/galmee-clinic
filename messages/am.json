@@ -445,6 +445,19 @@
         "billed": "የተጠየቀ (ብር)",
         "paid": "የተከፈለ (ብር)",
         "credit": "በዱቤ የቀረ (ብር)"
+      },
+      "book": {
+        "download": "ለሒሳብ ባለሙያ (Excel)",
+        "payments": "ክፍያዎች",
+        "time": "ሰዓት",
+        "method": "የክፍያ መንገድ",
+        "amount": "መጠን (ብር)",
+        "reference": "የግብይት ቁጥር",
+        "forWhat": "ለ",
+        "fromVisits": "የጉብኝት ክፍያ",
+        "repaid": "የቆየ ዕዳ ክፍያ",
+        "takenIn": "የገባ ገንዘብ",
+        "by": "የተቀበለው"
       }
     },
     "week": {
