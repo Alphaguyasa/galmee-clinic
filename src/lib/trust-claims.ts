@@ -24,7 +24,7 @@ export const TRUST_CHECKLIST: TrustChecklist = {
   },
   // Owners can still delete a payment row (the deletion is written to the audit log). Not claimed until that is closed.
   ledger_no_delete: { live: false, evidence: "" },
-  server_copy: { live: true, evidence: "src/lib/offline.test.ts src/lib/logout-cleanup.test.ts" },
+  server_copy: { live: true, evidence: "src/lib/offline.test.ts src/lib/galmee/page-cache.test.ts" },
   sign_out_everywhere: { live: false, evidence: "" },
   // Closing a visit and billing it is what waits on the phone here.
   offline_queue: {

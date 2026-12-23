@@ -39,8 +39,7 @@
     "errorInvalid": "Wrong email or password.",
     "errorGeneric": "Something went wrong. Please try again.",
     "errorPassword": "Password must be at least 10 characters.",
-    "errorEmail": "Enter a valid email address.",
-    "logoutWaiting": "{count, plural, one {A closed bill is still waiting to be sent from this phone. Connect to the internet and wait for it to be sent, then log out.} other {# closed bills are still waiting to be sent from this phone. Connect to the internet and wait for them to be sent, then log out.}}"
+    "errorEmail": "Enter a valid email address."
   },
   "onboarding": {
     "title": "Set up your clinic",
