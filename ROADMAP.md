@@ -136,3 +136,8 @@
 - [x] Visits still open from earlier days are listed under the queue, so no bill is forgotten
 - [ ] Correct the bill of a closed visit (owner and managers): it opens again with its services, and the corrected bill counts on the day of the first one; the first bill is kept with the reason (screens built; switches on by itself with its table in the database)
 - [ ] Take back a payment on an old balance written down by mistake, with a reason (screens built, same switch)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the visits in the queue (a patient card is never fetched twice: every opening is written down), even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
