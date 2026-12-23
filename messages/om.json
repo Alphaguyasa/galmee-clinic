@@ -244,7 +244,11 @@
     "notesErrorGeneric": "Yaadannoon hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali.",
     "referralLink": "Xalayaa riferaalaa",
     "prescriptionLink": "Ajaja qorichaa maxxansi",
-    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "doctor": "Doktara",
+    "doctorNone": "Hin filatamne",
+    "doctorFormer": "Doktara duraanii",
+    "doctorNotAllowed": "Doktara daawwannaa herregni isaa cufamee kan jijjiiruu danda'u abbaa qabeenyaa yookaan hoggantaa qofa."
   },
   "services": {
     "title": "Tajaajilaafi gatii",
@@ -973,5 +977,19 @@
     "earlier": "Guyyoota darban irraa hin cufamne",
     "earlierHint": "Herrega isaanii wajjin cufi ykn haqi.",
     "earlierCount": "Daawwannaa {count}"
+  },
+  "doctorIncome": {
+    "link": "Doktaraan",
+    "title": "Galii doktaraan",
+    "none": "Doktarri hin galmoofne",
+    "former": "Doktara duraanii",
+    "visits": "Daawwannaa {count}",
+    "paid": "kaffalame {amount}",
+    "credit": "liqaan {amount}",
+    "shareOf": "Qoodni kan herregamu",
+    "percent": "Qooda, %",
+    "share": "Qooda: {amount}",
+    "shareNote": "Daawwannaa ji'a kanaa cufaman, doktara daawwannaa irra jiruun. Qoodni dhibbeentaa herrega gaafatamee ti, kan liqaan jirus dabalata. Asitti qofa herregama, hin kuufamu.",
+    "print": "Maxxansi"
   }
 }

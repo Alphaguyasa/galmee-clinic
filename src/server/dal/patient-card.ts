@@ -121,7 +121,8 @@ export async function getCardLabs(patientId: string): Promise<CardLabDTO[]> {
     .neq("status", "cancelled")
     .order("requested_at", { ascending: false })
     .limit(50);
-  if (error) return [];
+  // Results that could not be read must not look like "no results".
+  if (error) throw new Error("card_labs_failed");
   return data.map((o) => ({
     id: o.id,
     visitId: o.visit_id,

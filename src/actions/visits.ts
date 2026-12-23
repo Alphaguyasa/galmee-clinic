@@ -14,6 +14,7 @@ import {
   requeueVisit,
   reverseVisitService,
   sendQueueTicket,
+  setVisitDoctor,
   setVisitStatus,
   type LineResult,
   type QueueResult,
@@ -119,5 +120,17 @@ export async function closeAndBill(input: unknown): Promise<CloseActionResult> {
     revalidatePath("/");
     revalidatePath(`/visits/${parsed.data.visitId}`);
   }
+  return result;
+}
+
+const doctorSchema = z.object({ visitId: z.string().uuid(), doctorId: z.union([z.literal(""), z.string().uuid()]).transform((v) => v || null) });
+
+/** Whose visit it is. The database decides who may choose, and that the person chosen is a doctor here. */
+export async function chooseVisitDoctor(input: unknown): Promise<SetStatusResult> {
+  const parsed = doctorSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "generic" };
+  await getSession();
+  const result = await setVisitDoctor(parsed.data);
+  if (result.ok) revalidatePath(`/visits/${parsed.data.visitId}`);
   return result;
 }

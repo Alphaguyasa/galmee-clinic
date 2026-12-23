@@ -3,12 +3,13 @@ import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { summarizeIncome, type DailyIncome, type IncomeVisit } from "@/lib/income";
 import { monthRange, summarizeByDay, weekRange, type EthMonth, type MonthlyIncome } from "@/lib/month-report";
+import { incomeByDoctor, type DoctorRow } from "@/lib/doctor-income";
 import { getSession } from "./session";
 
 const addisDay = (ts: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Addis_Ababa" }).format(new Date(ts));
 
 /** Closed and billed visits with their service lines, for clinic days [fromDay, toDay). Owner and manager only. */
-async function closedVisits(fromDay: string, toDay: string): Promise<(IncomeVisit & { day: string })[] | null> {
+async function closedVisits(fromDay: string, toDay: string): Promise<(IncomeVisit & { day: string; doctorId: string | null })[] | null> {
   const { profile } = await getSession();
   if (profile.role !== "owner" && profile.role !== "manager") return null;
   const supabase = await createClient();
@@ -16,7 +17,7 @@ async function closedVisits(fromDay: string, toDay: string): Promise<(IncomeVisi
     (from, to) =>
       supabase
         .from("cl_visits")
-        .select("closed_at, paid_total, debt_posted, cl_visit_services(service_id, service_name, kind, line_total, reversed_at)")
+        .select("closed_at, doctor_id, paid_total, debt_posted, cl_visit_services(service_id, service_name, kind, line_total, reversed_at)")
         .eq("status", "done")
         .gte("closed_at", `${fromDay}T00:00:00+03:00`)
         .lt("closed_at", `${toDay}T00:00:00+03:00`)
@@ -29,6 +30,7 @@ async function closedVisits(fromDay: string, toDay: string): Promise<(IncomeVisi
   if (capped) throw new Error("income_too_many_visits");
   return rows.map((v) => ({
     day: v.closed_at ? addisDay(v.closed_at) : fromDay,
+    doctorId: v.doctor_id,
     paidTotal: Number(v.paid_total),
     debtPosted: Number(v.debt_posted),
     lines: v.cl_visit_services.map((l) => ({
@@ -76,4 +78,18 @@ export async function getMonthlyIncome(month: EthMonth): Promise<MonthlyIncome |
 export async function getWeeklyIncome(monday: string): Promise<MonthlyIncome | null> {
   const { from, to } = weekRange(monday);
   return periodIncome(from, to);
+}
+
+/** One Ethiopian month by the doctor of each visit; `name` is null when that person is not listed here any more. Owner and manager only. */
+export async function getDoctorIncome(month: EthMonth): Promise<(DoctorRow & { name: string | null })[] | null> {
+  const { from, to } = monthRange(month);
+  const visits = await closedVisits(from, to);
+  if (!visits) return null;
+  const rows = incomeByDoctor(visits);
+  const ids = rows.flatMap((r) => (r.doctorId ? [r.doctorId] : []));
+  if (ids.length === 0) return rows.map((r) => ({ ...r, name: null }));
+  const { data, error } = await (await createClient()).from("profiles").select("user_id, full_name").in("user_id", ids);
+  if (error) throw new Error("doctor_names_failed");
+  const names = new Map(data.map((p) => [p.user_id, p.full_name]));
+  return rows.map((r) => ({ ...r, name: r.doctorId ? (names.get(r.doctorId) ?? null) : null }));
 }

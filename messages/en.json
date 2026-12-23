@@ -244,7 +244,11 @@
     "notesErrorGeneric": "The notes could not be saved. Check the connection and try again.",
     "referralLink": "Referral letter",
     "prescriptionLink": "Prescription to print",
-    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "doctor": "Doctor",
+    "doctorNone": "Not chosen",
+    "doctorFormer": "Former doctor",
+    "doctorNotAllowed": "Only the owner or a manager can change the doctor of a billed visit."
   },
   "services": {
     "title": "Services and prices",
@@ -973,5 +977,19 @@
     "earlier": "Still open from earlier days",
     "earlierHint": "Close them with their bill, or cancel them.",
     "earlierCount": "{count, plural, one {# visit} other {# visits}}"
+  },
+  "doctorIncome": {
+    "link": "By doctor",
+    "title": "Income by doctor",
+    "none": "No doctor on the visit",
+    "former": "Former doctor",
+    "visits": "{count, plural, one {# visit} other {# visits}}",
+    "paid": "paid {amount}",
+    "credit": "on credit {amount}",
+    "shareOf": "A share is worked out from",
+    "percent": "Share, %",
+    "share": "Share: {amount}",
+    "shareNote": "Closed visits of the month, by the doctor on the visit. The share is a percentage of what was billed, also of what is still on credit. It is worked out here only and not saved.",
+    "print": "Print"
   }
 }

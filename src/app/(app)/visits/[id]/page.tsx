@@ -12,6 +12,7 @@ import { CloseVisit } from "@/components/close-visit";
 import { ReopenBill } from "@/components/reopen-bill";
 import { listBillVoids } from "@/server/dal/bill-voids";
 import { VisitReceipt } from "@/components/visit-receipt";
+import { VisitDoctor } from "@/components/visit-doctor";
 import { VisitLabs } from "@/components/visit-labs";
 import { BookAppointment } from "@/components/book-appointment";
 import { PatientAlerts } from "@/components/patient-alerts";
@@ -28,7 +29,7 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { listServices } from "@/server/dal/services";
 import { getSession } from "@/server/dal/session";
-import { canRunQueue, clinicToday, countPendingLabs, getVisit, getVisitLines, getVisitPayments } from "@/server/dal/visits";
+import { canChooseDoctor, canRunQueue, clinicToday, countPendingLabs, getVisit, getVisitLines, getVisitPayments } from "@/server/dal/visits";
 
 export default async function VisitPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -77,6 +78,9 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
   const doctors = visit.status === "cancelled" ? [] : await listDoctors();
   const office = session.profile.role === "owner" || session.profile.role === "manager";
   const before = await listBillVoids(visit.id);
+  const mayChoose = office || (visit.status !== "done" && (isDoctor || roles.has("reception")));
+  const chooseDoctor = visit.status !== "cancelled" && mayChoose && doctors.length > 0 && (await canChooseDoctor());
+  const doctorName = doctors.find((d) => d.userId === visit.doctorId)?.fullName;
   const tFix = await getTranslations("billFix");
 
   return (
@@ -107,6 +111,14 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
           </Link>
         </div>
       </header>
+
+      {chooseDoctor ? (
+        <VisitDoctor key={visit.doctorId} visitId={visit.id} doctorId={visit.doctorId} doctors={doctors} />
+      ) : doctorName ? (
+        <p>
+          <span className="text-sm text-muted-foreground">{t("doctor")}:</span> <span className="font-semibold">{doctorName}</span>
+        </p>
+      ) : null}
 
       {before && before.length > 0 ? (
         <section role={open ? "status" : undefined} className="grid gap-1 rounded-md bg-warn/10 p-4 text-warn">

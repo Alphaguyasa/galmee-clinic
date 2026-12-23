@@ -136,6 +136,7 @@
 - [x] Measurements over time on the card: one small drawing per kind taken more than once, with the newest value, the change, the lowest and the highest
 - [x] Patients who did not come to their appointment and have not been back: a list to call, with a new appointment in one tap
 - [x] The change to give back is worked out when a visit is paid in cash
+- [x] Income by doctor for a month (owner and managers), by kind of service, with a percentage share worked out on the spot for clinics that pay doctors that way
 - [x] Visits still open from earlier days are listed under the queue, so no bill is forgotten
 - [ ] Correct the bill of a closed visit (owner and managers): it opens again with its services, and the corrected bill counts on the day of the first one; the first bill is kept with the reason (screens built; switches on by itself with its table in the database)
 - [ ] Take back a payment on an old balance written down by mistake, with a reason (screens built, same switch)
@@ -144,3 +145,4 @@
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the visits in the queue (a patient card is never fetched twice: every opening is written down), even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [ ] The doctor of a visit: the one who writes the first notes, or chosen by reception; so walk-in visits count for a doctor too (with one doctor in the clinic it is filled in already; the choice switches on by itself with its functions in the database)
