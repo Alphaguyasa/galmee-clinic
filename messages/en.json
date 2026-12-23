@@ -1020,5 +1020,13 @@
     "note": "Counted from the doctors' notes, every line once per visit; cancelled visits are left out. The same illness written in different words is on different lines, and a diagnosis with a question mark is counted apart.",
     "sheet": "Diagnoses",
     "print": "Print"
+  },
+  "waitingRoom": {
+    "title": "Waiting room screen",
+    "link": "Waiting room screen",
+    "start": "Start: full screen with sound",
+    "hint": "Open this on a tablet or television in the waiting room. It shows only numbers and rings when a new one is called.",
+    "offline": "No internet: the number may be old",
+    "close": "Back to the queue"
   }
 }

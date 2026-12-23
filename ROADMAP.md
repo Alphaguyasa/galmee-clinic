@@ -154,3 +154,4 @@
 - [x] Appointments of today and tomorrow, patients who did not come, and balances still to pay: the messages are written and open in the SMS app one tap at a time; the list remembers who was written to. A text carries the clinic, card number, day, time or sum, never a name or anything about health
 - [x] A paid bill as text for the patient: the sum and the day, not what it was for
 - [x] Diagnoses of the month for the health office: each diagnosis counted once per visit by sex and age group from the doctors' notes, on the screen, on paper and as an Excel file (doctors only, like the notes)
+- [x] Waiting room screen for a tablet or television: the number that was called and the next ones, words in three languages, numbers only and never a name; it rings on a new number, stays awake and says when the internet is gone

@@ -1020,5 +1020,13 @@
     "note": "Yaadannoo doktorootaa irraa lakkaa'ame; sararri tokko daawwannaa tokkotti yeroo tokko lakkaa'ama; daawwannaan haqame hin jiru. Dhukkubni tokko jecha adda addaan yoo barreeffame sarara adda addaa irra jira; kan mallattoo gaaffii qabus kophaatti lakkaa'ama.",
     "sheet": "Dhukkuboota",
     "print": "Maxxansi"
+  },
+  "waitingRoom": {
+    "title": "Agarsiistuu kutaa eegumsaa",
+    "link": "Agarsiistuu kutaa eegumsaa",
+    "start": "Jalqabi: fuula guutuu sagalee waliin",
+    "hint": "Kana taableetii ykn televizhinii kutaa eegumsaa irratti bani. Lakkoofsa qofa agarsiisa; lakkoofsi haaraan yommuu waamamu ni bilbila.",
+    "offline": "Interneetiin hin jiru: lakkoofsi kan duraa ta'uu danda'a",
+    "close": "Gara tarreetti deebi'i"
   }
 }

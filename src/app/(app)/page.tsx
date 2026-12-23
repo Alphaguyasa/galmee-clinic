@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, HandCoins, ListChecks, Receipt, MessageSquareText, Search, Stethoscope, Wallet } from "lucide-react";
+import { ClipboardList, Download, HandCoins, ListChecks, MonitorUp, Receipt, MessageSquareText, Search, Stethoscope, Wallet } from "lucide-react";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { CardNoTab } from "@/components/card-no-tab";
 import { QueueCall } from "@/components/queue-call";
@@ -22,7 +22,7 @@ const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
 
 /** Reception's home: today's bench of patients, in the order they arrived. */
 export default async function QueuePage() {
-  const [session, queue, earlier, tFix, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, tDiagnoses, locale] = await Promise.all([
+  const [session, queue, earlier, tFix, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, tDiagnoses, tRoom, locale] = await Promise.all([
     getSession(),
     getTodayQueue(),
     canRunQueue().then((yes) => (yes ? getEarlierOpenVisits() : [])),
@@ -36,6 +36,7 @@ export default async function QueuePage() {
     getTranslations("export"),
     getTranslations("cashDay"),
     getTranslations("diagnoses"),
+    getTranslations("waitingRoom"),
     getLocale(),
   ]);
   const board = queue.length > 0 && (await canRunQueue()) ? await getQueueBoard(queue) : null;
@@ -76,6 +77,12 @@ export default async function QueuePage() {
           next={board.next ? person(board.next) : null}
           passed={board.passed.map(person)}
         />
+      ) : null}
+      {board ? (
+        <Link href="/waiting-room" prefetch={false} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+          <MonitorUp className="size-4" aria-hidden />
+          {tRoom("link")}
+        </Link>
       ) : null}
 
       {session.profile.role === "owner" || session.profile.role === "manager" ? (
