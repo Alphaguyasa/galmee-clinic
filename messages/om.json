@@ -1008,5 +1008,17 @@
     "noneMissed": "Namni barreessaniif hin jiru: guyyoota 30 darban kan beellama dabarsan hundi dhufaniiru ykn haaraa qabataniiru.",
     "noneOwed": "Namni liqii qabu hin jiru.",
     "fromOwed": "Warra liqii qabaniif barreessi"
+  },
+  "diagnoses": {
+    "title": "Dhukkuboota ji'aa",
+    "link": "Dhukkuboota ji'aa",
+    "written": "Daawwannaa maqaan dhukkubaa itti barreeffame",
+    "missing": "Kan itti hin barreeffamne",
+    "name": "Maqaa dhukkubaa",
+    "download": "Faayilii Excel umurii fi saalaan",
+    "empty": "Ji'a kana maqaan dhukkubaa barreeffame hin jiru.",
+    "note": "Yaadannoo doktorootaa irraa lakkaa'ame; sararri tokko daawwannaa tokkotti yeroo tokko lakkaa'ama; daawwannaan haqame hin jiru. Dhukkubni tokko jecha adda addaan yoo barreeffame sarara adda addaa irra jira; kan mallattoo gaaffii qabus kophaatti lakkaa'ama.",
+    "sheet": "Dhukkuboota",
+    "print": "Maxxansi"
   }
 }

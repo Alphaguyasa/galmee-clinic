@@ -2,9 +2,9 @@
 export const MAX_PHRASES = 12;
 const MAX_LENGTH = 120;
 
-const keyOf = (line: string) => line.toLocaleLowerCase().replace(/\s+/g, " ").trim();
+export const keyOf = (line: string) => line.toLocaleLowerCase().replace(/\s+/g, " ").trim();
 /** Without the number or dash in front, as on the printed prescription. */
-const bare = (line: string) => line.replace(/^\s*(?:\d{1,2}[.)]\s+|[-•*]\s+)?/, "").replace(/\s+/g, " ").trim();
+export const bare = (line: string) => line.replace(/^\s*(?:\d{1,2}[.)]\s+|[-•*]\s+)?/, "").replace(/\s+/g, " ").trim();
 
 /**
  * The lines found in at least two notes, most used first; `notes` newest first, so a tie goes to the newer one and the

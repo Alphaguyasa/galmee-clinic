@@ -1008,5 +1008,17 @@
     "noneMissed": "Nobody to write to: everyone who missed an appointment in the last 30 days has come or booked again.",
     "noneOwed": "Nobody owes anything.",
     "fromOwed": "Write to those who owe"
+  },
+  "diagnoses": {
+    "title": "Diagnoses of the month",
+    "link": "Diagnoses of the month",
+    "written": "Visits with a diagnosis",
+    "missing": "Without a diagnosis",
+    "name": "Diagnosis",
+    "download": "Excel file by age and sex",
+    "empty": "No diagnosis written this month.",
+    "note": "Counted from the doctors' notes, every line once per visit; cancelled visits are left out. The same illness written in different words is on different lines, and a diagnosis with a question mark is counted apart.",
+    "sheet": "Diagnoses",
+    "print": "Print"
   }
 }
