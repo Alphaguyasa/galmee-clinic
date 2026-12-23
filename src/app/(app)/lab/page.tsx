@@ -1,8 +1,11 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { FlaskConical } from "lucide-react";
+import { ChartColumn, ClipboardCheck, FlaskConical } from "lucide-react";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getLabQueue } from "@/server/dal/labs";
 
@@ -20,6 +23,18 @@ export default async function LabQueuePage() {
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{allowed ? t("intro") : t("notAllowed")}</p>
       </div>
+      {allowed ? (
+        <div className="flex flex-wrap gap-2">
+          <Link href="/lab/done" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+            <ClipboardCheck aria-hidden />
+            {t("doneTitle")}
+          </Link>
+          <Link href="/lab/month" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+            <ChartColumn aria-hidden />
+            {t("monthTitle")}
+          </Link>
+        </div>
+      ) : null}
 
       {!allowed ? null : queue.length === 0 ? (
         <EmptyState icon={FlaskConical} message={t("empty")} />

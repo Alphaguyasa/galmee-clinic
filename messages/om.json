@@ -324,7 +324,21 @@
     "errorDuplicate": "Gosni qorannoo tokko al tokko qofa galuu qaba.",
     "errorInvalid": "Sarara hunda irratti gosa qorannoo fi bu'aa guuti.",
     "errorGeneric": "Olkaa'uun hin danda'amne. Irra deebi'ii yaali.",
-    "reportLink": "Bu'aa maxxansi"
+    "reportLink": "Bu'aa maxxansi",
+    "doneTitle": "Qorannoo xumurame",
+    "doneIntro": "Dhukkubsataa bu'aa fudhachuuf deebi'uuf: qorannicha bani, waraqaa isaa maxxansi.",
+    "doneEmpty": "Guyyaa kana qorannoon xumurame hin jiru.",
+    "notNormal": "Kan idilee ala",
+    "monthTitle": "Qorannoo ji'aa",
+    "monthIntro": "Gabaasa waajjira fayyaatiif: baay'ina qorannoo tokkoon tokkoo, akkasumas bu'aa jechaan barreeffame, kan akka argame ykn hin argamne.",
+    "monthEmpty": "Ji'a kana qorannoon hin jiru.",
+    "test": "Qorannoo",
+    "done": "Xumurame",
+    "stillWaiting": "Kan eegu",
+    "count": "Baay'ina",
+    "download": "Faayilii Excel",
+    "printMonth": "Maxxansi",
+    "wordsTitle": "Bu'aa jechaan"
   },
   "staff": {
     "title": "Gahee hojjettootaa",

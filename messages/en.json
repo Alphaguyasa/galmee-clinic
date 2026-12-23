@@ -324,7 +324,21 @@
     "errorDuplicate": "Each test item can appear only once.",
     "errorInvalid": "Fill in the test item and result on every line.",
     "errorGeneric": "Could not save. Try again.",
-    "reportLink": "Print the results"
+    "reportLink": "Print the results",
+    "doneTitle": "Finished tests",
+    "doneIntro": "For a patient who comes back for the results: open the test and print the sheet.",
+    "doneEmpty": "No test was finished on this day.",
+    "notNormal": "Not normal",
+    "monthTitle": "Tests of the month",
+    "monthIntro": "For the report to the health office: how many of each test, and the results that are words, like seen or not seen.",
+    "monthEmpty": "No tests this month.",
+    "test": "Test",
+    "done": "Finished",
+    "stillWaiting": "Waiting",
+    "count": "Number",
+    "download": "Excel file",
+    "printMonth": "Print",
+    "wordsTitle": "Results in words"
   },
   "staff": {
     "title": "Staff roles",

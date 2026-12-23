@@ -324,7 +324,21 @@
     "errorDuplicate": "እያንዳንዱ የምርመራ ዓይነት አንድ ጊዜ ብቻ መግባት አለበት።",
     "errorInvalid": "በእያንዳንዱ መስመር የምርመራ ዓይነትና ውጤት ሙላ።",
     "errorGeneric": "ማስቀመጥ አልተቻለም። እንደገና ሞክር።",
-    "reportLink": "ውጤቱን አትም"
+    "reportLink": "ውጤቱን አትም",
+    "doneTitle": "ያለቁ ምርመራዎች",
+    "doneIntro": "ውጤት ለመውሰድ ለሚመለስ ታካሚ፦ ምርመራውን ከፍተው ወረቀቱን ያትሙ።",
+    "doneEmpty": "በዚህ ቀን ያለቀ ምርመራ የለም።",
+    "notNormal": "ከተለመደው ውጭ",
+    "monthTitle": "የወሩ ምርመራዎች",
+    "monthIntro": "ለጤና ጽሕፈት ቤት ሪፖርት፦ የእያንዳንዱ ምርመራ ብዛት፣ እና እንደ ታይቷል ወይም አልታየም ያሉ በቃል የተጻፉ ውጤቶች።",
+    "monthEmpty": "በዚህ ወር ምርመራ የለም።",
+    "test": "ምርመራ",
+    "done": "ያለቁ",
+    "stillWaiting": "የሚጠብቁ",
+    "count": "ብዛት",
+    "download": "የExcel ፋይል",
+    "printMonth": "አትም",
+    "wordsTitle": "በቃል የተጻፉ ውጤቶች"
   },
   "staff": {
     "title": "የሠራተኞች ሚና",

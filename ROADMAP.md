@@ -155,3 +155,5 @@
 - [x] A paid bill as text for the patient: the sum and the day, not what it was for
 - [x] Diagnoses of the month for the health office: each diagnosis counted once per visit by sex and age group from the doctors' notes, on the screen, on paper and as an Excel file (doctors only, like the notes)
 - [x] Waiting room screen for a tablet or television: the number that was called and the next ones, words in three languages, numbers only and never a name; it rings on a new number, stays awake and says when the internet is gone
+- [x] Finished lab tests by day, to print the results again for a patient who comes back
+- [x] Lab tests of the month: how many of each, still waiting, not normal, and the results in words counted (malaria seen or not seen), on paper and as an Excel file

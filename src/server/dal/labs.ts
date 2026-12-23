@@ -1,5 +1,10 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { clinicDayRange } from "@/lib/appointments";
+import { labMonth, type LabMonthRow } from "@/lib/lab-month";
+import { monthRange, type EthMonth } from "@/lib/month-report";
+import { readPages } from "@/lib/read-pages";
+import { getClinicalRoles } from "./clinical-roles";
 import { getSession } from "./session";
 
 export type LabOrderStatus = "requested" | "completed" | "cancelled";
@@ -75,6 +80,56 @@ export async function getLabQueue(): Promise<LabQueueRowDTO[]> {
     patient: { cardNo: o.cl_patients?.card_no ?? 0, fullName: o.cl_patients?.full_name ?? "", sex: o.cl_patients?.sex ?? null },
     queueNo: o.cl_visits?.queue_no ?? null,
   }));
+}
+
+export type LabDoneRowDTO = { id: string; testName: string; completedAt: string; cardNo: number; fullName: string; notNormal: boolean };
+
+/** Tests finished on one clinic day, newest first, for whoever comes back to fetch results. Null for anyone but the lab and doctors. */
+export async function getLabDone(day: string): Promise<LabDoneRowDTO[] | null> {
+  const roles = await getClinicalRoles();
+  if (!roles.has("lab") && !roles.has("doctor")) return null;
+  const { from, to } = clinicDayRange(day);
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cl_lab_orders")
+    .select("id, test_name, completed_at, cl_patients(card_no, full_name), cl_lab_results(flag)")
+    .eq("status", "completed")
+    .gte("completed_at", from)
+    .lt("completed_at", to)
+    .order("completed_at", { ascending: false })
+    .limit(300);
+  if (error) throw new Error("lab_done_failed");
+  return data.map((o) => ({
+    id: o.id,
+    testName: o.test_name,
+    completedAt: o.completed_at!,
+    cardNo: o.cl_patients?.card_no ?? 0,
+    fullName: o.cl_patients?.full_name ?? "",
+    notNormal: o.cl_lab_results.some((r) => r.flag !== null && r.flag !== "normal"),
+  }));
+}
+
+/** The tests ordered in one Ethiopian month, counted. Null for anyone but the lab and doctors. */
+export async function getLabMonth(month: EthMonth): Promise<LabMonthRow[] | null> {
+  const roles = await getClinicalRoles();
+  if (!roles.has("lab") && !roles.has("doctor")) return null;
+  const { from: first, to: after } = monthRange(month);
+  const supabase = await createClient();
+  const { rows, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("cl_lab_orders")
+        .select("test_name, status, cl_lab_results(analyte, value, flag)")
+        .gte("requested_at", clinicDayRange(first).from)
+        .lt("requested_at", clinicDayRange(after).from)
+        .order("requested_at")
+        .order("id")
+        .range(from, to),
+    50_000,
+  );
+  // Counts with tests missing would be wrong numbers shown as right ones.
+  if (capped) throw new Error("lab_month_too_many");
+  return labMonth(rows.map((o) => ({ testName: o.test_name, status: o.status as LabOrderStatus, results: o.cl_lab_results })));
 }
 
 export type LabOrderDetailDTO = LabQueueRowDTO & {

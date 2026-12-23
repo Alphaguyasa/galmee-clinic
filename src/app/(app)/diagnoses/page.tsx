@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft, ChevronRight, Download, Stethoscope } from "lucide-react";
+import { Download, Stethoscope } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { PrintButton } from "@/components/print-button";
+import { StepNav } from "@/components/step-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { ETHIOPIAN_MONTHS } from "@/lib/ethiopian-date";
@@ -24,7 +24,6 @@ export default async function DiagnosesPage({ searchParams }: { searchParams: Pr
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const isCurrent = formatMonthParam(month) === formatMonthParam(monthOf(today));
   const href = (by: number) => `/diagnoses?m=${formatMonthParam(shiftMonth(month, by))}`;
-  const navButton = cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-11");
   const monthName = `${ETHIOPIAN_MONTHS[locale][month.month - 1]} ${month.year}`;
   const noSex = report.rows.some((r) => r.unknown > 0);
   const cell = "num px-1.5 py-2 text-right";
@@ -35,22 +34,13 @@ export default async function DiagnosesPage({ searchParams }: { searchParams: Pr
       <p className="hidden print:block">
         {tenant.name} · {monthName}
       </p>
-      <nav aria-label={tMonth("pickMonth")} className="flex items-center justify-between gap-2 rounded-md border bg-card p-1 print:hidden">
-        <Link href={href(-1)} prefetch={false} className={navButton} aria-label={tMonth("previousMonth")}>
-          <ChevronLeft aria-hidden />
-        </Link>
-        <p className="text-center font-semibold">
-          {monthName}
-          {isCurrent ? <span className="block text-xs font-normal text-muted-foreground">{tMonth("thisMonth")}</span> : null}
-        </p>
-        {isCurrent ? (
-          <span className="size-11" aria-hidden />
-        ) : (
-          <Link href={href(1)} prefetch={false} className={navButton} aria-label={tMonth("nextMonth")}>
-            <ChevronRight aria-hidden />
-          </Link>
-        )}
-      </nav>
+      <StepNav
+        label={tMonth("pickMonth")}
+        title={monthName}
+        note={isCurrent ? tMonth("thisMonth") : undefined}
+        before={{ href: href(-1), label: tMonth("previousMonth") }}
+        after={isCurrent ? undefined : { href: href(1), label: tMonth("nextMonth") }}
+      />
       {report.written + report.missing > 0 ? (
         <dl className="grid grid-cols-2 divide-x rounded-md border bg-card">
           {(["written", "missing"] as const).map((k) => (
