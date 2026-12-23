@@ -147,6 +147,15 @@ export async function customerBalance(customerId: string): Promise<number> {
   return statementLines(rows.map((r) => ({ ...r, created_at: "" }))).balance;
 }
 
+/** Whose account this is, without opening the medical card (which would be logged as an opening). */
+export async function getPatientAccount(patientId: string): Promise<{ customerId: string; fullName: string } | null> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("cl_patients").select("customer_id, full_name").eq("id", patientId).maybeSingle();
+  if (error) throw new Error("patient_failed");
+  return data ? { customerId: data.customer_id, fullName: data.full_name } : null;
+}
+
 /** The patient's credit statement: every debt and repayment, oldest first, with the running balance. */
 export async function getStatement(customerId: string): Promise<StatementLineDTO[]> {
   await getSession();
@@ -155,7 +164,7 @@ export async function getStatement(customerId: string): Promise<StatementLineDTO
     (from, to) =>
       supabase
         .from("credit_ledger")
-        .select("type, amount, created_at")
+        .select("id, type, amount, created_at, note, ref_table")
         .eq("customer_id", customerId)
         .order("created_at", { ascending: true })
         .order("id")

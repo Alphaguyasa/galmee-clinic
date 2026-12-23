@@ -9,6 +9,8 @@ import { VisitStatusControl } from "@/components/visit-status-control";
 import { QueueTicket } from "@/components/queue-ticket";
 import { VisitServices } from "@/components/visit-services";
 import { CloseVisit } from "@/components/close-visit";
+import { ReopenBill } from "@/components/reopen-bill";
+import { listBillVoids } from "@/server/dal/bill-voids";
 import { VisitReceipt } from "@/components/visit-receipt";
 import { VisitLabs } from "@/components/visit-labs";
 import { BookAppointment } from "@/components/book-appointment";
@@ -73,6 +75,9 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
   });
   const older = isDoctor ? vitals?.find((v) => v.visitId !== visit.id) : undefined;
   const doctors = visit.status === "cancelled" ? [] : await listDoctors();
+  const office = session.profile.role === "owner" || session.profile.role === "manager";
+  const before = await listBillVoids(visit.id);
+  const tFix = await getTranslations("billFix");
 
   return (
     <div className="mx-auto grid w-full max-w-xl gap-6 *:min-w-0">
@@ -102,6 +107,14 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
           </Link>
         </div>
       </header>
+
+      {before && before.length > 0 ? (
+        <section role={open ? "status" : undefined} className="grid gap-1 rounded-md bg-warn/10 p-4 text-warn">
+          <p className="font-semibold">{tFix(open ? "reopened" : "corrected")}</p>
+          <p className="num text-sm break-words">{[tFix("before", { total: formatBirr(before[0].total, locale), paid: formatBirr(before[0].paid, locale) }), before[0].reason, before[0].by].filter(Boolean).join(" · ")}</p>
+          {open ? <p className="text-sm">{tFix("again", { date: formatEthiopianDate(before[before.length - 1].closedAt, locale) })}</p> : null}
+        </section>
+      ) : null}
 
       {open ? (
         <section className="rounded-md border bg-card p-4">
@@ -241,6 +254,7 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
             footer={`${visit.patient.fullName} · ${tQueue("cardNo")} ${visit.patient.cardNo}`}
           />
           <p className="text-sm text-muted-foreground">{t("closedNote")}</p>
+          {office && before ? <ReopenBill visitId={visit.id} /> : null}
         </section>
       ) : (
         <p className="rounded-md border bg-card p-4 text-sm text-muted-foreground">{t("closedNote")}</p>

@@ -47,6 +47,27 @@ export async function getTodayQueue(): Promise<QueueRowDTO[]> {
   }));
 }
 
+export type EarlierVisitDTO = { id: string; visitDate: string; status: VisitStatus; fullName: string; cardNo: number; total: number };
+/** Visits of the last 60 days nobody closed: their bill was never made. Newest first. */
+export async function getEarlierOpenVisits(): Promise<EarlierVisitDTO[]> {
+  await getSession();
+  const supabase = await createClient();
+  const today = clinicToday();
+  const { data, error } = await supabase
+    .from("cl_visits")
+    .select("id, visit_date, status, services_total, cl_patients(card_no, full_name)")
+    .in("status", ["waiting", "with_doctor", "lab"])
+    .lt("visit_date", today)
+    .gte("visit_date", clinicToday(new Date(Date.now() - 60 * 86_400_000)))
+    .order("visit_date", { ascending: false })
+    .order("queue_no")
+    .limit(100);
+  if (error) throw new Error("queue_failed");
+  return data.map((v) => ({
+    id: v.id, visitDate: v.visit_date, status: v.status as VisitStatus, fullName: v.cl_patients?.full_name ?? "", cardNo: v.cl_patients?.card_no ?? 0, total: Number(v.services_total),
+  }));
+}
+
 /** Calling, tickets and "missed their turn" are for the owner, managers, reception and doctors (the database refuses the lab). */
 export async function canRunQueue(): Promise<boolean> {
   const [{ profile }, roles] = await Promise.all([getSession(), getClinicalRoles()]);

@@ -12,18 +12,21 @@ import { VisitStatusBadge } from "@/components/visit-status-badge";
 import { WaitingBillMark, WaitingBillsProvider } from "@/components/waiting-bills";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
-import { canRunQueue, clinicToday, getQueueBoard, getTodayQueue } from "@/server/dal/visits";
+import { canRunQueue, clinicToday, getEarlierOpenVisits, getQueueBoard, getTodayQueue } from "@/server/dal/visits";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
 
 /** Reception's home: today's bench of patients, in the order they arrived. */
 export default async function QueuePage() {
-  const [session, queue, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, locale] = await Promise.all([
+  const [session, queue, earlier, tFix, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, locale] = await Promise.all([
     getSession(),
     getTodayQueue(),
+    canRunQueue().then((yes) => (yes ? getEarlierOpenVisits() : [])),
+    getTranslations("billFix"),
     getClinicalRoles(),
     getTranslations("queue"),
     getTranslations("queue.status"),
@@ -102,6 +105,27 @@ export default async function QueuePage() {
           {tCash("linkMine")}
         </Link>
       )}
+
+      {earlier.length > 0 ? (
+        <details className="group rounded-md border bg-card">
+          <summary className="flex min-h-12 cursor-pointer flex-wrap items-center justify-between gap-x-3 px-3 py-2 font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+            <span>{tFix("earlier")}</span>
+            <span className="num text-sm font-normal text-muted-foreground">{tFix("earlierCount", { count: earlier.length })}</span>
+          </summary>
+          <p className="border-t px-3 py-2 text-sm text-muted-foreground">{tFix("earlierHint")}</p>
+          <ListSheet className="rounded-none border-x-0 border-b-0">
+            {earlier.map((v) => (
+              <ListRow
+                key={v.id}
+                href={`/visits/${v.id}`}
+                title={v.fullName}
+                sub={<span className="num">{formatEthiopianDate(v.visitDate, isLocale(locale) ? locale : defaultLocale)}</span>}
+                right={<span className="num text-sm">{formatBirr(v.total, isLocale(locale) ? locale : defaultLocale)}</span>}
+              />
+            ))}
+          </ListSheet>
+        </details>
+      ) : null}
 
       {ordered.length === 0 ? (
         <EmptyState

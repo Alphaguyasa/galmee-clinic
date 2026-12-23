@@ -31,6 +31,9 @@ import { BookAppointment } from "@/components/book-appointment";
 import { clinicClock, clinicDayOf } from "@/lib/appointments";
 import { getUpcomingForPatient, listDoctors } from "@/server/dal/appointments";
 import { clinicToday } from "@/server/dal/visits";
+import { cn } from "@/lib/utils";
+import { countsForCustomer, voidStrings } from "@/lib/galmee/repayment-void";
+import { getStatementMarks } from "@/server/dal/repayment-voids";
 
 // Every opening of a card is logged, so the page is always rendered fresh.
 export const dynamic = "force-dynamic";
@@ -60,11 +63,14 @@ export default async function PatientCardPage({ params, searchParams }: { params
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
-  const [labs, files, session] = await Promise.all([
+  const [labs, files, session, marks] = await Promise.all([
     seesLabs ? getCardLabs(id) : Promise.resolve([]),
     seesLabs ? listAttachments(id) : Promise.resolve({ enabled: false, rows: [] }),
     getSession(),
+    getStatementMarks(patient.customerId),
   ]);
+  const words = voidStrings(locale);
+  const office = session.profile.role === "owner" || session.profile.role === "manager";
   const tFiles = await getTranslations("attachments");
   const [alerts, vitals, tCare] = await Promise.all([seesLabs ? listAlerts(id) : null, isDoctor ? listVitals(id) : null, getTranslations("care")]);
   const openVisit = visits.find((v) => (OPEN_STATUSES as readonly string[]).includes(v.status));
@@ -148,7 +154,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
       <MoneySummaryCard
         label={t("balance")}
         figure={formatBirr(Math.max(patient.balance, 0), locale)}
-        sub={patient.balance > 0 ? t("balanceOwed") : t("balanceClear")}
+        sub={patient.balance > 0 ? t("balanceOwed") : patient.balance < 0 ? t("balanceAhead", { amount: formatBirr(-patient.balance, locale) }) : t("balanceClear")}
         tone={patient.balance > 0 ? "owed" : "band"}
         size="md"
       />
@@ -169,19 +175,32 @@ export default async function PatientCardPage({ params, searchParams }: { params
               </tr>
             </thead>
             <tbody className="divide-y">
-              {[...statement].reverse().map((l, i) => (
-                <tr key={i}>
-                  <td className="px-3 py-2">
-                    {formatEthiopianDate(l.at, locale, { withEra: false })}
-                    <span className="block text-xs text-muted-foreground">{l.type === "debt" ? t("lineDebt") : t("lineRepayment")}</span>
-                  </td>
-                  <td className={l.type === "debt" ? "num px-1 py-2 text-right whitespace-nowrap text-owed" : "num px-1 py-2 text-right whitespace-nowrap text-money-in"}>
-                    {l.type === "debt" ? "+" : "−"}
-                    {formatBirr(l.amount, locale)}
-                  </td>
-                  <td className="num px-3 py-2 text-right font-semibold whitespace-nowrap">{formatBirr(l.balanceAfter, locale)}</td>
-                </tr>
-              ))}
+              {[...statement].reverse().map((l) => {
+                const mark = marks?.get(l.id);
+                const taken = mark?.kind === "voided" || mark?.kind === "correction";
+                const undone = taken || l.billUndone || l.billBefore;
+                const label = taken ? words[mark.kind] : l.billUndone ? t("lineBillFixed") : l.billBefore ? t("lineBillBefore") : l.type === "debt" ? t("lineDebt") : t("lineRepayment");
+                const why = mark?.kind === "correction" ? [mark.reason, mark.by ? words.by(mark.by) : null].filter(Boolean).join(" · ") : l.billUndone ? l.note : null;
+                return (
+                  <tr key={l.id}>
+                    <td className="px-3 py-2">
+                      {formatEthiopianDate(l.at, locale, { withEra: false })}
+                      <span className="block text-xs text-muted-foreground">{label}</span>
+                      {why ? <span className="block text-xs break-words text-muted-foreground">{why}</span> : null}
+                      {office && mark?.kind === "repayment" ? (
+                        <Link href={`/patients/${patient.id}/repayments/${mark.paymentId}`} prefetch={false} className="inline-flex min-h-11 items-center text-xs text-primary underline underline-offset-4">
+                          {words.correct}
+                        </Link>
+                      ) : null}
+                    </td>
+                    <td className={cn("num px-1 py-2 text-right whitespace-nowrap", undone ? "text-muted-foreground line-through" : l.type === "debt" ? "text-owed" : "text-money-in")}>
+                      {l.type === "debt" ? "+" : "−"}
+                      {formatBirr(l.amount, locale)}
+                    </td>
+                    <td className="num px-3 py-2 text-right font-semibold whitespace-nowrap">{formatBirr(l.balanceAfter, locale)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
           <div className="px-3 pb-2">
@@ -192,7 +211,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
                 business: session.tenant.name,
                 name: patient.fullName,
                 balance: Math.max(patient.balance, 0),
-                entries: statement.map((l) => ({ at: l.at, kind: l.type === "debt" ? "debt" : "paid", amount: l.amount })),
+                entries: statement.filter((l) => !l.billUndone && !l.billBefore && countsForCustomer(marks?.get(l.id))).map((l) => ({ at: l.at, kind: l.type === "debt" ? "debt" : "paid", amount: l.amount })),
               })}
             />
           </div>

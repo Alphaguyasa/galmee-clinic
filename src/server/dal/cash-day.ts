@@ -7,6 +7,9 @@ import { getSession } from "./session";
 
 export type CashDayDTO = CashDay & { names: Map<string, string>; /** Staff see only what they took in themselves. */ mineOnly: boolean };
 
+/** Payments of a bill that was corrected and repayments written down by mistake: that money never came in. */
+const TAKEN_BACK = new Set(["cl_bill_voids", "repayment_voids"]);
+
 /** Every payment recorded on one clinic day (Addis Ababa), old balances paid back included. */
 export async function getCashDay(day: string): Promise<CashDayDTO> {
   const session = await getSession();
@@ -25,7 +28,7 @@ export async function getCashDay(day: string): Promise<CashDayDTO> {
   if (capped) throw new Error("cash_day_too_many_payments");
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
-    ...cashDay(rows.map((p) => ({ userId: p.user_id, amount: Number(p.amount), method: p.method, atVisit: p.ref_table === "cl_visits" }))),
+    ...cashDay(rows.filter((p) => !TAKEN_BACK.has(p.ref_table ?? "")).map((p) => ({ userId: p.user_id, amount: Number(p.amount), method: p.method, atVisit: p.ref_table === "cl_visits" }))),
     names: new Map((people ?? []).map((p) => [p.user_id, p.full_name])),
     mineOnly,
   };

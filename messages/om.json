@@ -379,7 +379,11 @@
     "newestVisits": "Daawwannaa dhihoo {count}",
     "paidOnPhone": "Neetworkiin hin jiru: {amount} bilbila kana irratti olkaa'ameera; interneetiin yommuu deebi'u ni galmaa'a.",
     "payWaiting": "Kan deebi'e {amount} ammallee bilbila kana irratti eegaa jira.",
-    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "balanceAhead": "Liqiin hin jiru. {amount} dursa kaffalameera.",
+    "lineBillFixed": "Herregni sirreeffameera",
+    "lineBillBefore": "Liqiin, sirreeffama dura",
+    "backToCard": "Gara kaardiitti deebi'i"
   },
   "income": {
     "title": "Galii tajaajilaan",
@@ -931,5 +935,33 @@
       "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
     },
     "none_known": "Kan beekamu hin jiru"
+  },
+  "billFix": {
+    "link": "Herregni kun dogoggoraa?",
+    "title": "Herrega kana sirreessi",
+    "explain": "Daawwannaan tajaajila isaa wajjin irra deebi'ee banama. Kan hafe dabali ykn kan caale hir'isi; sana booda maallaqa sirriin cufi ykn haqi. Herregni jalqabaa sababa kee wajjin ni kaa'ama.",
+    "why": "Dogoggorri maal ture?",
+    "reasons": {
+      "services": "Tajaajilli hafeera ykn caaleera",
+      "money": "Hanga ykn karaa kaffaltii dogoggoraa",
+      "patient": "Dhukkubsataa dogoggoraa",
+      "other": "Kan biraa"
+    },
+    "yes": "Daawwannaa irra deebi'ii bani",
+    "no": "Dhiisi",
+    "reopened": "Herregni kun sirreeffamaa jira",
+    "corrected": "Herregni kun sirreeffameera",
+    "before": "Duraan: {total}, kan kaffalame {paid}",
+    "again": "Daawwannaa irra deebi'ii cufi. Herregni kan lakkaa'amu guyyaa jalqabaa {date} dha. Dhukkubsataan har'a dabalata yoo kaffale, kan yeroo sana kaffalameen cufiitii kan hafe akka kaffaltiitti galmeessi.",
+    "errors": {
+      "reason": "Dogoggora sana filadhu ykn barreessi.",
+      "notAllowed": "Herrega sirreessuu kan danda'u abbaa qabeenyaa ykn hoji-geggeessaa qofa.",
+      "notClosed": "Daawwannaan kun banaa dha. Fuula irra deebi'ii bani.",
+      "locked": "Amma wanti galmaa'uu danda'u hin jiru. Fuula maamilummaa ilaali.",
+      "generic": "Hin olkaa'amne. Quunnamtii ilaalii irra deebi'ii yaali."
+    },
+    "earlier": "Guyyoota darban irraa hin cufamne",
+    "earlierHint": "Herrega isaanii wajjin cufi ykn haqi.",
+    "earlierCount": "Daawwannaa {count}"
   }
 }

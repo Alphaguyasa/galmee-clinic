@@ -379,7 +379,11 @@
     "newestVisits": "The newest {count} visits",
     "paidOnPhone": "No network: {amount} is saved on this phone and will be recorded when the internet is back.",
     "payWaiting": "{amount} paid back is still waiting on this phone.",
-    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "balanceAhead": "Nothing owed. {amount} paid ahead.",
+    "lineBillFixed": "Bill corrected",
+    "lineBillBefore": "On credit, before the correction",
+    "backToCard": "Back to the card"
   },
   "income": {
     "title": "Income by service",
@@ -931,5 +935,33 @@
       "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
     },
     "none_known": "None known"
+  },
+  "billFix": {
+    "link": "Is this bill wrong?",
+    "title": "Correct this bill",
+    "explain": "The visit is opened again with its services. Add or take off what was wrong, then close it again with the right money, or cancel it. The first bill is kept with your reason.",
+    "why": "What was wrong?",
+    "reasons": {
+      "services": "A service was missing or too much",
+      "money": "Wrong amount or way of paying",
+      "patient": "Wrong patient",
+      "other": "Something else"
+    },
+    "yes": "Open the visit again",
+    "no": "Leave it",
+    "reopened": "This bill is being corrected",
+    "corrected": "This bill was corrected",
+    "before": "Before: {total}, paid {paid}",
+    "again": "Close the visit again. The bill counts on {date}, the day of the first one. If the patient pays more today, close it with what was paid then and record the rest as a payment.",
+    "errors": {
+      "reason": "Choose or write what was wrong.",
+      "notAllowed": "Only the owner or a manager can correct a bill.",
+      "notClosed": "This visit is already open. Reload the page.",
+      "locked": "Nothing can be written down now. See the subscription page.",
+      "generic": "Not saved. Check the connection and try again."
+    },
+    "earlier": "Still open from earlier days",
+    "earlierHint": "Close them with their bill, or cancel them.",
+    "earlierCount": "{count, plural, one {# visit} other {# visits}}"
   }
 }
