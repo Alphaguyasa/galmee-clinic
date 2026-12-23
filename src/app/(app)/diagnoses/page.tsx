@@ -29,7 +29,7 @@ export default async function DiagnosesPage({ searchParams }: { searchParams: Pr
   const cell = "num px-1.5 py-2 text-right";
 
   return (
-    <div className="mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
+    <div className="letter-paper mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       <p className="hidden print:block">
         {tenant.name} · {monthName}

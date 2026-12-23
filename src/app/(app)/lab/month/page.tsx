@@ -31,7 +31,7 @@ export default async function LabMonthPage({ searchParams }: { searchParams: Pro
   const cell = "num px-1.5 py-2 text-right";
 
   return (
-    <div className="mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
+    <div className="letter-paper mx-auto grid w-full max-w-xl gap-5 *:min-w-0">
       <Link href="/lab" className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary print:hidden">
         <ArrowLeft className="size-4" aria-hidden />
         {t("back")}
