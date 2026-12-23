@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LAB_FLAGS } from "@/server/validation";
+import { steadily } from "@/lib/galmee/steady";
 
 type Row = { key: string; analyte: string; value: string; unit: string; reference_range: string; flag: string };
 
@@ -50,7 +51,7 @@ export function LabResultsForm({ orderId, testName }: { orderId: string; testNam
       className="grid gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        start(async () => {
+        start(steadily(async () => {
           setError(null);
           const results = rows.map((r) => ({
             analyte: r.analyte,
@@ -62,7 +63,7 @@ export function LabResultsForm({ orderId, testName }: { orderId: string; testNam
           const res = await saveLabResults({ orderId, results });
           if (res.ok) router.push("/lab");
           else setError(t(ERROR_KEYS[res.code] ?? "errorGeneric"));
-        });
+        }));
       }}
     >
       {rows.map((r, i) => (

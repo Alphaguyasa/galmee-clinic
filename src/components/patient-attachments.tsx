@@ -23,6 +23,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
 import type { AttachmentDTO } from "@/server/dal/attachments";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Shrinks a large photo on the phone (longest side 2000 px, JPEG) so uploads stay quick on a slow network. */
 async function shrinkPhoto(file: File): Promise<Blob> {
@@ -116,10 +117,10 @@ export function PatientAttachments({
                     className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-band"
                     onClick={() => {
                       if (!window.confirm(t("removeConfirm", { title: a.title }))) return;
-                      start(async () => {
+                      start(steadily(async () => {
                         const r = await removeAttachment({ id: a.id, patientId });
                         if (!r.ok) fail(r.code);
-                      });
+                      }));
                     }}
                   >
                     <Trash2 className="size-4" aria-hidden />

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { addToQueue } from "@/actions/visits";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Puts a patient in today's queue. One client reference per button, so a double tap opens one visit. */
 export function QueueButton({ patientId, patientName }: { patientId: string; patientName: string }) {
@@ -22,11 +23,11 @@ export function QueueButton({ patientId, patientName }: { patientId: string; pat
         disabled={pending}
         aria-label={t("addFor", { name: patientName })}
         onClick={() =>
-          start(async () => {
+          start(steadily(async () => {
             setError(null);
             const result = await addToQueue({ patientId, clientRef });
             if (!result.ok && result.code !== "alreadyOpen") setError(t("addError"));
-          })
+          }))
         }
       >
         <Plus aria-hidden />

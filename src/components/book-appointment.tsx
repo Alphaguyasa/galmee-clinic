@@ -14,6 +14,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { EthDateFields } from "@/components/galmee/period-picker";
 import { isoToEth, shiftDay } from "@/lib/galmee/eth-calendar";
 import { fieldsToDay } from "@/lib/galmee/period-picker";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Reception books a patient in with a doctor; the database refuses a doctor's double booking. */
 export function BookAppointment({
@@ -73,7 +74,7 @@ export function BookAppointment({
           className="grid gap-4"
           onSubmit={(e) => {
             e.preventDefault();
-            start(async () => {
+            start(steadily(async () => {
               setError(null);
               const r = await book({ patientId, doctorId, day, time, minutes, note });
               if (r.ok) {
@@ -81,7 +82,7 @@ export function BookAppointment({
                 setNote("");
                 setOpen(false);
               } else setError(t(`errors.${r.code}` as "errors.generic"));
-            });
+            }));
           }}
         >
           <div className="grid gap-2">

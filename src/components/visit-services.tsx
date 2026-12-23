@@ -7,6 +7,7 @@ import { addLine, removeLine } from "@/actions/visits";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { steadily } from "@/lib/galmee/steady";
 
 type Option = { id: string; name: string; priceText: string };
 type Line = { id: string; serviceName: string; qty: number; totalText: string };
@@ -51,11 +52,11 @@ export function VisitServices({
                     disabled={pending}
                     aria-label={t("removeLine", { name: l.serviceName })}
                     onClick={() =>
-                      start(async () => {
+                      start(steadily(async () => {
                         setError(null);
                         const r = await removeLine({ visitId, lineId: l.id });
                         if (!r.ok) fail(r.code);
-                      })
+                      }))
                     }
                   >
                     <Undo2 aria-hidden />
@@ -84,14 +85,14 @@ export function VisitServices({
           onSubmit={(e) => {
             e.preventDefault();
             if (!serviceId) return;
-            start(async () => {
+            start(steadily(async () => {
               setError(null);
               const r = await addLine({ visitId, serviceId, clientRef });
               if (r.ok) {
                 setServiceId("");
                 setClientRef(crypto.randomUUID());
               } else fail(r.code);
-            });
+            }));
           }}
         >
           <Label htmlFor="service">{t("addService")}</Label>

@@ -6,6 +6,7 @@ import { saveNotes } from "@/actions/visit-notes";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { steadily } from "@/lib/galmee/steady";
 
 export type NoteFields = { complaint: string; findings: string; diagnosis: string; treatment: string };
 
@@ -50,7 +51,7 @@ export function VisitNotesForm({
       className="grid gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        start(async () => {
+        start(steadily(async () => {
           setError(null);
           const res = await saveNotes({ visitId, ...values });
           if (res.ok) {
@@ -59,7 +60,7 @@ export function VisitNotesForm({
           } else {
             setError(t(ERROR_KEYS[res.code] ?? "notesErrorGeneric"));
           }
-        });
+        }));
       }}
     >
       {FIELDS.map(({ key, max, rows }) => (

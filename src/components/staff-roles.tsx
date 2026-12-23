@@ -3,6 +3,7 @@
 import { useOptimistic, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toggleClinicalRole } from "@/actions/staff";
+import { steadily } from "@/lib/galmee/steady";
 
 const ROLES = ["doctor", "lab", "reception"] as const;
 type Role = (typeof ROLES)[number];
@@ -42,12 +43,12 @@ export function StaffRoleToggles({
               disabled={!canEdit || pending}
               onChange={(e) => {
                 const on = e.target.checked;
-                start(async () => {
+                start(steadily(async () => {
                   setError(null);
                   setOptimistic({ role, on });
                   const r = await toggleClinicalRole({ userId, role, on });
                   if (!r.ok) setError(t(r.code === "notAllowed" ? "errorNotAllowed" : "errorGeneric"));
-                });
+                }));
               }}
             />
             {t(`roles.${role}`)}

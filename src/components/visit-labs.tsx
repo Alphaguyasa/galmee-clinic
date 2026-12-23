@@ -8,6 +8,7 @@ import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { steadily } from "@/lib/galmee/steady";
 
 type Option = { id: string; name: string; priceText: string };
 type Order = { id: string; testName: string; note: string | null; status: "requested" | "completed" | "cancelled" };
@@ -76,7 +77,7 @@ export function VisitLabs({
             onSubmit={(e) => {
               e.preventDefault();
               if (!serviceId) return;
-              start(async () => {
+              start(steadily(async () => {
                 setError(null);
                 const r = await requestLabTest({ visitId, serviceId, note, clientRef });
                 if (r.ok) {
@@ -84,7 +85,7 @@ export function VisitLabs({
                   setNote("");
                   setClientRef(crypto.randomUUID());
                 } else setError(t(ERROR_KEYS[r.code] ?? "errorGeneric"));
-              });
+              }));
             }}
           >
             <div className="grid gap-2">

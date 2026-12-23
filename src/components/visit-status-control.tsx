@@ -7,6 +7,7 @@ import { moveVisit } from "@/actions/visits";
 import { Button } from "@/components/ui/button";
 import type { MovableStatus, VisitStatus } from "@/lib/visit-status";
 import { cn } from "@/lib/utils";
+import { steadily } from "@/lib/galmee/steady";
 
 const STEPS = [
   { status: "waiting", icon: Clock },
@@ -23,12 +24,12 @@ export function VisitStatusControl({ visitId, status }: { visitId: string; statu
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   const move = (next: MovableStatus) =>
-    start(async () => {
+    start(steadily(async () => {
       setError(null);
       const result = await moveVisit({ visitId, status: next });
       if (!result.ok) setError(t(result.code === "notAllowed" ? "errorNotAllowed" : result.code === "closed" ? "errorClosed" : "errorGeneric"));
       setConfirmCancel(false);
-    });
+    }));
 
   return (
     <div className="grid gap-3">

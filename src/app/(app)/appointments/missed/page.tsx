@@ -63,8 +63,9 @@ export default async function MissedAppointmentsPage({ searchParams }: { searchP
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {r.phone ? (
-                    <a href={`tel:${r.phone}`} className={cn(buttonVariants({ size: "lg" }), "num")} aria-label={t("call", { name: r.fullName })}>
+                    <a href={`tel:${r.phone}`} className={cn(buttonVariants({ size: "lg" }), "num")}>
                       <Phone aria-hidden />
+                      <span className="sr-only">{t("call", { name: r.fullName })}</span>
                       {r.phone}
                     </a>
                   ) : (

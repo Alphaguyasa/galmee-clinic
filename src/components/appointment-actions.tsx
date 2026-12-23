@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { moveAppointment } from "@/actions/appointments";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Check in (puts the patient in today's queue), mark a no-show, or cancel (second tap confirms). */
 export function AppointmentActions({ bookingId, canCheckIn, canNoShow }: { bookingId: string; canCheckIn: boolean; canNoShow: boolean }) {
@@ -15,7 +16,7 @@ export function AppointmentActions({ bookingId, canCheckIn, canNoShow }: { booki
   const [error, setError] = useState<string | null>(null);
 
   const run = (status: "checked_in" | "cancelled" | "no_show") =>
-    start(async () => {
+    start(steadily(async () => {
       setError(null);
       const r = await moveAppointment({ bookingId, status });
       if (!r.ok) {
@@ -24,7 +25,7 @@ export function AppointmentActions({ bookingId, canCheckIn, canNoShow }: { booki
       }
       if (status === "checked_in" && r.visitId) router.push(`/visits/${r.visitId}`);
       else router.refresh();
-    });
+    }));
 
   return (
     <div className="grid gap-2">

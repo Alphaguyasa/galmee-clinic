@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { MessageSquareText } from "lucide-react";
 import { sendReminders } from "@/actions/appointments";
 import { Button } from "@/components/ui/button";
+import { steadily } from "@/lib/galmee/steady";
 
 /** One press texts every booked patient of the day who has a phone and has not been texted yet. */
 export function SendReminders({ day, waiting }: { day: string; waiting: number }) {
@@ -25,7 +26,7 @@ export function SendReminders({ day, waiting }: { day: string; waiting: number }
           className="h-11 w-full"
           disabled={pending}
           onClick={() =>
-            start(async () => {
+            start(steadily(async () => {
               const r = await sendReminders(day);
               setFailed(!r.ok);
               setMessage(
@@ -34,7 +35,7 @@ export function SendReminders({ day, waiting }: { day: string; waiting: number }
                   : t(r.code === "notAllowed" ? "notAllowed" : "error"),
               );
               if (r.ok) router.refresh();
-            })
+            }))
           }
         >
           <MessageSquareText aria-hidden />
