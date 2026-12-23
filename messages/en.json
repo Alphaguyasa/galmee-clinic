@@ -248,7 +248,8 @@
     "doctor": "Doctor",
     "doctorNone": "Not chosen",
     "doctorFormer": "Former doctor",
-    "doctorNotAllowed": "Only the owner or a manager can change the doctor of a billed visit."
+    "doctorNotAllowed": "Only the owner or a manager can change the doctor of a billed visit.",
+    "usual": "What I write often"
   },
   "services": {
     "title": "Services and prices",

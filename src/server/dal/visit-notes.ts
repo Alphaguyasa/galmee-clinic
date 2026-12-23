@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { usualLines } from "@/lib/phrases";
 import { getSession } from "./session";
 
 export type VisitNotesDTO = {
@@ -30,6 +31,23 @@ export async function getVisitNotes(visitId: string): Promise<VisitNotesDTO | nu
     treatment: data.treatment,
     updatedAt: data.updated_at,
   };
+}
+
+export type UsualLines = { diagnosis: string[]; treatment: string[] };
+
+/** What this doctor writes often, from their own newest 300 notes. Empty when they cannot be read: it is only a help. */
+export async function getUsualLines(): Promise<UsualLines> {
+  const { userId } = await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cl_visit_notes")
+    .select("diagnosis, treatment")
+    .eq("author_id", userId)
+    .order("updated_at", { ascending: false })
+    .order("visit_id")
+    .limit(300);
+  if (error) return { diagnosis: [], treatment: [] };
+  return { diagnosis: usualLines(data.map((n) => n.diagnosis)), treatment: usualLines(data.map((n) => n.treatment)) };
 }
 
 export type SaveNotesResult =

@@ -20,7 +20,7 @@ import { VisitVitals, type VitalsRow } from "@/components/visit-vitals";
 import { listAlerts, listVitals, type VitalsDTO } from "@/server/dal/care";
 import { listDoctors } from "@/server/dal/appointments";
 import { VisitNotesForm } from "@/components/visit-notes-form";
-import { getVisitNotes } from "@/server/dal/visit-notes";
+import { getUsualLines, getVisitNotes } from "@/server/dal/visit-notes";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getVisitLabOrders } from "@/server/dal/labs";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -56,7 +56,7 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
   const showNotes = isDoctor && visit.status !== "cancelled";
-  const notes = showNotes ? await getVisitNotes(visit.id) : null;
+  const [notes, usual] = showNotes ? await Promise.all([getVisitNotes(visit.id), getUsualLines()]) : [null, undefined];
   const notesSavedLabel = notes
     ? t("notesSavedAt", {
         when: `${formatEthiopianDate(notes.updatedAt, locale)} ${new Intl.DateTimeFormat("en-GB", {
@@ -172,6 +172,7 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
               treatment: notes?.treatment ?? "",
             }}
             savedLabel={notesSavedLabel}
+            usual={usual}
           />
           <Link href={`/visits/${visit.id}/prescription`} prefetch={false} className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
             <Pill className="size-4" aria-hidden />

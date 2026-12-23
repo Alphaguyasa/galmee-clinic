@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { saveNotes } from "@/actions/visit-notes";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { addLine } from "@/lib/phrases";
 import { Textarea } from "@/components/ui/textarea";
 import { steadily } from "@/lib/galmee/steady";
 
@@ -32,10 +33,13 @@ export function VisitNotesForm({
   visitId,
   initial,
   savedLabel,
+  usual = { diagnosis: [], treatment: [] },
 }: {
   visitId: string;
   initial: NoteFields;
   savedLabel: string | null;
+  /** Lines this doctor writes often. */
+  usual?: { diagnosis: string[]; treatment: string[] };
 }) {
   const t = useTranslations("visit");
   const uid = useId();
@@ -45,6 +49,14 @@ export function VisitNotesForm({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const dirty = FIELDS.some(({ key }) => values[key] !== saved[key]);
+
+  // Closing the page with unsaved notes asks first.
+  useEffect(() => {
+    if (!dirty) return;
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [dirty]);
 
   return (
     <form
@@ -73,6 +85,18 @@ export function VisitNotesForm({
             maxLength={max}
             onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
           />
+          {(key === "diagnosis" || key === "treatment") && usual[key].length > 0 ? (
+            <details className="rounded-md border">
+              <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-medium">{t("usual")}</summary>
+              <div className="flex flex-wrap gap-2 border-t p-3">
+                {usual[key].map((line) => (
+                  <Button key={line} type="button" variant="outline" className="h-auto min-h-11 justify-start text-left text-sm font-normal whitespace-normal" onClick={() => setValues((v) => ({ ...v, [key]: addLine(v[key], line).slice(0, max) }))}>
+                    {line}
+                  </Button>
+                ))}
+              </div>
+            </details>
+          ) : null}
         </div>
       ))}
 

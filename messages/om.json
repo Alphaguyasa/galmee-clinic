@@ -248,7 +248,8 @@
     "doctor": "Doktara",
     "doctorNone": "Hin filatamne",
     "doctorFormer": "Doktara duraanii",
-    "doctorNotAllowed": "Doktara daawwannaa herregni isaa cufamee kan jijjiiruu danda'u abbaa qabeenyaa yookaan hoggantaa qofa."
+    "doctorNotAllowed": "Doktara daawwannaa herregni isaa cufamee kan jijjiiruu danda'u abbaa qabeenyaa yookaan hoggantaa qofa.",
+    "usual": "Kan yeroo baay'ee barreessu"
   },
   "services": {
     "title": "Tajaajilaafi gatii",

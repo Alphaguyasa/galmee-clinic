@@ -145,4 +145,6 @@
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the visits in the queue (a patient card is never fetched twice: every opening is written down), even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] A broken connection never throws away the doctor's notes or any other form: what was typed stays, and the screen says whether it was sent
+- [x] Lines a doctor writes often (own diagnoses and treatments) are one tap away under the notes; leaving with unsaved notes asks first
 - [ ] The doctor of a visit: the one who writes the first notes, or chosen by reception; so walk-in visits count for a doctor too (with one doctor in the clinic it is filled in already; the choice switches on by itself with its functions in the database)
