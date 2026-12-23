@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HEIGHT, signed, vitalTrends, WIDTH } from "./vital-trend";
+import { HEIGHT, labTrends, signed, vitalTrends, WIDTH } from "./vital-trend";
 
 const at = (day: number, values: Parameters<typeof vitalTrends>[0][number]["values"]) => ({ at: `2026-12-${String(day).padStart(2, "0")}T08:00:00Z`, values });
 
@@ -32,5 +32,20 @@ describe("measurements over time", () => {
   });
   it("says a change with its sign", () => {
     expect([signed(1.5), signed(-2), signed(0)]).toEqual(["+1.5", "−2", "±0"]);
+  });
+});
+
+describe("lab values over time", () => {
+  const lab = (day: number, analyte: string, value: string, unit: string | null = "g/dL") => ({ at: `2026-12-${String(day).padStart(2, "0")}T08:00:00Z`, analyte, value, unit });
+  it("puts the same item together however it was typed, newest item first", () => {
+    const t = labTrends([lab(9, "Haemoglobin", "10.8"), lab(1, " haemoglobin", "9.5", "g/dl "), lab(2, "Platelets", "150,000", "/uL"), lab(12, "Platelets", "210,000", "/uL")]);
+    expect(t.map((x) => [x.name, x.now, x.change, x.low, x.high])).toEqual([["Platelets", "210000", 60000, 150000, 210000], ["Haemoglobin", "10.8", 1.3, 9.5, 10.8]]);
+  });
+  it("leaves out words, single results and other units", () => {
+    expect(labTrends([lab(1, "Plasmodium", "Not seen"), lab(2, "Plasmodium", "Seen"), lab(1, "Glucose", "95", "mg/dL"), lab(5, "Glucose", "5.3", "mmol/L"), lab(3, "ESR", ">100"), lab(4, "ESR", "20")])).toEqual([]);
+  });
+  it("draws two equal values as a flat line, also at zero", () => {
+    const [z] = labTrends([lab(1, "Protein", "0"), lab(4, "Protein", "0")]);
+    expect(z.lines[0].points.map((p) => p.y)).toEqual([HEIGHT / 2, HEIGHT / 2]);
   });
 });

@@ -21,7 +21,7 @@ import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/ser
 import { PayBalance } from "@/components/pay-balance";
 import { PatientAttachments } from "@/components/patient-attachments";
 import { PatientAlerts } from "@/components/patient-alerts";
-import { VitalTrends } from "@/components/vital-trends";
+import { LabTrends, VitalTrends } from "@/components/vital-trends";
 import { vitalLines } from "@/lib/vitals";
 import { listAlerts, listVitals } from "@/server/dal/care";
 import { listAttachments } from "@/server/dal/attachments";
@@ -301,6 +301,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
           <h2 id="labs" className="text-lg font-bold">
             {t("labs")}
           </h2>
+          <LabTrends readings={labs.flatMap((o) => o.results.map((r) => ({ at: o.requestedAt, analyte: r.analyte, value: r.value, unit: r.unit })))} locale={locale} />
           {labs.length === 0 ? (
             <EmptyState icon={FlaskConical} message={t("noLabs")} />
           ) : (
