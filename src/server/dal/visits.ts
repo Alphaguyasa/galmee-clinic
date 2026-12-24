@@ -163,6 +163,7 @@ export async function openVisit(input: { patientId: string; clientRef: string })
     const msg = error?.message ?? "";
     return { ok: false, code: msg.includes("visit_already_open") ? "alreadyOpen" : msg.includes("patient_not_found") ? "notFound" : "generic" };
   }
+  // read-ok: without the number the answer is "try again".
   const { data: row } = await supabase.from("cl_visits").select("queue_no").eq("id", id).maybeSingle();
   return row ? { ok: true, queueNo: row.queue_no } : { ok: false, code: "generic" };
 }

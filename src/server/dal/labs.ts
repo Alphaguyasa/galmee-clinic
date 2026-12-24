@@ -184,7 +184,8 @@ export type LabReportDTO = {
 export async function getLabReport(orderId: string): Promise<LabReportDTO | null> {
   await getSession();
   const supabase = await createClient();
-  const { data: order } = await supabase.from("cl_lab_orders").select("visit_id").eq("id", orderId).maybeSingle();
+  const { data: order, error: orderError } = await supabase.from("cl_lab_orders").select("visit_id").eq("id", orderId).maybeSingle();
+  if (orderError) throw new Error("lab_report_failed");
   if (!order) return null;
   const { data, error } = await supabase
     .from("cl_lab_orders")

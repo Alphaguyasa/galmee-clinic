@@ -28,6 +28,7 @@ export async function getCashDay(day: string): Promise<CashDayDTO> {
   }, 20_000);
   // A total with payments missing would be a wrong number shown as a right one.
   if (capped) throw new Error("cash_day_too_many_payments");
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
     cash: cashDay(rows.filter((p) => !TAKEN_BACK.has(p.ref_table ?? "")).map((p) => ({ userId: p.user_id, amount: Number(p.amount), method: p.method, current: p.ref_table === "cl_visits" }))),
@@ -54,6 +55,7 @@ export async function listPayments(first: string, after: string): Promise<BookPa
     50_000,
   );
   if (capped) throw new Error("month_book_too_many_payments");
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   const names = new Map((people ?? []).map((p) => [p.user_id, p.full_name]));
   return rows

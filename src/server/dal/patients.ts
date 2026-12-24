@@ -87,6 +87,7 @@ export async function registerPatient(input: PatientInput): Promise<RegisterResu
     p_client_ref: input.clientRef,
   });
   if (error || !id) return { ok: false };
+  // read-ok: without the card number the answer is "try again", and the same reference finds the same card.
   const { data: row } = await supabase.from("cl_patients").select("card_no").eq("id", id).maybeSingle();
   if (!row) return { ok: false };
   return { ok: true, id, cardNo: row.card_no };

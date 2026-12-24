@@ -33,6 +33,7 @@ export async function listAttachments(patientId: string): Promise<{ enabled: boo
   const signed = data.length
     ? await supabase.storage.from(ATTACHMENT_BUCKET).createSignedUrls(data.map((r) => r.storage_path), 600)
     : { data: [], error: null };
+  // read-ok: a file without a link is listed and says it cannot be opened now.
   const urls = new Map((signed.data ?? []).filter((s) => s.signedUrl && s.path).map((s) => [s.path!, s.signedUrl]));
   return {
     enabled: true,

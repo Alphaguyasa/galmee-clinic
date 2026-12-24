@@ -187,7 +187,8 @@ export async function recordPatientRepayment(input: {
 }): Promise<RepaymentResult> {
   await getSession();
   const supabase = await createClient();
-  const { data: p } = await supabase.from("cl_patients").select("customer_id").eq("id", input.patientId).maybeSingle();
+  const { data: p, error: patientError } = await supabase.from("cl_patients").select("customer_id").eq("id", input.patientId).maybeSingle();
+  if (patientError) return { ok: false, code: "generic" };
   if (!p) return { ok: false, code: "notFound" };
   const owed = await customerBalance(p.customer_id);
   if (owed <= 0) return { ok: false, code: "nothingOwed" };
