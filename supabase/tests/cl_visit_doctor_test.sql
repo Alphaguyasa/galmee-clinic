@@ -1,0 +1,45 @@
+-- cl_visit_doctor test. Run AFTER the migration (or in one rolled-back block with it); it RAISES so everything rolls back.
+do $t$
+declare uo uuid := gen_random_uuid(); d1 uuid := gen_random_uuid(); d2 uuid := gen_random_uuid(); ur uuid := gen_random_uuid(); ul uuid := gen_random_uuid(); ux uuid := gen_random_uuid(); ta uuid; tb uuid; p uuid; q uuid; v uuid; w uuid; c uuid; r text := ''; msg text;
+begin
+  insert into auth.users(id, aud, role, email) select u, 'authenticated', 'authenticated', u || '@test.invalid' from unnest(array[uo, d1, d2, ur, ul, ux]) u;
+  insert into public.tenants(name, vertical) values ('DOC A','clinic') returning id into ta;
+  insert into public.tenants(name, vertical) values ('DOC B','clinic') returning id into tb;
+  insert into public.profiles(user_id, tenant_id, full_name, role) values (uo, ta, 'Owner','owner'), (d1, ta, 'Dr One','staff'), (d2, ta, 'Dr Two','staff'), (ur, ta, 'Reception','staff'), (ul, ta, 'Lab','staff'), (ux, tb, 'Other','owner');
+  insert into public.cl_staff_roles(tenant_id, user_id, clinical_role) values (ta, d1, 'doctor'), (ta, d2, 'doctor'), (ta, ur, 'reception'), (ta, ul, 'lab'), (tb, ux, 'doctor');
+  insert into public.customers(tenant_id, name) values (ta, 'Pat One') returning id into c;
+  insert into public.cl_patients(tenant_id, card_no, full_name, customer_id) values (ta, 1, 'Pat One', c) returning id into p;
+  insert into public.customers(tenant_id, name) values (ta, 'Pat Two') returning id into c;
+  insert into public.cl_patients(tenant_id, card_no, full_name, customer_id) values (ta, 2, 'Pat Two', c) returning id into q;
+  insert into public.cl_visits(tenant_id, patient_id, visit_date, queue_no) values (ta, p, current_date, 1) returning id into v;
+  insert into public.cl_visits(tenant_id, patient_id, visit_date, queue_no) values (ta, q, current_date, 2) returning id into w;
+  perform set_config('role','authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', d1, 'role','authenticated')::text, true);
+  insert into public.cl_visit_notes(visit_id, complaint) values (v, 'cough');
+  r := r || 'first notes set the doctor=' || (select doctor_id = d1 from public.cl_visits where id = v) || ' (expect true); ';
+  perform set_config('request.jwt.claims', json_build_object('sub', ur, 'role','authenticated')::text, true);
+  perform public.cl_set_visit_doctor(v, d2); perform public.cl_set_visit_doctor(w, d2);
+  r := r || 'reception corrects it=' || (select doctor_id = d2 from public.cl_visits where id = v) || ' (expect true); ';
+  perform set_config('request.jwt.claims', json_build_object('sub', d1, 'role','authenticated')::text, true);
+  insert into public.cl_visit_notes(visit_id, complaint) values (w, 'fever');
+  r := r || 'notes of another doctor do not take it over=' || (select doctor_id = d2 from public.cl_visits where id = w) || ' (expect true); ';
+  begin perform public.cl_set_visit_doctor(v, ur); msg := 'ok'; exception when others then msg := sqlerrm; end; r := r || 'a receptionist as doctor=' || msg || ' (expect doctor_not_found); ';
+  begin perform public.cl_set_visit_doctor(v, ux); msg := 'ok'; exception when others then msg := sqlerrm; end; r := r || 'doctor of another clinic=' || msg || ' (expect doctor_not_found); ';
+  perform set_config('request.jwt.claims', json_build_object('sub', ul, 'role','authenticated')::text, true);
+  begin perform public.cl_set_visit_doctor(v, d1); msg := 'ok'; exception when others then msg := sqlerrm; end; r := r || 'lab=' || msg || ' (expect not_allowed); ';
+  perform set_config('request.jwt.claims', json_build_object('sub', ux, 'role','authenticated')::text, true);
+  begin perform public.cl_set_visit_doctor(v, null); msg := 'ok'; exception when others then msg := 'refused'; end; r := r || 'another clinic=' || msg || ' (expect refused); ';
+  perform set_config('role','postgres', true);
+  update public.cl_visits set status = 'done', closed_at = now() where id = v; update public.cl_visits set status = 'cancelled' where id = w;
+  perform set_config('role','authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', d1, 'role','authenticated')::text, true);
+  begin perform public.cl_set_visit_doctor(v, d1); msg := 'ok'; exception when others then msg := sqlerrm; end; r := r || 'doctor after the bill=' || msg || ' (expect not_allowed); ';
+  perform set_config('request.jwt.claims', json_build_object('sub', uo, 'role','authenticated')::text, true);
+  perform public.cl_set_visit_doctor(v, d1);
+  r := r || 'owner after the bill=' || (select doctor_id = d1 from public.cl_visits where id = v) || ' (expect true); ';
+  begin perform public.cl_set_visit_doctor(w, d1); msg := 'ok'; exception when others then msg := sqlerrm; end; r := r || 'cancelled visit=' || msg || ' (expect visit_closed); ';
+  perform set_config('role','anon', true);
+  begin perform public.cl_set_visit_doctor(v, d1); msg := 'ok'; exception when insufficient_privilege then msg := 'denied'; end; r := r || 'logged out=' || msg || ' (expect denied)';
+  perform set_config('role','postgres', true);
+  raise exception 'RESULTS: %', r;
+end $t$;
