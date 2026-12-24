@@ -283,7 +283,12 @@
     "editFor": "Change {name}",
     "save": "Save",
     "cancel": "Close",
-    "priceNote": "Bills already made keep their old price."
+    "priceNote": "Bills already made keep their old price.",
+    "wallTitle": "Prices for the wall",
+    "wallLanguage": "Language of the paper",
+    "wallPrint": "Print the prices",
+    "wallHeading": "Our prices",
+    "wallFrom": "Prices from {date}"
   },
   "lab": {
     "title": "Lab",
@@ -1037,5 +1042,17 @@
     "hint": "Open this on a tablet or television in the waiting room. It shows only numbers and rings when a new one is called.",
     "offline": "No internet: the number may be old",
     "close": "Back to the queue"
+  },
+  "longTerm": {
+    "title": "Long-term patients",
+    "back": "Back to the queue",
+    "intro": "Patients with a long-term illness on the card who have not been here for a while and have no appointment. Only doctors see this list.",
+    "range": "Not here for",
+    "months": "{count, plural, one {# month} other {# months}}",
+    "count": "{away} of {all} patients",
+    "nobody": "No card has a long-term illness written on it yet.",
+    "none": "Everybody was here in this time or has an appointment.",
+    "last": "last here on {date}",
+    "never": "no visit yet"
   }
 }

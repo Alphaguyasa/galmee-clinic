@@ -283,7 +283,12 @@
     "editFor": "{name} jijjiiri",
     "save": "Olkaa'i",
     "cancel": "Cufi",
-    "priceNote": "Kaffaltiin duraan hojjetame gatii duraaniin tura."
+    "priceNote": "Kaffaltiin duraan hojjetame gatii duraaniin tura.",
+    "wallTitle": "Gatii keenyan irratti maxxanfamu",
+    "wallLanguage": "Afaan waraqichaa",
+    "wallPrint": "Gatii maxxansi",
+    "wallHeading": "Gatii tajaajilaa",
+    "wallFrom": "Gatii {date} irraa eegalee"
   },
   "lab": {
     "title": "Laabraatoorii",
@@ -1037,5 +1042,17 @@
     "hint": "Kana taableetii ykn televizhinii kutaa eegumsaa irratti bani. Lakkoofsa qofa agarsiisa; lakkoofsi haaraan yommuu waamamu ni bilbila.",
     "offline": "Interneetiin hin jiru: lakkoofsi kan duraa ta'uu danda'a",
     "close": "Gara tarreetti deebi'i"
+  },
+  "longTerm": {
+    "title": "Dhukkubsattoota yeroo dheeraa",
+    "back": "Gara hiriiraatti deebi'i",
+    "intro": "Dhukkubsattoota kaardii irraa dhukkuba yeroo dheeraa qaban, yeroo murtaa'eef hin dhufnee fi beellama hin qabne. Tarree kana doktora qofatu arga.",
+    "range": "Kan hin dhufne",
+    "months": "Ji'a {count}",
+    "count": "Dhukkubsattoota {all} keessaa {away}",
+    "nobody": "Hanga ammaatti kaardiin dhukkubni yeroo dheeraa irratti barreeffame hin jiru.",
+    "none": "Hundi yeroo kana keessa dhufaniiru ykn beellama qabu.",
+    "last": "kan dhuman dhufan {date}",
+    "never": "hanga ammaatti hin dhufne"
   }
 }

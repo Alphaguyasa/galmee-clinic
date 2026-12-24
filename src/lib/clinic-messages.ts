@@ -15,6 +15,8 @@ type Words = {
   change: string;
   missed: (clinic: string, day: string) => string;
   again: string;
+  /** Says nothing of the illness: somebody else may read it. */
+  check: (clinic: string) => string;
   owed: (clinic: string, amount: string) => string;
   paid: string;
   received: (clinic: string, amount: string, day: string) => string;
@@ -29,6 +31,7 @@ const WORDS: Record<EthLang, Words> = {
     change: "መምጣት ካልቻሉ እባክዎ ያሳውቁን።",
     missed: (c, d) => `${c}፦ በ${d} ቀጠሮዎ አልመጡም።`,
     again: "አዲስ ቀጠሮ ለመያዝ ይደውሉልን ወይም ይምጡ።",
+    check: (c) => `${c}፦ ከመጨረሻው ጉብኝትዎ ጊዜ አልፏል።`,
     owed: (c, a) => `${c}፦ ያልተከፈለ ቀሪ ${a} ብር።`,
     paid: "ከፍለው ከሆነ ይቅርታ፤ እናመሰግናለን።",
     received: (c, a, d) => `${c}፦ ${a} ብር ተቀብለናል፣ ${d}።`,
@@ -41,6 +44,7 @@ const WORDS: Record<EthLang, Words> = {
     change: "Dhufuu yoo hin dandeenye maaloo nu beeksisaa.",
     missed: (c, d) => `${c}: beellama keessan ${d} hin dhufne.`,
     again: "Beellama haaraa qabachuuf nuuf bilbilaa ykn kottaa.",
+    check: (c) => `${c}: erga dhuftanii yeroon darbeera.`,
     owed: (c, a) => `${c}: kan hin kaffalamne birrii ${a}.`,
     paid: "Yoo kaffaltanii jiraattan dhiifama; galatoomaa.",
     received: (c, a, d) => `${c}: birrii ${a} fudhanneerra, ${d}.`,
@@ -53,6 +57,7 @@ const WORDS: Record<EthLang, Words> = {
     change: "If you cannot come, please tell us.",
     missed: (c, d) => `${c}: you did not come to your appointment on ${d}.`,
     again: "Call us or come by for a new one.",
+    check: (c) => `${c}: it has been a while since your last visit.`,
     owed: (c, a) => `${c}: still to pay ${a} birr.`,
     paid: "If you have paid, sorry, and thank you.",
     received: (c, a, d) => `${c}: we received ${a} birr on ${d}.`,
@@ -100,6 +105,12 @@ export function owedMessages(clinic: string, lang: EthLang, today: string, rows:
       phone: r.phone,
       text: [w.owed(short(clinic), shareAmount(r.balance)), w.card(r.cardNo), w.paid].join(" "),
     }));
+}
+
+/** To a patient the doctor would like to see again. */
+export function checkText(clinic: string, lang: EthLang, cardNo: number): string {
+  const w = WORDS[lang];
+  return [w.check(short(clinic)), w.card(cardNo), lang === "en" ? "Call us or come by for an appointment." : w.again].join(" ");
 }
 
 /** A paid bill as text: the sum and the day, not what it was for. */

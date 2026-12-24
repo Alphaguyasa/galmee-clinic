@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appointmentMessages, MESSAGE_LANGS, missedMessages, owedMessages, paidText } from "./clinic-messages";
+import { appointmentMessages, checkText, MESSAGE_LANGS, missedMessages, owedMessages, paidText } from "./clinic-messages";
 
 const row = { id: "b1", day: "2026-12-24", clock: "08:30", cardNo: 1002, fullName: "Dawit Haile", phone: "0911200002" };
 const owing = { patientId: "p1", cardNo: 1002, fullName: "Dawit Haile", phone: null, balance: 1250.5 };
@@ -15,11 +15,15 @@ describe("messages to patients", () => {
   it("never carries the patient's name: the phone may be shared", () => {
     for (const lang of MESSAGE_LANGS) {
       const texts = [...appointmentMessages("Selam", lang, [row]), ...missedMessages("Selam", lang, [row]), ...owedMessages("Selam", lang, "2026-12-23", [owing])].map((m) => m.text);
-      for (const text of [...texts, paidText("Selam", lang, row.day, { cardNo: 1002, paid: 1, left: 0 })]) {
+      for (const text of [...texts, checkText("Selam", lang, 1002), paidText("Selam", lang, row.day, { cardNo: 1002, paid: 1, left: 0 })]) {
         expect(text).not.toMatch(/Dawit|Haile/);
         expect(text).toContain("1002");
       }
     }
+  });
+
+  it("asks to come again without a word about the illness", () => {
+    expect(checkText("Selam Clinic", "en", 1002)).toBe("Selam Clinic: it has been a while since your last visit. Card no. 1002. Call us or come by for an appointment.");
   });
 
   it("a moved appointment starts unsent", () => {

@@ -1,10 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ListChecks } from "lucide-react";
+import Link from "next/link";
+import { FileText, ListChecks, Printer } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListSheet } from "@/components/galmee/list-row";
 import { ServiceActions } from "@/components/service-actions";
 import { ServiceForm } from "@/components/service-form";
 import { defaultLocale, isLocale } from "@/i18n/config";
+import { buttonVariants } from "@/components/ui/button";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listServices } from "@/server/dal/services";
@@ -28,6 +31,18 @@ export default async function ServicesPage() {
           <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("intro")}</p>
         </div>
+        {services.some((s) => s.active && s.price > 0) ? (
+          <div className="flex flex-wrap gap-2">
+            <Link href="/services/list" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+              <Printer aria-hidden />
+              {t("wallTitle")}
+            </Link>
+            <Link href="/services/proforma" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+              <FileText aria-hidden />
+              {proformaStrings(locale).title}
+            </Link>
+          </div>
+        ) : null}
         {services.length === 0 ? (
           <EmptyState icon={ListChecks} message={canEdit ? t("empty") : t("emptyStaff")} />
         ) : (

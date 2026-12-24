@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, HandCoins, ListChecks, MonitorUp, Receipt, MessageSquareText, Search, Stethoscope, Wallet } from "lucide-react";
+import { ClipboardList, Download, HandCoins, ListChecks, MonitorUp, Receipt, MessageSquareText, Search, Stethoscope, Wallet, HeartPulse } from "lucide-react";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { CardNoTab } from "@/components/card-no-tab";
 import { QueueCall } from "@/components/queue-call";
@@ -22,7 +22,7 @@ const COUNTED = ["waiting", "with_doctor", "lab", "done"] as const;
 
 /** Reception's home: today's bench of patients, in the order they arrived. */
 export default async function QueuePage() {
-  const [session, queue, earlier, tFix, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, tDiagnoses, tRoom, locale] = await Promise.all([
+  const [session, queue, earlier, tFix, roles, t, tStatus, tIncome, tOwed, tNav, tExport, tCash, tDiagnoses, tLong, tRoom, locale] = await Promise.all([
     getSession(),
     getTodayQueue(),
     canRunQueue().then((yes) => (yes ? getEarlierOpenVisits() : [])),
@@ -35,7 +35,7 @@ export default async function QueuePage() {
     getTranslations("nav"),
     getTranslations("export"),
     getTranslations("cashDay"),
-    getTranslations("diagnoses"),
+    getTranslations("diagnoses"), getTranslations("longTerm"),
     getTranslations("waitingRoom"),
     getLocale(),
   ]);
@@ -115,10 +115,16 @@ export default async function QueuePage() {
       )}
 
       {roles.has("doctor") ? (
-        <Link href="/diagnoses" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
-          <Stethoscope aria-hidden />
-          {tDiagnoses("link")}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/diagnoses" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+            <Stethoscope aria-hidden />
+            {tDiagnoses("link")}
+          </Link>
+          <Link href="/long-term" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+            <HeartPulse aria-hidden />
+            {tLong("title")}
+          </Link>
+        </div>
       ) : null}
 
       {earlier.length > 0 ? (
