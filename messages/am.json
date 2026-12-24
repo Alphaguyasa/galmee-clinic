@@ -898,26 +898,8 @@
   "cashDay": {
     "link": "የቀኑ ገንዘብ",
     "linkMine": "የዛሬ ገንዘቤ",
-    "title": "የቀኑ ገንዘብ",
-    "titleMine": "የተቀበልኩት ገንዘብ",
     "backHome": "የዛሬ ወረፋ",
-    "drawer": "በመሳቢያው ውስጥ መኖር ያለበት ጥሬ ገንዘብ",
-    "allMoney": "በጠቅላላ የገባ ገንዘብ፦ {amount} · {count} ክፍያ",
-    "byMethod": "በክፍያ ዘዴ",
-    "byPerson": "በተቀባይ ሰው",
-    "method": "ዘዴ",
-    "otherMethod": "ሌላ",
-    "forVisits": "ጉብኝት",
-    "oldBalances": "የቆየ ዱቤ",
-    "total": "ድምር",
-    "person": "የተቀበለው",
-    "cashHeld": "ጥሬ ገንዘብ",
-    "noName": "አሁን እዚህ የለም",
-    "note": "እያንዳንዱ ክፍያ በተመዘገበበት ቀን ይቆጠራል፤ የቆየ ዱቤ የከፈሉ ታካሚዎችም ይካተታሉ።",
-    "empty": "በዚህ ቀን የገባ ገንዘብ የለም።",
-    "print": "ለመዝጊያ አትም",
-    "handedBy": "ያስረከበው፣ ፊርማ",
-    "receivedBy": "የተረከበው፣ ፊርማ"
+    "forVisits": "ጉብኝት"
   },
   "care": {
     "alertsTitle": "አለርጂ እና የቆየ ሕመም",

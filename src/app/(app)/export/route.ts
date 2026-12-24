@@ -1,7 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { clinicExportSheets } from "@/lib/clinic-export";
 import { parseGregorian } from "@/lib/ethiopian-date";
+import { cashMoveSheet } from "@/lib/galmee/cash-moves";
 import { buildXlsx } from "@/lib/xlsx";
+import { listCashMoves } from "@/server/dal/cash-moves";
+import { clinicToday } from "@/server/dal/visits";
 import { EXPORT_ROW_CAP, exportClinicData } from "@/server/dal/export";
 
 /** Every record of this clinic as one Excel workbook. Owner only (checked in the DAL). */
@@ -15,7 +18,8 @@ export async function GET() {
   }
 
   const now = new Date();
-  const file = buildXlsx(clinicExportSheets(result.data, (key, values) => t(key, values), now.toISOString(), EXPORT_ROW_CAP));
+  const sheets = clinicExportSheets(result.data, (key, values) => t(key, values), now.toISOString(), EXPORT_ROW_CAP);
+  const file = buildXlsx([...sheets, cashMoveSheet(await listCashMoves("2020-01-01", clinicToday()), await getLocale())]);
   const { year, month, day } = parseGregorian(now);
   const stamp = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 

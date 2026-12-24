@@ -1,13 +1,13 @@
 import "server-only";
 import { clinicClock, clinicDayOf } from "@/lib/appointments";
-import { cashDay, type CashDay } from "@/lib/cash-day";
+import { cashDay, type CashDay } from "@/lib/galmee/cash-day";
 import { shiftDay } from "@/lib/income";
 import type { BookPayment } from "@/lib/month-book";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
-export type CashDayDTO = CashDay & { names: Map<string, string>; /** Staff see only what they took in themselves. */ mineOnly: boolean };
+export type CashDayDTO = { cash: CashDay; names: Map<string, string>; /** Staff see only what they took in themselves: then their own name. */ mine: string | null };
 
 /** Payments of a bill that was corrected and repayments written down by mistake: that money never came in. */
 const TAKEN_BACK = new Set(["cl_bill_voids", "repayment_voids"]);
@@ -30,9 +30,9 @@ export async function getCashDay(day: string): Promise<CashDayDTO> {
   if (capped) throw new Error("cash_day_too_many_payments");
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
-    ...cashDay(rows.filter((p) => !TAKEN_BACK.has(p.ref_table ?? "")).map((p) => ({ userId: p.user_id, amount: Number(p.amount), method: p.method, atVisit: p.ref_table === "cl_visits" }))),
+    cash: cashDay(rows.filter((p) => !TAKEN_BACK.has(p.ref_table ?? "")).map((p) => ({ userId: p.user_id, amount: Number(p.amount), method: p.method, current: p.ref_table === "cl_visits" }))),
     names: new Map((people ?? []).map((p) => [p.user_id, p.full_name])),
-    mineOnly,
+    mine: mineOnly ? session.profile.fullName : null,
   };
 }
 

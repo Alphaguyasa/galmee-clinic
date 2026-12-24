@@ -898,26 +898,8 @@
   "cashDay": {
     "link": "Maallaqa guyyaa",
     "linkMine": "Maallaqa koo har'aa",
-    "title": "Maallaqa guyyaa",
-    "titleMine": "Maallaqa ani fuudhe",
     "backHome": "Tarree har'aa",
-    "drawer": "Maallaqa callaa sanduuqa keessa jiraachuu qabu",
-    "allMoney": "Waliigala maallaqa seenee: {amount} · kaffaltii {count}",
-    "byMethod": "Karaa kaffaltiitiin",
-    "byPerson": "Nama fuudheen",
-    "method": "Karaa",
-    "otherMethod": "Kan biraa",
-    "forVisits": "Daawwannaa",
-    "oldBalances": "Liqii duraa",
-    "total": "Ida'ama",
-    "person": "Kan fuudhe",
-    "cashHeld": "Callaa",
-    "noName": "Amma as hin jiru",
-    "note": "Kaffaltiin hundi guyyaa galmaa'etti lakkaa'ama; dhukkubsattoonni liqii duraa kaffalanis ni dabalamu.",
-    "empty": "Guyyaa kana maallaqni seene hin jiru.",
-    "print": "Cufiinsaaf maxxansi",
-    "handedBy": "Kan kenne, mallattoo",
-    "receivedBy": "Kan fuudhe, mallattoo"
+    "forVisits": "Daawwannaa"
   },
   "care": {
     "alertsTitle": "Alarjii fi dhukkuba dheeraa",
