@@ -202,11 +202,11 @@
   }
 }
 
-/* 58 or 80 mm thermal receipt: ReceiptPreview prints alone, everything else hides. */
+/* 58 or 80 mm thermal receipt: ReceiptPreview prints alone, edge to edge. Lists on A4 keep the margins of the browser. */
+@page receipt-roll {
+  margin: 0;
+}
 @media print {
-  @page {
-    margin: 0;
-  }
   body:has(.receipt-paper) > *:not(:has(.receipt-paper)) {
     display: none !important;
   }
@@ -222,6 +222,7 @@
     background: #fff !important;
   }
   .receipt-paper {
+    page: receipt-roll;
     margin: 0;
     border: 0;
     padding: 2mm;
