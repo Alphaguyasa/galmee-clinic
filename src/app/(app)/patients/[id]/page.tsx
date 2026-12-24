@@ -177,7 +177,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
             </thead>
             <tbody className="divide-y">
               {[...statement].reverse().map((l) => {
-                const mark = marks?.get(l.id);
+                const mark = marks.get(l.id);
                 const taken = mark?.kind === "voided" || mark?.kind === "correction";
                 const undone = taken || l.billUndone || l.billBefore;
                 const label = taken ? words[mark.kind] : l.billUndone ? t("lineBillFixed") : l.billBefore ? t("lineBillBefore") : l.type === "debt" ? t("lineDebt") : t("lineRepayment");
@@ -212,7 +212,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
                 business: session.tenant.name,
                 name: patient.fullName,
                 balance: Math.max(patient.balance, 0),
-                entries: statement.filter((l) => !l.billUndone && !l.billBefore && countsForCustomer(marks?.get(l.id))).map((l) => ({ at: l.at, kind: l.type === "debt" ? "debt" : "paid", amount: l.amount })),
+                entries: statement.filter((l) => !l.billUndone && !l.billBefore && countsForCustomer(marks.get(l.id))).map((l) => ({ at: l.at, kind: l.type === "debt" ? "debt" : "paid", amount: l.amount })),
               })}
             />
           </div>

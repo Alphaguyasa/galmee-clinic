@@ -1,16 +1,13 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AlertKind, PatientAlert, VitalValues } from "@/lib/vitals";
 import { VITAL_FIELDS } from "@/lib/vitals";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
 
-// Newer than the generated types; every answer is given its shape below.
-const untyped = async () => (await createClient()) as unknown as SupabaseClient;
 /** Allergies and long-term illness that stand now, allergies first. */
 export async function listAlerts(patientId: string): Promise<PatientAlert[]> {
   await getSession();
-  const { data, error } = await (await untyped())
+  const { data, error } = await (await createClient())
     .from("cl_patient_alerts")
     .select("id, kind, label, detail, added_at")
     .eq("patient_id", patientId)
@@ -28,7 +25,7 @@ export type VitalsDTO = { id: string; visitId: string; at: string; takenBy: stri
 /** The newest measurements of a patient the signed-in person may see. */
 export async function listVitals(patientId: string, limit = 20): Promise<VitalsDTO[]> {
   await getSession();
-  const { data, error } = await (await untyped())
+  const { data, error } = await (await createClient())
     .from("cl_vitals")
     .select(`id, visit_id, taken_at, taken_by, ${VITAL_FIELDS.join(", ")}`)
     .eq("patient_id", patientId)
@@ -58,17 +55,17 @@ function toResult(error: { message: string } | null): CareResult {
 
 export async function addAlert(input: { patientId: string; kind: AlertKind; label: string; detail: string }): Promise<CareResult> {
   await getSession();
-  return toResult((await (await untyped()).rpc("cl_add_alert", { p_patient: input.patientId, p_kind: input.kind, p_label: input.label, p_detail: input.detail })).error);
+  return toResult((await (await createClient()).rpc("cl_add_alert", { p_patient: input.patientId, p_kind: input.kind, p_label: input.label, p_detail: input.detail })).error);
 }
 export async function endAlert(id: string): Promise<CareResult> {
   await getSession();
-  return toResult((await (await untyped()).rpc("cl_end_alert", { p_id: id })).error);
+  return toResult((await (await createClient()).rpc("cl_end_alert", { p_id: id })).error);
 }
 export async function addVitals(input: { visitId: string; values: VitalValues; clientRef: string }): Promise<CareResult> {
   await getSession();
-  return toResult((await (await untyped()).rpc("cl_add_vitals", { p_visit: input.visitId, p_values: input.values, p_client_ref: input.clientRef })).error);
+  return toResult((await (await createClient()).rpc("cl_add_vitals", { p_visit: input.visitId, p_values: input.values, p_client_ref: input.clientRef })).error);
 }
 export async function strikeVitals(id: string): Promise<CareResult> {
   await getSession();
-  return toResult((await (await untyped()).rpc("cl_strike_vitals", { p_id: id })).error);
+  return toResult((await (await createClient()).rpc("cl_strike_vitals", { p_id: id })).error);
 }

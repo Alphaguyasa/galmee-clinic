@@ -1,6 +1,4 @@
 import "server-only";
-import { cache } from "react";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { getClinicalRoles } from "./clinical-roles";
 import { listDoctors } from "./appointments";
@@ -339,19 +337,10 @@ export async function getVisitPayments(visitId: string): Promise<VisitPaymentDTO
   return data.map((p) => ({ method: p.method, reference: p.reference, amount: Number(p.amount) }));
 }
 
-// Newer than the generated types; a database without it answers with an error and the choice is not shown.
-const untyped = async () => (await createClient()) as unknown as SupabaseClient;
-
-/** Whether the doctor of a visit can be chosen on this database. */
-export const canChooseDoctor = cache(async (): Promise<boolean> => {
-  await getSession();
-  const { data, error } = await (await untyped()).rpc("cl_visit_doctor_ready");
-  return !error && data === true;
-});
-
+/** `doctorId` null takes the doctor off again: the function accepts it, its generated type only cannot say so. */
 export async function setVisitDoctor(input: { visitId: string; doctorId: string | null }): Promise<SetStatusResult> {
   await getSession();
-  const { error } = await (await untyped()).rpc("cl_set_visit_doctor", { p_visit: input.visitId, p_doctor: input.doctorId });
+  const { error } = await (await createClient()).rpc("cl_set_visit_doctor", { p_visit: input.visitId, p_doctor: input.doctorId as string });
   if (!error) return { ok: true };
   return { ok: false, code: error.message.includes("visit_closed") ? "closed" : error.message.includes("not_allowed") ? "notAllowed" : "generic" };
 }

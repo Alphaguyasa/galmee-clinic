@@ -10,7 +10,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { voidStrings } from "@/lib/galmee/repayment-void";
 import { getPatientAccount } from "@/server/dal/patient-card";
-import { getRepayment, getStatementMarks } from "@/server/dal/repayment-voids";
+import { getRepayment } from "@/server/dal/repayment-voids";
 import { getSession } from "@/server/dal/session";
 import { clinicToday } from "@/server/dal/visits";
 
@@ -21,11 +21,11 @@ export default async function RepaymentPage({ params }: { params: Promise<{ id: 
   const { id, payment } = parsed.data;
   const patient = await getPatientAccount(id);
   if (!patient) notFound();
-  const [{ profile }, repayment, marks, t, tv, rawLocale] = await Promise.all([
-    getSession(), getRepayment(patient.customerId, payment), getStatementMarks(patient.customerId), getTranslations("card"), getTranslations("visit"), getLocale(),
+  const [{ profile }, repayment, t, tv, rawLocale] = await Promise.all([
+    getSession(), getRepayment(patient.customerId, payment), getTranslations("card"), getTranslations("visit"), getLocale(),
   ]);
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  if (!repayment || !marks) notFound();
+  if (!repayment) notFound();
   if (profile.role !== "owner" && profile.role !== "manager") redirect(`/patients/${id}`);
   const s = voidStrings(locale);
 
