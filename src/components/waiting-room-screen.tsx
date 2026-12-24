@@ -55,6 +55,7 @@ export function WaitingRoomScreen({ clinic, serving, next, waiting }: { clinic: 
   const audio = useRef<AudioContext | null>(null);
   const shown = useRef(serving);
   const [started, setStarted] = useState(false);
+  const [full, setFull] = useState(false);
   const online = useSyncExternalStore(watchNetwork, () => navigator.onLine, () => true);
 
   useEffect(() => {
@@ -93,9 +94,11 @@ export function WaitingRoomScreen({ clinic, serving, next, waiting }: { clinic: 
     };
   }, [started]);
 
+  // Where the screen cannot be filled (iPhone, or refused) the way back stays, or nobody could leave this page.
   // Leaving full screen brings the way back to the queue; until then a visitor's tap leads nowhere.
   useEffect(() => {
     const changed = () => {
+      setFull(Boolean(document.fullscreenElement));
       if (!document.fullscreenElement) setStarted(false);
     };
     document.addEventListener("fullscreenchange", changed);
@@ -119,7 +122,7 @@ export function WaitingRoomScreen({ clinic, serving, next, waiting }: { clinic: 
     <main className="grid min-h-dvh grid-rows-[auto_1fr_auto] gap-4 p-4 text-center sm:p-8">
       <header className="flex items-center justify-between gap-3">
         <h1 className="min-w-0 text-left text-xl font-bold break-words sm:text-3xl">{clinic}</h1>
-        {started ? null : (
+        {started && full ? null : (
           <Link href="/" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-12 shrink-0")} aria-label={t("close")}>
             <X aria-hidden />
           </Link>
