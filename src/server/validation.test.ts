@@ -70,11 +70,11 @@ describe("labResultsSchema", () => {
 
 describe("visitNotesSchema", () => {
   const visitId = "6f1c2a3e-1b2c-4d5e-8f90-123456789abc";
-  const empty = { visitId, complaint: "", findings: "", diagnosis: "", treatment: "" };
+  const empty = { visitId, complaint: "", findings: "", diagnosis: "", treatment: "", seen: null };
 
   it("turns blank fields into null and trims the rest", () => {
     const r = visitNotesSchema.safeParse({ ...empty, complaint: "  Fever for 3 days \r\n", diagnosis: "   " });
-    expect(r.success && r.data).toEqual({ visitId, complaint: "Fever for 3 days", findings: null, diagnosis: null, treatment: null });
+    expect(r.success && r.data).toEqual({ visitId, seen: null, complaint: "Fever for 3 days", findings: null, diagnosis: null, treatment: null });
   });
 
   it("keeps line breaks inside a note", () => {
@@ -86,6 +86,12 @@ describe("visitNotesSchema", () => {
     expect(visitNotesSchema.safeParse({ ...empty, diagnosis: "x".repeat(2001) }).success).toBe(false);
     expect(visitNotesSchema.safeParse({ ...empty, findings: "x".repeat(4000) }).success).toBe(true);
     expect(visitNotesSchema.safeParse({ ...empty, findings: "x".repeat(4001) }).success).toBe(false);
+  });
+
+  it("needs to know which notes were on the screen", () => {
+    expect(visitNotesSchema.safeParse({ ...empty, seen: "2026-12-24T09:30:00.123456+00:00" }).success).toBe(true);
+    expect(visitNotesSchema.safeParse({ ...empty, seen: "yesterday" }).success).toBe(false);
+    expect(visitNotesSchema.safeParse({ ...empty, seen: undefined }).success).toBe(false);
   });
 
   it("needs a visit id", () => {

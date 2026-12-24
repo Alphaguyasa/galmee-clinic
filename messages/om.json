@@ -249,7 +249,8 @@
     "doctorNone": "Hin filatamne",
     "doctorFormer": "Doktara duraanii",
     "doctorNotAllowed": "Doktara daawwannaa herregni isaa cufamee kan jijjiiruu danda'u abbaa qabeenyaa yookaan hoggantaa qofa.",
-    "usual": "Kan yeroo baay'ee barreessu"
+    "usual": "Kan yeroo baay'ee barreessu",
+    "notesErrorChanged": "Yaadannoon kun gidduutti as ykn bilbila biraa irratti jijjiirameera. Kan barreessitan asuma jira; wanti bakka bu'e hin jiru. Daawwannaa kana fuula biraa irratti irra deebi'aa banaa, wal bira qabaa, kan hanqate garagalchaa."
   },
   "services": {
     "title": "Tajaajilaafi gatii",
@@ -1037,7 +1038,10 @@
     "empty": "Ji'a kana maqaan dhukkubaa barreeffame hin jiru.",
     "note": "Yaadannoo doktorootaa irraa lakkaa'ame; sararri tokko daawwannaa tokkotti yeroo tokko lakkaa'ama; daawwannaan haqame hin jiru. Dhukkubni tokko jecha adda addaan yoo barreeffame sarara adda addaa irra jira; kan mallattoo gaaffii qabus kophaatti lakkaa'ama.",
     "sheet": "Dhukkuboota",
-    "print": "Maxxansi"
+    "print": "Maxxansi",
+    "alike": "Tarii qorannoon tokko bifa lamaan barreeffame",
+    "alikeLine": "{rare} ({count}): tarii {common}",
+    "alikeHint": "Kophaatti lakkaa'aman. Yoo tokko ta'e yaadannoo daawwannaa sirreessaa."
   },
   "waitingRoom": {
     "title": "Agarsiistuu kutaa eegumsaa",

@@ -163,6 +163,7 @@ const noteText = (max: number) =>
 
 /** The doctor's notes on one visit; limits match the `cl_visit_notes` checks. */
 export const visitNotesSchema = z.object({
+  seen: z.iso.datetime({ offset: true }).nullable(),
   visitId: z.string().uuid(),
   complaint: noteText(2000),
   findings: noteText(4000),

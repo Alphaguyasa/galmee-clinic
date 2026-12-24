@@ -333,7 +333,8 @@ export async function getVisitPayments(visitId: string): Promise<VisitPaymentDTO
     .eq("ref_table", "cl_visits")
     .eq("ref_id", visitId)
     .order("created_at", { ascending: true });
-  if (error) return [];
+  // A receipt must not say "nothing paid" because the payments could not be read.
+  if (error) throw new Error("visit_payments_failed");
   return data.map((p) => ({ method: p.method, reference: p.reference, amount: Number(p.amount) }));
 }
 

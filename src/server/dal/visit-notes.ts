@@ -23,7 +23,9 @@ export async function getVisitNotes(visitId: string): Promise<VisitNotesDTO | nu
     .select("complaint, findings, diagnosis, treatment, updated_at")
     .eq("visit_id", visitId)
     .maybeSingle();
-  if (error || !data) return null;
+  // Notes that could not be read must not look like none: the doctor would write over them.
+  if (error) throw new Error("notes_failed");
+  if (!data) return null;
   return {
     complaint: data.complaint,
     findings: data.findings,
@@ -52,7 +54,15 @@ export async function getUsualLines(): Promise<UsualLines> {
 
 export type SaveNotesResult =
   | { ok: true; updatedAt: string }
-  | { ok: false; code: "notAllowed" | "notFound" | "cancelled" | "generic" };
+  | { ok: false; code: "notAllowed" | "notFound" | "cancelled" | "changed" | "generic" };
+
+type NoteText = { visitId: string; complaint: string | null; findings: string | null; diagnosis: string | null; treatment: string | null };
+/** The same words are there already (the answer to the first try was lost): saved. Anything else is somebody else's. */
+async function alreadySaved(input: NoteText): Promise<SaveNotesResult> {
+  const now = await getVisitNotes(input.visitId);
+  const same = now !== null && (["complaint", "findings", "diagnosis", "treatment"] as const).every((k) => now[k] === input[k]);
+  return same ? { ok: true, updatedAt: now.updatedAt } : { ok: false, code: "changed" };
+}
 
 export async function saveVisitNotes(input: {
   visitId: string;
@@ -60,6 +70,8 @@ export async function saveVisitNotes(input: {
   findings: string | null;
   diagnosis: string | null;
   treatment: string | null;
+  /** When the notes on the screen were saved last; null when the screen had none. */
+  seen: string | null;
 }): Promise<SaveNotesResult> {
   const session = await getSession();
   const supabase = await createClient();
@@ -73,20 +85,17 @@ export async function saveVisitNotes(input: {
   if (visit.status === "cancelled") return { ok: false, code: "cancelled" };
 
   const updatedAt = new Date().toISOString();
-  // Insert and update are both limited to the doctor role by row-level security;
-  // the tenant comes from the column default and the composite key to the visit.
-  const { error } = await supabase.from("cl_visit_notes").upsert(
-    {
-      visit_id: input.visitId,
-      complaint: input.complaint,
-      findings: input.findings,
-      diagnosis: input.diagnosis,
-      treatment: input.treatment,
-      author_id: session.userId,
-      updated_at: updatedAt,
-    },
-    { onConflict: "visit_id" },
-  );
+  // Insert and update are both limited to the doctor role by row-level security; the tenant comes from the column default
+  // and the composite key to the visit. Only the notes that were on the screen are replaced: another doctor's newer ones,
+  // or a page kept on the phone since yesterday, must not wipe out what was written meanwhile.
+  const fields = { complaint: input.complaint, findings: input.findings, diagnosis: input.diagnosis, treatment: input.treatment, author_id: session.userId, updated_at: updatedAt };
+  if (input.seen !== null) {
+    const { data, error } = await supabase.from("cl_visit_notes").update(fields).eq("visit_id", input.visitId).eq("updated_at", input.seen).select("visit_id");
+    if (error) return { ok: false, code: error.code === "42501" ? "notAllowed" : "generic" };
+    return data.length === 1 ? { ok: true, updatedAt } : alreadySaved(input);
+  }
+  const { error } = await supabase.from("cl_visit_notes").insert({ visit_id: input.visitId, ...fields });
+  if (error?.code === "23505") return alreadySaved(input);
   if (!error) return { ok: true, updatedAt };
   return { ok: false, code: error.code === "42501" ? "notAllowed" : "generic" };
 }

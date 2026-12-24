@@ -23,6 +23,7 @@ const ERROR_KEYS: Record<string, string> = {
   cancelled: "notesErrorCancelled",
   notFound: "notesErrorGeneric",
   invalid: "notesErrorTooLong",
+  changed: "notesErrorChanged",
 };
 
 /**
@@ -33,11 +34,14 @@ export function VisitNotesForm({
   visitId,
   initial,
   savedLabel,
+  savedAt,
   usual = { diagnosis: [], treatment: [] },
 }: {
   visitId: string;
   initial: NoteFields;
   savedLabel: string | null;
+  /** When these notes were saved last; null for a visit without notes. */
+  savedAt: string | null;
   /** Lines this doctor writes often. */
   usual?: { diagnosis: string[]; treatment: string[] };
 }) {
@@ -46,6 +50,7 @@ export function VisitNotesForm({
   const [values, setValues] = useState<NoteFields>(initial);
   const [saved, setSaved] = useState<NoteFields>(initial);
   const [status, setStatus] = useState<string | null>(savedLabel);
+  const [seen, setSeen] = useState(savedAt);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const dirty = FIELDS.some(({ key }) => values[key] !== saved[key]);
@@ -65,9 +70,10 @@ export function VisitNotesForm({
         e.preventDefault();
         start(steadily(async () => {
           setError(null);
-          const res = await saveNotes({ visitId, ...values });
+          const res = await saveNotes({ visitId, seen, ...values });
           if (res.ok) {
             setSaved(values);
+            setSeen(res.updatedAt);
             setStatus(t("notesSavedNow"));
           } else {
             setError(t(ERROR_KEYS[res.code] ?? "notesErrorGeneric"));

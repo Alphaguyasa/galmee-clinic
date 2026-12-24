@@ -249,7 +249,8 @@
     "doctorNone": "Not chosen",
     "doctorFormer": "Former doctor",
     "doctorNotAllowed": "Only the owner or a manager can change the doctor of a billed visit.",
-    "usual": "What I write often"
+    "usual": "What I write often",
+    "notesErrorChanged": "These notes were changed meanwhile, here or on another phone. Your text is still here and nothing was replaced. Open the visit again in another tab, compare, and copy what is missing."
   },
   "services": {
     "title": "Services and prices",
@@ -1037,7 +1038,10 @@
     "empty": "No diagnosis written this month.",
     "note": "Counted from the doctors' notes, every line once per visit; cancelled visits are left out. The same illness written in different words is on different lines, and a diagnosis with a question mark is counted apart.",
     "sheet": "Diagnoses",
-    "print": "Print"
+    "print": "Print",
+    "alike": "Perhaps one diagnosis in two spellings",
+    "alikeLine": "{rare} ({count}): perhaps {common}",
+    "alikeHint": "They are counted apart. Correct the notes of the visit if it is the same."
   },
   "waitingRoom": {
     "title": "Waiting room screen",

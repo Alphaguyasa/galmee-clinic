@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { ETHIOPIAN_MONTHS } from "@/lib/ethiopian-date";
 import { formatMonthParam, monthOf, pickMonth, shiftMonth } from "@/lib/month-report";
+import { lookalikes } from "@/lib/diagnosis-report";
 import { cn } from "@/lib/utils";
 import { getDiagnoses } from "@/server/dal/diagnoses";
 import { getSession } from "@/server/dal/session";
@@ -25,6 +26,7 @@ export default async function DiagnosesPage({ searchParams }: { searchParams: Pr
   const isCurrent = formatMonthParam(month) === formatMonthParam(monthOf(today));
   const href = (by: number) => `/diagnoses?m=${formatMonthParam(shiftMonth(month, by))}`;
   const monthName = `${ETHIOPIAN_MONTHS[locale][month.month - 1]} ${month.year}`;
+  const alike = lookalikes(report.rows);
   const noSex = report.rows.some((r) => r.unknown > 0);
   const cell = "num px-1.5 py-2 text-right";
 
@@ -79,6 +81,17 @@ export default async function DiagnosesPage({ searchParams }: { searchParams: Pr
               </tbody>
             </table>
           </div>
+          {alike.length > 0 ? (
+            <section aria-labelledby="alike" className="grid gap-1 rounded-md border border-warn p-3 text-sm print:hidden">
+              <h2 id="alike" className="font-semibold">{t("alike")}</h2>
+              <ul>
+                {alike.map((a) => (
+                  <li key={a.rare} className="break-words">{t("alikeLine", { rare: a.rare, count: a.rareTotal, common: a.common })}</li>
+                ))}
+              </ul>
+              <p className="text-muted-foreground">{t("alikeHint")}</p>
+            </section>
+          ) : null}
           <div className="flex flex-wrap gap-2 print:hidden">
             <a href={`/diagnoses/file?m=${formatMonthParam(month)}`} download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
               <Download className="shrink-0" aria-hidden />

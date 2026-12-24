@@ -44,7 +44,7 @@ const cases: [string, () => ReactElement][] = [
   ["PayBalance", () => createElement(PayBalance, { patientId: "p1", customerId: "c1", owed: 45000 })],
   ["LabResultsForm", () => createElement(LabResultsForm, { orderId: "o1", testName: "CBC" })],
   ["BookAppointment", () => createElement(BookAppointment, { patientId: "p1", doctors: [{ userId: "d1", fullName: "Dr. Meron" }], today: "2026-12-21" })],
-  ["VisitNotesForm", () => createElement(VisitNotesForm, { visitId: "v1", initial: { complaint: "Cough", findings: "", diagnosis: "", treatment: "" }, savedLabel: null })],
+  ["VisitNotesForm", () => createElement(VisitNotesForm, { visitId: "v1", initial: { complaint: "Cough", findings: "", diagnosis: "", treatment: "" }, savedLabel: null, savedAt: null })],
   ["CloseVisit", () => createElement(CloseVisit, { visitId: "v1", total: 35000, canCredit: true, labPending: false })],
 ];
 

@@ -19,7 +19,8 @@ export async function getVisitLabOrders(visitId: string): Promise<LabOrderDTO[]>
     .select("id, test_name, note, status, requested_at")
     .eq("visit_id", visitId)
     .order("requested_at", { ascending: true });
-  if (error) return [];
+  // A list that could not be read must not look like "nothing requested".
+  if (error) throw new Error("visit_labs_failed");
   return data.map((o) => ({
     id: o.id,
     testName: o.test_name,
@@ -71,7 +72,7 @@ export async function getLabQueue(): Promise<LabQueueRowDTO[]> {
     .eq("status", "requested")
     .order("requested_at", { ascending: true })
     .limit(200);
-  if (error) return [];
+  if (error) throw new Error("lab_queue_failed");
   return data.map((o) => ({
     id: o.id,
     testName: o.test_name,
@@ -148,7 +149,8 @@ export async function getLabOrder(id: string): Promise<LabOrderDetailDTO | null>
     )
     .eq("id", id)
     .maybeSingle();
-  if (error || !data) return null;
+  if (error) throw new Error("lab_order_failed");
+  if (!data) return null;
   return {
     id: data.id,
     visitId: data.visit_id,

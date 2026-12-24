@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countDiagnoses, diagnosisSheet, type DiagnosedVisit } from "./diagnosis-report";
+import { countDiagnoses, diagnosisSheet, type DiagnosedVisit, lookalikes } from "./diagnosis-report";
 
 const visit = (diagnosis: string | null, sex: DiagnosedVisit["sex"] = "female", birthDate: string | null = "1990-01-01"): DiagnosedVisit => ({ diagnosis, sex, birthDate, visitDate: "2026-12-10" });
 const labels = { diagnosis: "Diagnosis", female: "F", male: "M", unknown: "?", total: "Total", group: (g: string) => g };
@@ -22,5 +22,18 @@ describe("countDiagnoses", () => {
     const unknown = diagnosisSheet(countDiagnoses([visit("Malaria", null, null)]), labels);
     expect(unknown[0]).toContain("unknown, ?");
     expect(unknown[1].at(-1)).toBe(1);
+  });
+});
+
+describe("one diagnosis spelled in two ways", () => {
+  const rows = (...names: string[]) => names.map((name, i) => ({ name, total: 20 - i }));
+  it("is pointed out with the common spelling first", () => {
+    expect(lookalikes(rows("Malaria", "Pneumonia", "Malarria", "Pneumonnea", "Typhoid"))).toEqual([
+      { common: "Malaria", rare: "Malarria", rareTotal: 18 },
+      { common: "Pneumonia", rare: "Pneumonnea", rareTotal: 17 },
+    ]);
+  });
+  it("leaves apart what differs in a number, a question or a short word", () => {
+    expect(lookalikes(rows("Diabetes type 2", "Diabetes type 1", "Malaria", "Malaria?", "UTI", "URI", "Gastritis", "Hepatitis"))).toEqual([]);
   });
 });

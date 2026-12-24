@@ -172,3 +172,5 @@
 - [x] Proforma for a factory, a school or an insurance that sends its people, with the clinic's own prices, on A4 or as a text
 - [x] The full export also has the bills as they were before they were corrected, with the reason
 - [x] Nothing but the paper is printed from a phone either: the bar at the bottom stays off
+- [x] A doctor's notes never replace newer ones: when they were changed on another phone meanwhile, or could not be read, the screen says so and keeps what was typed
+- [x] Diagnoses of the month: names that are probably one diagnosis in two spellings are pointed out

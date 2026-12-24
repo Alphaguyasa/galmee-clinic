@@ -174,6 +174,7 @@ export default async function VisitPage({ params }: { params: Promise<{ id: stri
               treatment: notes?.treatment ?? "",
             }}
             savedLabel={notesSavedLabel}
+            savedAt={notes?.updatedAt ?? null}
             usual={usual}
           />
           <Link href={`/visits/${visit.id}/prescription`} prefetch={false} className="inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
