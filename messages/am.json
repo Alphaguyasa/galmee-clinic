@@ -575,7 +575,8 @@
       "staff": "ሠራተኞች",
       "cardViews": "የካርድ መክፈቻዎች",
       "alerts": "አለርጂ",
-      "vitals": "የሰውነት ልኬቶች"
+      "vitals": "የሰውነት ልኬቶች",
+      "billVoids": "ከመስተካከሉ በፊት የነበሩ ሂሳቦች"
     },
     "col": {
       "id": "መለያ",
@@ -632,7 +633,10 @@
       "openedBy": "የከፈተው",
       "alertName": "አለርጂ ወይም ሕመም",
       "endedAt": "ያበቃበት",
-      "takenAt": "የተለካበት"
+      "takenAt": "የተለካበት",
+      "changedAt": "የተስተካከለበት",
+      "reason": "ምክንያት",
+      "by": "ያደረገው"
     },
     "about": {
       "field": "ርዕስ",

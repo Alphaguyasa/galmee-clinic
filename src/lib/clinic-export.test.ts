@@ -50,6 +50,7 @@ const full: ClinicExportInput = {
     { visit_id: "v1", complaint: "Fever", findings: null, diagnosis: "Malaria", treatment: "Coartem", author_id: "u2", updated_at: "2026-11-20T06:30:00Z" },
   ]),
   cardViews: table([{ id: 1, patient_id: "p1", viewer_id: "u1", viewed_at: "2026-11-20T06:05:00Z" }], true),
+  billVoids: table([{ id: "b1", visit_id: "v1", services_total: 500, paid_total: 300, debt_posted: 200, closed_at: "2026-11-20T07:00:00Z", reason: "CBC charged twice", created_by_name: "Abebe K.", created_at: "2026-11-20T07:20:00Z" }]),
 };
 
 const sheet = (sheets: ReturnType<typeof clinicExportSheets>, name: string) => {
@@ -61,9 +62,13 @@ const sheet = (sheets: ReturnType<typeof clinicExportSheets>, name: string) => {
 describe("clinicExportSheets", () => {
   const sheets = clinicExportSheets(full, t, "2026-11-26T16:00:00Z", 50_000);
 
+  it("keeps the bill as it was before it was corrected, with the reason", () => {
+    expect(sheet(sheets, "Bills before correction")[1]).toEqual(["2026-11-20T07:20:00Z", "2026-11-20", 17, "Chaltu T.", 500, 300, 200, "2026-11-20T07:00:00Z", "CBC charged twice", "Abebe K.", "v1"]);
+  });
+
   it("writes About first, then one sheet per record kind", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Patients", "Visits", "Billed services", "Price list", "Lab tests", "Lab results", "Doctors' notes", "Staff", "Card openings",
+      "About", "Patients", "Visits", "Bills before correction", "Billed services", "Price list", "Lab tests", "Lab results", "Doctors' notes", "Staff", "Card openings",
     ]);
   });
 

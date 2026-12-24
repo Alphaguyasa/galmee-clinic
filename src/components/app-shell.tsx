@@ -80,7 +80,9 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:p-0">{children}</main>
       </div>
 
-      <AppNav variant="bottom" canManage={canManage} showLab={showLab} />
+      <div className="print:hidden">
+        <AppNav variant="bottom" canManage={canManage} showLab={showLab} />
+      </div>
     </div>
   );
 }

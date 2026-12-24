@@ -24,6 +24,8 @@ export type ClinicExportInput = {
   alerts?: ExportTable | null;
   vitals?: ExportTable | null;
   cardViews: ExportTable | null;
+  /** Bills as they were before they were corrected. */
+  billVoids: ExportTable;
 };
 
 /** Root translator: keys such as `export.col.name` or `services.kinds.lab`. */
@@ -127,6 +129,19 @@ export function clinicExportSheets(data: ClinicExportInput, t: ExportT, exported
           text(r.visit_date), num(r.queue_no), ...patient(r.patient_id), word("visitStatus", r.status), person(r.doctor_id),
           money(r.services_total), money(r.paid_total), money(r.debt_posted), text(r.opened_at), text(r.closed_at), text(r.id),
         ]),
+      ],
+    },
+    {
+      key: "billVoids",
+      table: data.billVoids,
+      rows: [
+        head("changedAt", "day", "cardNo", "name", "billed", "paid", "credit", "closed", "reason", "by", "visitId"),
+        ...data.billVoids.rows.map((r) => {
+          const v = visits.get(String(r.visit_id));
+          return [
+            text(r.created_at), text(v?.visit_date), ...patient(v?.patient_id), money(r.services_total), money(r.paid_total), money(r.debt_posted), text(r.closed_at), text(r.reason), text(r.created_by_name), text(r.visit_id),
+          ];
+        }),
       ],
     },
     {

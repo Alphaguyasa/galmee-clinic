@@ -20,6 +20,7 @@ type Table =
   | "cl_card_views"
   | "cl_patient_alerts"
   | "cl_vitals"
+  | "cl_bill_voids"
   | "cl_staff_roles"
   | "profiles";
 
@@ -66,7 +67,7 @@ export async function exportClinicData(): Promise<ExportResult> {
 
   const none = Promise.resolve(null);
   try {
-    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews, alerts, vitals] = await Promise.all([
+    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews, alerts, vitals, billVoids] = await Promise.all([
       readAll("cl_patients", "id, card_no, full_name, sex, birth_date, phone, address, created_at", "card_no", "id"),
       readAll(
         "cl_visits",
@@ -105,6 +106,7 @@ export async function exportClinicData(): Promise<ExportResult> {
       readAll("cl_card_views", "id, patient_id, viewer_id, viewed_at", "viewed_at", "id"),
       labAccess ? readAll("cl_patient_alerts", "id, patient_id, kind, label, detail, added_by, added_at, ended_at", "added_at", "id") : none,
       doctor ? readAll("cl_vitals", `id, visit_id, taken_at, taken_by, struck_at, ${VITAL_FIELDS.join(", ")}`, "taken_at", "id") : none,
+      readAll("cl_bill_voids", "id, visit_id, services_total, paid_total, debt_posted, closed_at, reason, created_by_name, created_at", "created_at", "id"),
     ]);
     return {
       ok: true,
@@ -122,6 +124,7 @@ export async function exportClinicData(): Promise<ExportResult> {
         cardViews,
         alerts,
         vitals,
+        billVoids,
       },
     };
   } catch {

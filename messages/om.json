@@ -575,7 +575,8 @@
       "staff": "Hojjettoota",
       "cardViews": "Banamuu kaardii",
       "alerts": "Alarjii",
-      "vitals": "Safartuu qaamaa"
+      "vitals": "Safartuu qaamaa",
+      "billVoids": "Kaffaltii sirreeffama dura"
     },
     "col": {
       "id": "Eenyummeessaa",
@@ -632,7 +633,10 @@
       "openedBy": "Kan bane",
       "alertName": "Alarjii ykn dhukkuba",
       "endedAt": "Kan dhume",
-      "takenAt": "Yeroo safarame"
+      "takenAt": "Yeroo safarame",
+      "changedAt": "Kan sirreeffame",
+      "reason": "Sababa",
+      "by": "Kan godhe"
     },
     "about": {
       "field": "Wanta",

@@ -138,8 +138,8 @@
 - [x] The change to give back is worked out when a visit is paid in cash
 - [x] Income by doctor for a month (owner and managers), by kind of service, with a percentage share worked out on the spot for clinics that pay doctors that way
 - [x] Visits still open from earlier days are listed under the queue, so no bill is forgotten
-- [ ] Correct the bill of a closed visit (owner and managers): it opens again with its services, and the corrected bill counts on the day of the first one; the first bill is kept with the reason (screens built; switches on by itself with its table in the database)
-- [ ] Take back a payment on an old balance written down by mistake, with a reason (screens built, same switch)
+- [x] Correct the bill of a closed visit (owner and managers): it opens again with its services, and the corrected bill counts on the day of the first one; the first bill is kept with the reason
+- [x] Take back a payment on an old balance written down by mistake, with a reason
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
@@ -147,7 +147,7 @@
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
 - [x] A broken connection never throws away the doctor's notes or any other form: what was typed stays, and the screen says whether it was sent
 - [x] Lines a doctor writes often (own diagnoses and treatments) are one tap away under the notes; leaving with unsaved notes asks first
-- [ ] The doctor of a visit: the one who writes the first notes, or chosen by reception; so walk-in visits count for a doctor too (with one doctor in the clinic it is filled in already; the choice switches on by itself with its functions in the database)
+- [x] The doctor of a visit: the one who writes the first notes, or chosen by reception; so walk-in visits count for a doctor too (with one doctor in the clinic it is filled in already)
 
 ## M-reach: a word to the patient from the clinic's own phone
 
@@ -164,3 +164,11 @@
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-return: patients who should come back, and prices to hand out
+
+- [x] Long-term patients (doctors only): who has a long-term illness on the card, was not here for one, two, three or six months and has no appointment, longest away first; call, book or send a text that says nothing of the illness
+- [x] The prices for the wall of the waiting room on A4, in Amharic, Afaan Oromo or English
+- [x] Proforma for a factory, a school or an insurance that sends its people, with the clinic's own prices, on A4 or as a text
+- [x] The full export also has the bills as they were before they were corrected, with the reason
+- [x] Nothing but the paper is printed from a phone either: the bar at the bottom stays off

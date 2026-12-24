@@ -575,7 +575,8 @@
       "staff": "Staff",
       "cardViews": "Card openings",
       "alerts": "Allergies",
-      "vitals": "Vital signs"
+      "vitals": "Vital signs",
+      "billVoids": "Bills before correction"
     },
     "col": {
       "id": "ID",
@@ -632,7 +633,10 @@
       "openedBy": "Opened by",
       "alertName": "Allergy or illness",
       "endedAt": "Ended",
-      "takenAt": "Measured at"
+      "takenAt": "Measured at",
+      "changedAt": "Corrected on",
+      "reason": "Why",
+      "by": "By"
     },
     "about": {
       "field": "Field",
