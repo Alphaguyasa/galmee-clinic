@@ -66,14 +66,19 @@ export type LabQueueRowDTO = {
 export async function getLabQueue(): Promise<LabQueueRowDTO[]> {
   await getSession();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("cl_lab_orders")
-    .select("id, test_name, note, requested_at, cl_patients(card_no, full_name, sex), cl_visits(queue_no)")
-    .eq("status", "requested")
-    .order("requested_at", { ascending: true })
-    .limit(200);
-  if (error) throw new Error("lab_queue_failed");
-  return data.map((o) => ({
+  // Never cut: tests of visits nobody closed stay on top, and today's, which come last, must not fall off the list.
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("cl_lab_orders")
+        .select("id, test_name, note, requested_at, cl_patients(card_no, full_name, sex), cl_visits(queue_no)")
+        .eq("status", "requested")
+        .order("requested_at", { ascending: true })
+        .order("id")
+        .range(from, to),
+    10_000,
+  );
+  return rows.map((o) => ({
     id: o.id,
     testName: o.test_name,
     note: o.note,

@@ -1,21 +1,31 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ChartColumn, ClipboardCheck, FlaskConical } from "lucide-react";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { buttonVariants } from "@/components/ui/button";
+import type { Locale } from "@/i18n/config";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getLabQueue } from "@/server/dal/labs";
+import { clinicToday } from "@/server/dal/visits";
 
 const TIME = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Addis_Ababa" });
 
 /** The lab bench: tests waiting for a result, oldest first. */
 export default async function LabQueuePage() {
-  const [roles, t, tQueue] = await Promise.all([getClinicalRoles(), getTranslations("lab"), getTranslations("queue")]);
+  const [roles, t, tQueue, locale] = await Promise.all([getClinicalRoles(), getTranslations("lab"), getTranslations("queue"), getLocale() as Promise<Locale>]);
   const allowed = roles.has("lab") || roles.has("doctor");
   const queue = allowed ? await getLabQueue() : [];
+  const today = clinicToday();
+  // A test left over from another day has that day beside it: its queue number is not one of today's.
+  const askedAt = (iso: string) => {
+    const at = new Date(iso);
+    const day = clinicToday(at);
+    return day === today ? TIME.format(at) : formatEthiopianDate(day, locale, { withEra: false });
+  };
 
   return (
     <div className="grid gap-5">
@@ -57,7 +67,7 @@ export default async function LabQueuePage() {
                   <span className="break-words">{o.patient.fullName}</span>
                 </span>
               }
-              right={<span className="num text-sm text-muted-foreground">{TIME.format(new Date(o.requestedAt))}</span>}
+              right={<span className="num text-sm text-muted-foreground">{askedAt(o.requestedAt)}</span>}
             />
           ))}
         </ListSheet>
