@@ -559,7 +559,7 @@
   },
   "export": {
     "title": "Keep a copy of everything",
-    "hint": "One Excel file with every patient, visit, billed service, price and staff member, plus lab tests and doctors' notes if your role can read them. Only the owner can download it. Keep it as private as the patient folders.",
+    "hint": "One Excel file with every patient, visit, billed service, payment, debt, price and staff member, plus lab tests and doctors' notes if your role can read them. Only the owner can download it. Keep it as private as the patient folders.",
     "button": "Download all data (Excel)",
     "error": "Could not make the file. Check your connection and try again.",
     "yes": "Yes",
@@ -577,7 +577,9 @@
       "cardViews": "Card openings",
       "alerts": "Allergies",
       "vitals": "Vital signs",
-      "billVoids": "Bills before correction"
+      "billVoids": "Bills before correction",
+      "payments": "Payments",
+      "ledger": "Credit book"
     },
     "col": {
       "id": "ID",
@@ -637,7 +639,16 @@
       "takenAt": "Measured at",
       "changedAt": "Corrected on",
       "reason": "Why",
-      "by": "By"
+      "by": "By",
+      "owes": "Owes now (birr)",
+      "received": "Received",
+      "amount": "Amount (birr)",
+      "method": "Paid by",
+      "reference": "Transaction no.",
+      "paidFor": "For",
+      "takenBy": "Taken by",
+      "entry": "Entry",
+      "dueBy": "Pay back by"
     },
     "about": {
       "field": "Field",
@@ -654,6 +665,18 @@
       "needsLab": "Not included: needs the doctor or lab role",
       "needsDoctor": "Not included: needs the doctor role",
       "needsManager": "Not included: needs the owner or manager role"
+    },
+    "paidFor": {
+      "visit": "A visit",
+      "oldDebt": "An old debt",
+      "billCorrected": "Bill corrected: does not count",
+      "mistake": "Written by mistake: does not count"
+    },
+    "entry": {
+      "debt": "Debt",
+      "repayment": "Paid back",
+      "billCorrected": "Bill corrected: debt taken off",
+      "mistake": "Payment taken back"
     }
   },
   "referral": {

@@ -559,7 +559,7 @@
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",
-    "hint": "Faayilii Excel tokko: dhukkubsattoota, daawwannaa, tajaajila kaffalame, gatii fi hojjettoota hunda; gaheen keessan yoo hayyame qorannoo laaboraatoorii fi yaadannoo ogeessa fayyaas. Abbaa qabeenyaa qofatu buusuu danda'a. Akka faayilii dhukkubsattootaatti icciitiin qabadhaa.",
+    "hint": "Faayilii Excel tokko: dhukkubsattoota, daawwannaa, tajaajila kaffalame, kaffaltii, liqii, gatii fi hojjettoota hunda; gaheen keessan yoo hayyame qorannoo laaboraatoorii fi yaadannoo ogeessa fayyaas. Abbaa qabeenyaa qofatu buusuu danda'a. Akka faayilii dhukkubsattootaatti icciitiin qabadhaa.",
     "button": "Odeeffannoo hunda buusi (Excel)",
     "error": "Faayilii hojjechuun hin danda'amne. Walqunnamtii keessan mirkaneessaa irra deebi'aa yaalaa.",
     "yes": "Eeyyee",
@@ -577,7 +577,9 @@
       "cardViews": "Banamuu kaardii",
       "alerts": "Alarjii",
       "vitals": "Safartuu qaamaa",
-      "billVoids": "Kaffaltii sirreeffama dura"
+      "billVoids": "Kaffaltii sirreeffama dura",
+      "payments": "Kaffaltiiwwan",
+      "ledger": "Galmee liqii"
     },
     "col": {
       "id": "Eenyummeessaa",
@@ -637,7 +639,16 @@
       "takenAt": "Yeroo safarame",
       "changedAt": "Kan sirreeffame",
       "reason": "Sababa",
-      "by": "Kan godhe"
+      "by": "Kan godhe",
+      "owes": "Liqii amma (birrii)",
+      "received": "Kan fudhatame",
+      "amount": "Hanga (birrii)",
+      "method": "Karaa kaffaltii",
+      "reference": "Lakk. daldalaa",
+      "paidFor": "Kanaaf",
+      "takenBy": "Kan fudhate",
+      "entry": "Gosa galmee",
+      "dueBy": "Guyyaa kaffaltii"
     },
     "about": {
       "field": "Wanta",
@@ -654,6 +665,18 @@
       "needsLab": "Hin dabalamne: gahee ogeessa fayyaa ykn laab. barbaada",
       "needsDoctor": "Hin dabalamne: gahee ogeessa fayyaa barbaada",
       "needsManager": "Hin dabalamne: gahee abbaa qabeenyaa ykn hoggantaa barbaada"
+    },
+    "paidFor": {
+      "visit": "Daawwannaa",
+      "oldDebt": "Liqii durii",
+      "billCorrected": "Kaffaltiin sirreeffame: hin lakkaa'amu",
+      "mistake": "Dogoggoraan barreeffame: hin lakkaa'amu"
+    },
+    "entry": {
+      "debt": "Liqii",
+      "repayment": "Kan deebi'e",
+      "billCorrected": "Kaffaltiin sirreeffame: liqiin hir'ate",
+      "mistake": "Kaffaltiin haqame"
     }
   },
   "referral": {

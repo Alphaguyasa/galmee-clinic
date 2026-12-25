@@ -26,6 +26,8 @@ export type ClinicExportInput = {
   cardViews: ExportTable | null;
   /** Bills as they were before they were corrected. */
   billVoids: ExportTable;
+  payments: ExportTable;
+  ledger: ExportTable;
 };
 
 /** Root translator: keys such as `export.col.name` or `services.kinds.lab`. */
@@ -54,6 +56,9 @@ const WORDS: Record<string, { prefix: string; codes: readonly string[] }> = {
   labStatus: { prefix: "lab.status", codes: ["requested", "completed", "cancelled"] },
   flag: { prefix: "lab.flags", codes: ["normal", "low", "high", "abnormal"] },
   appRole: { prefix: "roles", codes: ["owner", "manager", "staff"] },
+  method: { prefix: "visit.billMethods", codes: ["cash", "telebirr"] },
+  paidFor: { prefix: "export.paidFor", codes: ["visit", "oldDebt", "billCorrected", "mistake"] },
+  entry: { prefix: "export.entry", codes: ["debt", "repayment", "billCorrected", "mistake"] },
   alertKind: { prefix: "care", codes: ["allergy", "condition", "none_known"] },
   clinicalRole: { prefix: "staff.roles", codes: ["doctor", "lab", "reception"] },
 };
@@ -101,6 +106,17 @@ export function clinicExportSheets(data: ClinicExportInput, t: ExportT, exported
     return v ? [text(v.visit_date), num(v.queue_no), ...patient(v.patient_id)] : [null, null, null, null];
   };
 
+  // Payments and debts are kept for the customer behind the patient.
+  const byCustomer = index(data.patients.rows.filter((r) => r.customer_id), "customer_id");
+  const account = (customer: unknown): [XlsxCell, XlsxCell] => patient(byCustomer.get(String(customer))?.id);
+  const owes = new Map<string, number>();
+  for (const r of data.ledger.rows) {
+    const id = String(r.customer_id);
+    owes.set(id, (owes.get(id) ?? 0) + (r.type === "debt" ? 1 : r.type === "repayment" ? -1 : 0) * Math.round(Number(r.amount) * 100));
+  }
+  const paidFor = (r: Row) => (r.ref_table === "cl_visits" ? "visit" : r.ref_table === "cl_bill_voids" ? "billCorrected" : r.ref_table === "repayment_voids" ? "mistake" : "oldDebt");
+  const entry = (r: Row) => (r.ref_table === "cl_bill_voids" ? "billCorrected" : r.ref_table === "repayment_voids" ? "mistake" : r.type);
+
   const rolesByUser = new Map<string, string[]>();
   for (const r of data.staffRoles.rows) {
     const key = String(r.user_id);
@@ -114,9 +130,9 @@ export function clinicExportSheets(data: ClinicExportInput, t: ExportT, exported
       key: "patients",
       table: data.patients,
       rows: [
-        head("cardNo", "name", "sex", "birthDate", "phone", "address", "registered", "id"),
+        head("cardNo", "name", "sex", "birthDate", "phone", "address", "owes", "registered", "id"),
         ...data.patients.rows.map((r) => [
-          num(r.card_no), text(r.full_name), word("sex", r.sex), text(r.birth_date), text(r.phone), text(r.address), text(r.created_at), text(r.id),
+          num(r.card_no), text(r.full_name), word("sex", r.sex), text(r.birth_date), text(r.phone), text(r.address), (owes.get(String(r.customer_id)) ?? 0) / 100, text(r.created_at), text(r.id),
         ]),
       ],
     },
@@ -217,6 +233,27 @@ export function clinicExportSheets(data: ClinicExportInput, t: ExportT, exported
         ...(data.vitals?.rows ?? []).map((r) => [...visit(r.visit_id), text(r.taken_at), ...VITAL_FIELDS.map((f) => num(r[f])), person(r.taken_by), text(r.struck_at)]),
       ],
     }]),
+    {
+      key: "payments",
+      table: data.payments,
+      rows: [
+        head("received", "cardNo", "name", "amount", "method", "reference", "paidFor", "takenBy", "visitId", "id"),
+        ...data.payments.rows.map((r) => [
+          text(r.created_at), ...account(r.customer_id), money(r.amount), word("method", r.method), text(r.reference), word("paidFor", paidFor(r)), person(r.user_id),
+          r.ref_table === "cl_visits" ? text(r.ref_id) : null, text(r.id),
+        ]),
+      ],
+    },
+    {
+      key: "ledger",
+      table: data.ledger,
+      rows: [
+        head("created", "cardNo", "name", "entry", "amount", "dueBy", "note", "writtenBy", "id"),
+        ...data.ledger.rows.map((r) => [
+          text(r.created_at), ...account(r.customer_id), word("entry", entry(r)), money(r.amount), text(r.due_date), text(r.note), person(r.user_id), text(r.id),
+        ]),
+      ],
+    },
     {
       key: "staff",
       table: data.staff,

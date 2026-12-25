@@ -20,7 +20,7 @@ const t = translator(en);
 const full: ClinicExportInput = {
   clinicName: "Hope Clinic",
   patients: table([
-    { id: "p1", card_no: 17, full_name: "Chaltu T.", sex: "female", birth_date: "1990-03-01", phone: "0911000000", address: "Kebele 04", created_at: "2026-11-01T08:00:00Z" },
+    { id: "p1", customer_id: "cu1", card_no: 17, full_name: "Chaltu T.", sex: "female", birth_date: "1990-03-01", phone: "0911000000", address: "Kebele 04", created_at: "2026-11-01T08:00:00Z" },
     { id: "p2", card_no: 18, full_name: "=HYPERLINK(\"x\")", sex: null, birth_date: null, phone: null, address: null, created_at: "2026-11-02T08:00:00Z" },
   ]),
   visits: table([
@@ -51,6 +51,17 @@ const full: ClinicExportInput = {
   ]),
   cardViews: table([{ id: 1, patient_id: "p1", viewer_id: "u1", viewed_at: "2026-11-20T06:05:00Z" }], true),
   billVoids: table([{ id: "b1", visit_id: "v1", services_total: 500, paid_total: 300, debt_posted: 200, closed_at: "2026-11-20T07:00:00Z", reason: "CBC charged twice", created_by_name: "Abebe K.", created_at: "2026-11-20T07:20:00Z" }]),
+  payments: table([
+    { id: "pay1", customer_id: "cu1", amount: "300", method: "cash", reference: null, ref_table: "cl_visits", ref_id: "v1", user_id: "u1", created_at: "2026-11-20T07:30:00Z" },
+    { id: "pay2", customer_id: "cu1", amount: 50, method: "telebirr", reference: "TX9", ref_table: null, ref_id: null, user_id: "u1", created_at: "2026-11-22T07:30:00Z" },
+    { id: "pay3", customer_id: "cu1", amount: 500, method: "cash", reference: null, ref_table: "repayment_voids", ref_id: "x", user_id: "u1", created_at: "2026-11-22T07:20:00Z" },
+  ]),
+  ledger: table([
+    { id: "d1", customer_id: "cu1", type: "debt", amount: "150", due_date: "2026-12-20", note: null, ref_table: "cl_visits", user_id: "u1", created_at: "2026-11-20T07:30:00Z" },
+    { id: "d2", customer_id: "cu1", type: "repayment", amount: 500, due_date: null, note: null, ref_table: "payments", user_id: "u1", created_at: "2026-11-22T07:20:00Z" },
+    { id: "d3", customer_id: "cu1", type: "debt", amount: 500, due_date: null, note: "Typed 500 for 50", ref_table: "repayment_voids", user_id: "u1", created_at: "2026-11-22T07:20:01Z" },
+    { id: "d4", customer_id: "cu1", type: "repayment", amount: 50, due_date: null, note: null, ref_table: "payments", user_id: "u1", created_at: "2026-11-22T07:30:00Z" },
+  ]),
 };
 
 const sheet = (sheets: ReturnType<typeof clinicExportSheets>, name: string) => {
@@ -68,12 +79,22 @@ describe("clinicExportSheets", () => {
 
   it("writes About first, then one sheet per record kind", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Patients", "Visits", "Bills before correction", "Billed services", "Price list", "Lab tests", "Lab results", "Doctors' notes", "Staff", "Card openings",
+      "About", "Patients", "Visits", "Bills before correction", "Billed services", "Price list", "Lab tests", "Lab results", "Doctors' notes", "Payments", "Credit book", "Staff", "Card openings",
     ]);
   });
 
+  it("has every payment and debt, and says which do not count", () => {
+    const paid = sheet(sheets, "Payments");
+    expect(paid[1]).toEqual(["2026-11-20T07:30:00Z", 17, "Chaltu T.", 300, "Cash", null, "A visit", "Abebe K.", "v1", "pay1"]);
+    expect(paid[2].slice(3, 9)).toEqual([50, "Telebirr", "TX9", "An old debt", "Abebe K.", null]);
+    expect(paid[3][6]).toBe("Written by mistake: does not count");
+    const book = sheet(sheets, "Credit book");
+    expect(book.slice(1).map((r) => r[3])).toEqual(["Debt", "Paid back", "Payment taken back", "Paid back"]);
+    expect(book[1]).toEqual(["2026-11-20T07:30:00Z", 17, "Chaltu T.", "Debt", 150, "2026-12-20", null, "Abebe K.", "d1"]);
+  });
+
   it("writes codes as words and money as numbers", () => {
-    expect(sheet(sheets, "Patients")[1]).toEqual([17, "Chaltu T.", "Female", "1990-03-01", "0911000000", "Kebele 04", "2026-11-01T08:00:00Z", "p1"]);
+    expect(sheet(sheets, "Patients")[1]).toEqual([17, "Chaltu T.", "Female", "1990-03-01", "0911000000", "Kebele 04", 100, "2026-11-01T08:00:00Z", "p1"]);
     expect(sheet(sheets, "Visits")[1]).toEqual([
       "2026-11-20", 3, 17, "Chaltu T.", "Done", "Dr. Hana M.", 450, 300, 150, "2026-11-20T06:00:00Z", "2026-11-20T07:30:00Z", "v1",
     ]);

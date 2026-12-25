@@ -22,6 +22,8 @@ type Table =
   | "cl_vitals"
   | "cl_bill_voids"
   | "cl_staff_roles"
+  | "payments"
+  | "credit_ledger"
   | "profiles";
 
 type Query = {
@@ -68,8 +70,8 @@ export async function exportClinicData(): Promise<ExportResult> {
 
   const none = Promise.resolve(null);
   try {
-    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews, alerts, vitals, billVoids] = await Promise.all([
-      readAll("cl_patients", "id, card_no, full_name, sex, birth_date, phone, address, created_at", "card_no", "id"),
+    const [patients, visits, visitServices, services, staff, staffRoles, labOrders, labResults, notes, cardViews, alerts, vitals, billVoids, payments, ledger] = await Promise.all([
+      readAll("cl_patients", "id, customer_id, card_no, full_name, sex, birth_date, phone, address, created_at", "card_no", "id"),
       readAll(
         "cl_visits",
         "id, patient_id, visit_date, queue_no, status, doctor_id, services_total, paid_total, debt_posted, opened_at, closed_at",
@@ -108,6 +110,8 @@ export async function exportClinicData(): Promise<ExportResult> {
       labAccess ? readAll("cl_patient_alerts", "id, patient_id, kind, label, detail, added_by, added_at, ended_at", "added_at", "id") : none,
       doctor ? readAll("cl_vitals", `id, visit_id, taken_at, taken_by, struck_at, ${VITAL_FIELDS.join(", ")}`, "taken_at", "id") : none,
       readAll("cl_bill_voids", "id, visit_id, services_total, paid_total, debt_posted, closed_at, reason, created_by_name, created_at", "created_at", "id"),
+      readAll("payments", "id, customer_id, amount, method, reference, ref_table, ref_id, user_id, created_at", "created_at", "id"),
+      readAll("credit_ledger", "id, customer_id, type, amount, due_date, note, ref_table, user_id, created_at", "created_at", "id"),
     ]);
     return {
       ok: true,
@@ -126,6 +130,8 @@ export async function exportClinicData(): Promise<ExportResult> {
         alerts,
         vitals,
         billVoids,
+        payments,
+        ledger,
       },
     };
   } catch {
