@@ -122,6 +122,7 @@
     "adding": "Adding…",
     "addError": "Could not add to the queue. Try again.",
     "inQueue": "No. {queueNo}",
+    "notClosed": "Not closed: {date}",
     "status": {
       "waiting": "Waiting",
       "with_doctor": "With doctor",
@@ -531,6 +532,7 @@
       "appointment_closed": "This appointment was already handled.",
       "appointment_not_found": "Appointment not found.",
       "invalid": "Check the date and time.",
+      "earlier_open": "An earlier visit of this patient was never closed. Close it with its bill or cancel it, then check in.",
       "generic": "Something went wrong. Try again."
     },
     "reminders": {
@@ -555,7 +557,8 @@
     "missedTimes": "missed {count} times",
     "call": "Call {name}",
     "noPhone": "No phone number on the card.",
-    "ownPhone": "Remind from this phone"
+    "ownPhone": "Remind from this phone",
+    "openOld": "Open that visit"
   },
   "export": {
     "title": "Keep a copy of everything",

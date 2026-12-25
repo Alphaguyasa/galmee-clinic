@@ -122,6 +122,7 @@
     "adding": "Galchaa jira…",
     "addError": "Tarreetti galchuun hin danda'amne. Irra deebi'ii yaali.",
     "inQueue": "Lak. {queueNo}",
+    "notClosed": "Hin cufamne: {date}",
     "status": {
       "waiting": "Eegaa jira",
       "with_doctor": "Doktora biratti",
@@ -531,6 +532,7 @@
       "appointment_closed": "Beellamni kun duraan raawwatameera.",
       "appointment_not_found": "Beellamni hin argamne.",
       "invalid": "Guyyaa fi sa'aatii mirkaneessi.",
+      "earlier_open": "Daawwannaan dhukkubsataa kanaa kan duraa hin cufamne. Herrega isaa wajjin cufi ykn haqi, sana booda dhufuu isaa galmeessi.",
       "generic": "Rakkoon uumame. Irra deebi'ii yaali."
     },
     "reminders": {
@@ -555,7 +557,8 @@
     "missedTimes": "yeroo {count} hafan",
     "call": "{name}f bilbili",
     "noPhone": "Kaardii irratti lakkoofsi bilbilaa hin jiru.",
-    "ownPhone": "Bilbila kana irraa yaadachiisi"
+    "ownPhone": "Bilbila kana irraa yaadachiisi",
+    "openOld": "Daawwannaa sana bani"
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",

@@ -122,6 +122,7 @@
     "adding": "በማስገባት ላይ…",
     "addError": "ወረፋ ላይ ማስገባት አልተቻለም። እንደገና ይሞክሩ።",
     "inQueue": "ቁ. {queueNo}",
+    "notClosed": "ያልተዘጋ፦ {date}",
     "status": {
       "waiting": "በመጠባበቅ",
       "with_doctor": "ከሐኪም ጋር",
@@ -531,6 +532,7 @@
       "appointment_closed": "ይህ ቀጠሮ ቀድሞ ተስተናግዷል።",
       "appointment_not_found": "ቀጠሮው አልተገኘም።",
       "invalid": "ቀኑንና ሰዓቱን ያረጋግጡ።",
+      "earlier_open": "የዚህ ታካሚ ያለፈ ጉብኝት አልተዘጋም። ከነሂሳቡ ይዝጉት ወይም ይሰርዙት፣ ከዚያ መምጣቱን ይመዝግቡ።",
       "generic": "ችግር ተፈጥሯል። እንደገና ይሞክሩ።"
     },
     "reminders": {
@@ -555,7 +557,8 @@
     "missedTimes": "{count} ጊዜ ቀርተዋል",
     "call": "ለ{name} ደውል",
     "noPhone": "በካርዱ ላይ ስልክ ቁጥር የለም።",
-    "ownPhone": "ከዚህ ስልክ አስታውስ"
+    "ownPhone": "ከዚህ ስልክ አስታውስ",
+    "openOld": "ያንን ጉብኝት ክፈት"
   },
   "export": {
     "title": "የሁሉንም ነገር ቅጂ ያስቀምጡ",

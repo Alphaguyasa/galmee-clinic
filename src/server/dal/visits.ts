@@ -133,18 +133,21 @@ export async function getQueueBoard(queue: QueueRowDTO[]): Promise<QueueBoard<Qu
   return queueBoard(queue, await getNowServing());
 }
 
+/** A visit nobody closed yet. Its number means something only on its own day. */
+export type OpenVisit = { id: string; queueNo: number; visitDate: string };
+
 /** Queue numbers of the open visits for these patients, keyed by patient id. */
-export async function getOpenVisits(patientIds: string[]): Promise<Map<string, number>> {
+export async function getOpenVisits(patientIds: string[]): Promise<Map<string, OpenVisit>> {
   if (patientIds.length === 0) return new Map();
   await getSession();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cl_visits")
-    .select("patient_id, queue_no")
+    .select("id, patient_id, queue_no, visit_date")
     .in("patient_id", patientIds)
     .in("status", [...OPEN_STATUSES]);
   if (error) throw new Error("open_visits_failed");
-  return new Map(data.map((v) => [v.patient_id, v.queue_no]));
+  return new Map(data.map((v) => [v.patient_id, { id: v.id, queueNo: v.queue_no, visitDate: v.visit_date }]));
 }
 
 export type OpenVisitResult = { ok: true; queueNo: number } | { ok: false; code: "alreadyOpen" | "notFound" | "generic" };

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { ClipboardList, FileUp, Search, UserPlus, Users } from "lucide-react";
+import { FileUp, Search, UserPlus, Users } from "lucide-react";
 import { CardNoTab } from "@/components/card-no-tab";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -9,25 +9,25 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { ageInYears } from "@/lib/age";
 import { QueueButton } from "@/components/queue-button";
-import { StatusBadge } from "@/components/galmee/status-badge";
+import { OpenVisitMark } from "@/components/open-visit-mark";
 import { searchPatients } from "@/server/dal/patients";
 import { getSession } from "@/server/dal/session";
-import { getOpenVisits } from "@/server/dal/visits";
+import { clinicToday, getOpenVisits } from "@/server/dal/visits";
 import { cleanPatientQuery } from "@/server/validation";
 
 export default async function PatientsPage({ searchParams }: { searchParams: Promise<{ q?: string; new?: string }> }) {
   const params = await searchParams;
   const q = cleanPatientQuery(params.q);
   const newCardNo = Number(params.new) || null;
-  const [patients, t, tQueue, tImport, session, format] = await Promise.all([
+  const [patients, t, tImport, session, format] = await Promise.all([
     searchPatients(q),
     getTranslations("patients"),
-    getTranslations("queue"),
     getTranslations("patientImport"),
     getSession(),
     getFormatter(),
   ]);
   const openVisits = await getOpenVisits(patients.map((p) => p.id));
+  const today = clinicToday();
 
   return (
     <div className="grid gap-5">
@@ -110,9 +110,7 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
                 }
                 right={
                   openVisits.has(p.id) ? (
-                    <StatusBadge tone="sync" icon={ClipboardList}>
-                      {tQueue("inQueue", { queueNo: openVisits.get(p.id) ?? 0 })}
-                    </StatusBadge>
+                    <OpenVisitMark visit={openVisits.get(p.id)!} today={today} />
                   ) : (
                     <QueueButton patientId={p.id} patientName={p.fullName} />
                   )

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { moveAppointment } from "@/actions/appointments";
@@ -14,13 +15,16 @@ export function AppointmentActions({ bookingId, canCheckIn, canNoShow }: { booki
   const [pending, start] = useTransition();
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [oldVisit, setOldVisit] = useState<string | null>(null);
 
   const run = (status: "checked_in" | "cancelled" | "no_show") =>
     start(steadily(async () => {
       setError(null);
+      setOldVisit(null);
       const r = await moveAppointment({ bookingId, status });
       if (!r.ok) {
         setError(t(`errors.${r.code}` as "errors.generic"));
+        setOldVisit(r.visitId ?? null);
         return;
       }
       if (status === "checked_in" && r.visitId) router.push(`/visits/${r.visitId}`);
@@ -55,6 +59,11 @@ export function AppointmentActions({ bookingId, canCheckIn, canNoShow }: { booki
         <p role="alert" className="text-sm font-medium text-destructive">
           {error}
         </p>
+      ) : null}
+      {oldVisit ? (
+        <Link href={`/visits/${oldVisit}`} prefetch={false} className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline underline-offset-4">
+          {t("openOld")}
+        </Link>
       ) : null}
     </div>
   );

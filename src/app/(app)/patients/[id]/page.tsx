@@ -8,13 +8,13 @@ import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { StatusBadge } from "@/components/galmee/status-badge";
+import { OpenVisitMark } from "@/components/open-visit-mark";
 import { QueueButton } from "@/components/queue-button";
 import { VisitStatusBadge } from "@/components/visit-status-badge";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { ageInYears } from "@/lib/age";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
-import { OPEN_STATUSES } from "@/lib/visit-status";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { getCardOpenings } from "@/server/dal/card-access";
 import { getCardLabs, getCardVisits, getStatement, openPatientCard } from "@/server/dal/patient-card";
@@ -31,7 +31,7 @@ import { balanceShareText } from "@/lib/galmee/balance-share";
 import { BookAppointment } from "@/components/book-appointment";
 import { clinicClock, clinicDayOf } from "@/lib/appointments";
 import { getUpcomingForPatient, listDoctors } from "@/server/dal/appointments";
-import { clinicToday } from "@/server/dal/visits";
+import { clinicToday, getOpenVisits } from "@/server/dal/visits";
 import { cn } from "@/lib/utils";
 import { countsForCustomer, voidStrings } from "@/lib/galmee/repayment-void";
 import { getStatementMarks } from "@/server/dal/repayment-voids";
@@ -47,7 +47,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
 
   const today = clinicToday();
   // After openPatientCard, so this opening is already in the list.
-  const [roles, { visits, more }, statement, upcoming, doctors, openings, t, tPatients, tQueue, tLab, tAppt, rawLocale] = await Promise.all([
+  const [roles, { visits, more }, statement, upcoming, doctors, openings, t, tPatients, tLab, tAppt, rawLocale] = await Promise.all([
     getClinicalRoles(),
     getCardVisits(id, sp.visits === "all"),
     getStatement(patient.customerId),
@@ -56,7 +56,6 @@ export default async function PatientCardPage({ params, searchParams }: { params
     getCardOpenings(id),
     getTranslations("card"),
     getTranslations("patients"),
-    getTranslations("queue"),
     getTranslations("lab"),
     getTranslations("appointments"),
     getLocale(),
@@ -64,17 +63,19 @@ export default async function PatientCardPage({ params, searchParams }: { params
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const isDoctor = roles.has("doctor");
   const seesLabs = isDoctor || roles.has("lab");
-  const [labs, files, session, marks] = await Promise.all([
+  const [labs, files, session, marks, open] = await Promise.all([
     seesLabs ? getCardLabs(id) : Promise.resolve([]),
     seesLabs ? listAttachments(id) : Promise.resolve({ enabled: false, rows: [] }),
     getSession(),
     getStatementMarks(patient.customerId),
+    // Asked for by itself: the list below may end before an old visit that was never closed.
+    getOpenVisits([patient.id]),
   ]);
+  const openVisit = open.get(patient.id);
   const words = voidStrings(locale);
   const office = session.profile.role === "owner" || session.profile.role === "manager";
   const tFiles = await getTranslations("attachments");
   const [alerts, vitals, tCare] = await Promise.all([seesLabs ? listAlerts(id) : null, isDoctor ? listVitals(id) : null, getTranslations("care")]);
-  const openVisit = visits.find((v) => (OPEN_STATUSES as readonly string[]).includes(v.status));
 
   const details = [
     patient.sex ? tPatients(patient.sex) : null,
@@ -113,11 +114,7 @@ export default async function PatientCardPage({ params, searchParams }: { params
         </Link>
         <div className="pt-1">
           {openVisit ? (
-            <Link href={`/visits/${openVisit.id}`} className="inline-flex">
-              <StatusBadge tone="sync" icon={ClipboardList}>
-                {tQueue("inQueue", { queueNo: openVisit.queueNo })}
-              </StatusBadge>
-            </Link>
+            <OpenVisitMark visit={openVisit} today={today} />
           ) : (
             <QueueButton patientId={patient.id} patientName={patient.fullName} />
           )}

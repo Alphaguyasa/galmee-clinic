@@ -10,6 +10,7 @@ import {
 import { shiftDay } from "@/lib/galmee/eth-calendar";
 import { stillMissed, type PastBooking } from "@/lib/missed";
 import { readByIds, readPages } from "@/lib/read-pages";
+import { OPEN_STATUSES } from "@/lib/visit-status";
 import { getSession } from "./session";
 
 export type DoctorDTO = { userId: string; fullName: string };
@@ -110,10 +111,31 @@ export async function bookAppointment(input: { patientId: string; doctorId: stri
   return error ? { ok: false, code: bookingErrorCode(error.message) } : { ok: true };
 }
 
-export type AppointmentStatusResult = { ok: true; visitId: string | null } | { ok: false; code: string };
+export type AppointmentStatusResult = { ok: true; visitId: string | null } | { ok: false; code: string; /** The old visit in the way. */ visitId?: string };
+
+/** The patient's visit from an earlier day that nobody closed. Checking in would land on it, and the patient would not be in today's queue. */
+async function earlierOpenVisit(bookingId: string): Promise<string | null> {
+  const supabase = await createClient();
+  const booking = await supabase.from("bookings").select("customer_id").eq("id", bookingId).maybeSingle();
+  if (booking.error) throw new Error("booking_failed");
+  if (!booking.data?.customer_id) return null;
+  const { data, error } = await supabase
+    .from("cl_visits")
+    .select("id, cl_patients!inner(customer_id)")
+    .eq("cl_patients.customer_id", booking.data.customer_id)
+    .in("status", [...OPEN_STATUSES])
+    .lt("visit_date", clinicDayOf(new Date().toISOString()))
+    .limit(1);
+  if (error) throw new Error("open_visits_failed");
+  return data[0]?.id ?? null;
+}
 
 export async function setAppointmentStatus(input: { bookingId: string; status: "checked_in" | "cancelled" | "no_show" }): Promise<AppointmentStatusResult> {
   await getSession();
+  if (input.status === "checked_in") {
+    const old = await earlierOpenVisit(input.bookingId);
+    if (old) return { ok: false, code: "earlier_open", visitId: old };
+  }
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("cl_set_appointment_status", { p_booking: input.bookingId, p_status: input.status });
   return error ? { ok: false, code: bookingErrorCode(error.message) } : { ok: true, visitId: data ?? null };
