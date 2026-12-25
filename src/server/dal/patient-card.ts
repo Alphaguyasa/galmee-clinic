@@ -191,8 +191,13 @@ export async function recordPatientRepayment(input: {
   if (patientError) return { ok: false, code: "generic" };
   if (!p) return { ok: false, code: "notFound" };
   const owed = await customerBalance(p.customer_id);
-  if (owed <= 0) return { ok: false, code: "nothingOwed" };
-  if (input.amount > owed) return { ok: false, code: "tooMuch" };
+  if (input.amount > owed) {
+    // Sent again because the first answer was lost: it is written down already, and that is why less is owed now.
+    const { data: sent, error: failed } = await supabase.from("payments").select("id").eq("client_ref", input.clientRef).limit(1);
+    if (failed) return { ok: false, code: "generic" };
+    if (sent.length) return { ok: true };
+    return { ok: false, code: owed <= 0 ? "nothingOwed" : "tooMuch" };
+  }
   const { error } = await supabase.rpc("record_repayment", {
     p_customer: p.customer_id,
     p_amount: input.amount,
