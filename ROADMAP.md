@@ -72,7 +72,8 @@
 
 - [x] SMS appointment reminder the day before (queued; sent once the SMS sender runs)
 - [x] Telegram to doctor when a lab result is ready (queued; sent once the bot sender runs)
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
