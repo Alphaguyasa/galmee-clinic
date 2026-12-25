@@ -35,7 +35,7 @@ export function VisitStatusControl({ visitId, status }: { visitId: string; statu
     <div className="grid gap-3">
       <fieldset className="grid gap-2" disabled={pending}>
         <legend className="mb-1 text-sm font-semibold">{t("moveTo")}</legend>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(5.75rem,1fr))] gap-2">
           {STEPS.map(({ status: s, icon: Icon }) => {
             const current = s === status;
             return (

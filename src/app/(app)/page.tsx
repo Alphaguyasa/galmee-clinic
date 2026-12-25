@@ -47,8 +47,8 @@ export default async function QueuePage() {
 
   return (
     <div className="grid gap-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="grid gap-1">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="grid min-w-0 flex-[1_1_9rem] gap-1">
           <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">
             {formatEthiopianDate(clinicToday(), isLocale(locale) ? locale : defaultLocale)}
@@ -60,7 +60,7 @@ export default async function QueuePage() {
         </Link>
       </div>
 
-      <dl className="grid grid-cols-4 divide-x rounded-md border bg-card text-center">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] divide-x rounded-md border bg-card text-center">
         {COUNTED.map((s) => (
           <div key={s} className="grid gap-0.5 px-1 py-2">
             <dt className="text-xs text-muted-foreground">{tStatus(s)}</dt>
