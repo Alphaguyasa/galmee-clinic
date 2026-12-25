@@ -62,7 +62,7 @@ export function VisitStatusControl({ visitId, status }: { visitId: string; statu
       {confirmCancel ? (
         <div className="grid gap-2 rounded-md border border-destructive/40 p-3">
           <p className="text-sm">{t("cancelConfirm")}</p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
             <Button type="button" variant="outline" onClick={() => setConfirmCancel(false)} disabled={pending}>
               {t("keep")}
             </Button>
