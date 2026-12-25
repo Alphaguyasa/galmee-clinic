@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, HandCoins, ListChecks, MonitorUp, Receipt, MessageSquareText, Search, Stethoscope, Wallet, HeartPulse } from "lucide-react";
+import { ChevronRight, ClipboardList, Download, HandCoins, HeartPulse, ListChecks, MessageSquareText, MonitorUp, Receipt, Search, Send, Stethoscope, Wallet } from "lucide-react";
 import { getClinicalRoles } from "@/server/dal/clinical-roles";
 import { CardNoTab } from "@/components/card-no-tab";
 import { QueueCall } from "@/components/queue-call";
@@ -39,6 +39,7 @@ export default async function QueuePage() {
     getTranslations("waitingRoom"),
     getLocale(),
   ]);
+  const tTelegram = await getTranslations("telegram");
   const board = queue.length > 0 && (await canRunQueue()) ? await getQueueBoard(queue) : null;
   const person = (v: (typeof queue)[number]) => ({ visitId: v.id, queueNo: v.queueNo, name: v.fullName });
   const counts = Object.fromEntries(COUNTED.map((s) => [s, queue.filter((v) => v.status === s).length]));
@@ -207,6 +208,11 @@ export default async function QueuePage() {
         </section>
       ) : null}
       {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <Link href="/telegram" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+        <Send className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{tTelegram("link")}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
       <ThemeSetting className="md:hidden" />
     </div>
   );
