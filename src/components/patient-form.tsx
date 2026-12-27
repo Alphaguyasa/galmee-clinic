@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { addPatient, editPatient, type PatientFormState } from "@/actions/patients";
 import { CardNoTab } from "@/components/card-no-tab";
 import { ClientRefInput } from "@/components/galmee/client-ref-input";
+import { steady } from "@/lib/galmee/steady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +20,7 @@ export type PatientFormValues = { id: string; fullName: string; phone: string; s
 export function PatientForm({ patient }: { patient?: PatientFormValues }) {
   const t = useTranslations("patients");
   const [clientRef] = useState(() => crypto.randomUUID());
-  const [state, action, pending] = useActionState<PatientFormState, FormData>(patient ? editPatient : addPatient, undefined);
+  const [state, action, pending] = useActionState<PatientFormState, FormData>(steady(patient ? editPatient : addPatient), undefined);
   const error = state?.error;
   const same = state?.same;
 

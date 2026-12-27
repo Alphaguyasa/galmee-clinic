@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { addService, editService, type ServiceFormState } from "@/actions/services";
 import { BirrInput } from "@/components/galmee/birr-input";
+import { steady } from "@/lib/galmee/steady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +20,7 @@ export function ServiceForm({
   onSaved?: () => void;
 }) {
   const t = useTranslations("services");
-  const [state, action, pending] = useActionState<ServiceFormState, FormData>(service ? editService : addService, undefined);
+  const [state, action, pending] = useActionState<ServiceFormState, FormData>(steady(service ? editService : addService), undefined);
   const formRef = useRef<HTMLFormElement>(null);
   const error = state?.error;
   // Several of these can be on the page at once (one per line being changed).

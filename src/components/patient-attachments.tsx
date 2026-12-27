@@ -68,7 +68,7 @@ export function PatientAttachments({
     setError(null);
     setDone(false);
     if (!picked) return fail("pick");
-    start(async () => {
+    start(steadily(async () => {
       const blob = await shrinkPhoto(picked).catch(() => picked);
       const mime = blob.type || picked.type;
       const problem = checkAttachment({ type: mime, size: blob.size }, title);
@@ -82,7 +82,7 @@ export function PatientAttachments({
       setTitle("");
       if (fileRef.current) fileRef.current.value = "";
       setDone(true);
-    });
+    }));
   };
 
   return (
