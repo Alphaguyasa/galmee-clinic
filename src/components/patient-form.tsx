@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { addPatient, editPatient, type PatientFormState } from "@/actions/patients";
 import { CardNoTab } from "@/components/card-no-tab";
+import { ClientRefInput } from "@/components/galmee/client-ref-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,7 +34,7 @@ export function PatientForm({ patient }: { patient?: PatientFormValues }) {
         startTransition(() => action(data));
       }}
     >
-      <input type="hidden" name="clientRef" value={clientRef} />
+      <ClientRefInput value={clientRef} />
       {patient ? <input type="hidden" name="patientId" value={patient.id} /> : null}
       <div className="grid gap-2">
         <Label htmlFor="fullName">{t("fullName")}</Label>
