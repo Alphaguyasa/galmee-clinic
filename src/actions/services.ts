@@ -5,6 +5,8 @@ import { z } from "zod";
 import { createService, setServiceActive, updateService, type ServiceWriteResult } from "@/server/dal/services";
 import { getSession } from "@/server/dal/session";
 import { formToObject, serviceEditSchema, serviceSchema } from "@/server/validation";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
 
 export type ServiceFormState =
   | { ok?: boolean; error?: "errorName" | "errorPrice" | "errorDuplicate" | "errorNotAllowed" | "errorGeneric" }
@@ -39,10 +41,11 @@ export async function editService(_prev: ServiceFormState, formData: FormData): 
 
 const toggleSchema = z.object({ id: z.string().uuid(), active: z.enum(["true", "false"]) });
 
-export async function toggleService(formData: FormData): Promise<void> {
+export async function toggleService(formData: FormData): Promise<TapAnswer> {
   const parsed = toggleSchema.safeParse(formToObject(formData, ["id", "active"]));
   if (!parsed.success) return;
   await getSession();
-  await setServiceActive(parsed.data.id, parsed.data.active === "true");
+  const result = await setServiceActive(parsed.data.id, parsed.data.active === "true");
   revalidatePath("/services");
+  return result.ok ? undefined : { error: (await getTranslations("services"))(result.code === "notAllowed" ? "errorNotAllowed" : "errorGeneric") };
 }
